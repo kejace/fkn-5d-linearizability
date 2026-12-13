@@ -19,7 +19,10 @@ project:
     - "Kristoffer Josefsson"
 
 classification:
-  arxiv: []
+  arxiv:
+    - "nlin.SI"
+    - "math.DG"
+    - "math.AG"
   msc2020:
     - "35Q51"
     - "35A30"
@@ -36,11 +39,48 @@ sources:
         role: "author"
     id: "fkn-5d-linearizability-2026"
     type: "original-proof"
-    location: "paper/fkn-5d-linearizability.tex"
+    location: "paper/fkn-5d-linearizability.tex (Theorems 1.1-1.4)"
     relationship: "formalizes"
     note: "Companion 20-page manuscript included under paper/."
     license: "Apache-2.0"
     author_endorsement: "participated"
+  - title: "Integrability of dispersionless Hirota-type equations and the symplectic Monge-Ampere property"
+    authors:
+      - "E. V. Ferapontov"
+      - "B. Kruglikov"
+      - "V. Novikov"
+    id: "doi:10.1093/imrn/rnaa025; arXiv:1707.08070"
+    type: "article"
+    relationship: "background"
+    note: "Poses the higher-dimensional (d >= 5) linearisability conjecture for dispersionless Hirota-type equations and develops the Lagrangian Grassmannian framework."
+    author_endorsement: "not-contacted"
+  - title: "Dispersionless integrable systems in 3D and Einstein-Weyl geometry"
+    authors:
+      - "E. V. Ferapontov"
+      - "B. Kruglikov"
+    id: "doi:10.4310/jdg/1405447805; arXiv:1208.2728"
+    type: "article"
+    relationship: "background"
+    note: "Foundational geometric theory of dispersionless integrable PDEs."
+    author_endorsement: "not-contacted"
+  - title: "Hydrodynamic reductions of multi-dimensional dispersionless PDEs: the test for integrability"
+    authors:
+      - "E. V. Ferapontov"
+      - "K. R. Khusnutdinova"
+    id: "doi:10.1063/1.1738951; arXiv:nlin/0312015"
+    type: "article"
+    relationship: "background"
+    note: "Method of hydrodynamic reductions and Gibbons-Tsarev integrability conditions."
+    author_endorsement: "not-contacted"
+  - title: "Reductions of the Benney equations"
+    authors:
+      - "J. Gibbons"
+      - "S. P. Tsarev"
+    id: "doi:10.1016/0375-9601(95)00954-X"
+    type: "article"
+    relationship: "background"
+    note: "Origin of the Gibbons-Tsarev system."
+    author_endorsement: "not-contacted"
 
 related_formalizations: []
 
@@ -52,6 +92,31 @@ status:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
+  main_results:
+    - declaration: "FKNChallenge.thm1_1_gt_linearizes_connected"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "FKNChallenge.thm1_2_twoFlat_local_trichotomy"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "FKNChallenge.thm1_3_real_orbit_analytic_nonflat"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "FKNChallenge.thm1_4_real_orbit_classification"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
