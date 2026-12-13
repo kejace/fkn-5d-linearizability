@@ -35,19 +35,19 @@ sources:
       - name: "Kristoffer Josefsson"
         role: "author"
     id: "fkn-5d-linearizability-2026"
-    type: "manuscript"
+    type: "original-proof"
     location: "paper/fkn-5d-linearizability.tex"
-    relationship: "primary"
+    relationship: "formalizes"
     note: "Companion 20-page manuscript included under paper/."
     license: "Apache-2.0"
-    author_endorsement: "author-submitted"
+    author_endorsement: "participated"
 
 related_formalizations: []
 
 status:
   scope: "complete-core"
   sorry_count: 0
-  sorry_in_definitions: false
+  sorry_in_definitions: 0
   axioms:
     - "propext"
     - "Classical.choice"
@@ -55,7 +55,7 @@ status:
 
 automation:
   methods:
-    - method: "ai-assisted-formalization"
+    - method: "agent"
       models:
         - "gpt-6.1-sol"
         - "claude-opus-5-5"
@@ -80,7 +80,7 @@ fidelity:
     derivation (Proposition 6.1) remain paper proofs in the companion manuscript.
 
 review:
-  status: "self-audited"
+  status: "self-assessed"
   reviewers:
     - "Kristoffer Josefsson"
   notes: "Audited via FKNAxiomAudit (1,418 public theorems), check-lean-sources.py, validate-formalization.rb, and lake comparator (Lean + con-ron + nanoda)."
