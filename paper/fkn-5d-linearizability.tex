@@ -1,0 +1,1588 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{
+ pdftitle={Linearisability of higher-dimensional dispersionless Hirota equations: two-flat hyperplane sections of Lagrangian Grassmannians},
+ pdfsubject={Higher-dimensional dispersionless Hirota-type PDEs, Gibbons--Tsarev compatibility, finite-type prolongation, and Lagrangian Grassmannians}
+}
+\usepackage{enumitem}
+\setlist{topsep=3pt,partopsep=0pt,parsep=1pt,itemsep=1pt}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\LG}{\operatorname{LG}}
+\newcommand{\OG}{\operatorname{OG}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Ugrp}{\operatorname{U}}
+\newcommand{\Weyl}{\operatorname{Weyl}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\owedge}{\mathbin{\bigcirc\mspace{-15mu}\wedge\mspace{3mu}}}
+\newcommand{\slalg}{\mathfrak{sl}}
+\newcommand{\spalg}{\mathfrak{sp}}
+\newcommand{\soalg}{\mathfrak{so}}
+
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\title{Linearisability of higher-dimensional\\
+dispersionless Hirota equations\\[4pt]
+{\Large two-flat hyperplane sections of Lagrangian Grassmannians}}
+\author{Kristoffer Josefsson}
+\date{12 December 2026\\ {\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Non-degenerate second-order dispersionless Hirota-type partial differential
+equations $F(D^2 u) = 0$ admit rich families of integrable equations in three
+and four independent variables, yet no nonlinear nondegenerate integrable
+example has ever been found in dimension five or higher; Ferapontov,
+Kruglikov, and Novikov~\cite{FKN21} conjectured that every such equation in
+dimension $d \ge 5$ is linearisable. We resolve this problem over $\C$, and
+over $\R$ under the complexified (or, when the symbol is indefinite, real)
+three-phase Gibbons--Tsarev test, via a direct geometric analysis that does
+not pass through the four-dimensional classification.
+
+First, for every $n \ge 4$ and $\K \in \{\C,\R\}$, we classify all regular
+nondegenerate \emph{two-flat} hypersurface germs $X \subset \Sym_n(\K)$—those
+whose characteristic quartic is divisible by the symbol quadric and whose
+algebraic Gauss--Weyl tensor $\Weyl_G(R_H)$ vanishes. A uniform finite-type
+prolongation calculation shows that the first prolongation is one-dimensional,
+spanned by $\tr((GU)^3)|_{\ker L_G}$, and the second prolongation vanishes
+identically. Consequently, every two-flat germ is $\Sp(2n,\K)$-equivalent to
+a member of the one-parameter Cayley family
+$P_{c,J}(U) = \sum_{2r+1 \le n} c^r e_{2r+1}(JU) = 0$, and globally over $\C$
+there are exactly two $\Sp(2n,\C)$-orbits of nondegenerate two-flat symplectic
+Monge--Amp\`ere hyperplane sections of $\LG(n,2n)$, represented by
+$\{\tr U = 0\}$ and $\{\det U = 1\}$.
+
+Second, we prove an all-dimensional conformal-flatness criterion for $n \ge 4$,
+extending Theorem~4 of~\cite{FKN21} without invoking the four-dimensional
+classification: a nondegenerate analytic Hirota-type equation has conformally
+flat characteristic metric $[G^{-1}]$ on every local solution if and only if
+it is locally—and along any connected nondegenerate hypersurface, by a single
+symplectic map—linearisable.
+
+Third, for every $d \ge 5$, we show that every regular $C^4$ nondegenerate
+Hirota-type germ passing the formal three-phase Gibbons--Tsarev test (in
+particular, every equation integrable by hydrodynamic reductions) is
+$\Sp(2d,\K)$-linearisable. Clearing denominators in the Gibbons--Tsarev
+residual $\mathcal{E}(k_1,k_2,k_3)$ produces a five-term polynomial whose
+leading double-pole coefficient along $\langle k_1,k_2\rangle_G = 0$ is
+proportional to $H(k_1k_1^\top,k_2k_2^\top)\,H(ww^\top,k_3k_3^\top)$ with
+$w = \langle k_2,k_3\rangle_G k_1 - \langle k_1,k_3\rangle_G k_2$. Whereas
+the orthogonal Grassmannian $\OG(2,4)$ splits into $\alpha$- and
+$\beta$-planes (permitting half-flat four-dimensional equations), for
+$d \ge 5$ the variety of independent orthogonal null pairs is irreducible,
+forcing two-flatness pointwise and hence equivalence to a Cayley model
+$P_{c,J} = 0$; evaluating the residual at the origin yields
+$\mathcal{E} = -c\langle k_1,k_3\rangle_J\langle k_2,k_3\rangle_J$, forcing
+$c = 0$. Finally, we establish real descent of the linear orbit via the unique
+multiplicity-$(n-1)$ point $L_\infty$ and classify all real forms of
+$\{\det U = 1\}$ in $\Sp(2n,\R)$.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Second-order dispersionless Hirota-type partial differential equations
+\begin{equation}
+\label{eq:hirota}
+ F(U) = 0, \qquad U = (u_{\alpha\beta})_{1 \le \alpha,\beta \le d} \in \Sym_d(\K),
+\end{equation}
+where $\K \in \{\C, \R\}$ and $u_{\alpha\beta} = \partial_\alpha \partial_\beta u$,
+occupy a central place in mathematical physics and projective differential
+geometry. In three independent variables, integrability by hydrodynamic
+reductions leads to a $21$-dimensional family (prior to quotienting by the
+equivalence group $\Sp(6,\C)$) governed by Einstein--Weyl
+geometry~\cite{FHK10,FK14}. In four independent variables, Doubrov and
+Ferapontov~\cite[Theorem~4]{DF10} classified integrable symplectic
+Monge--Amp\`ere (SMA) equations into six normal-form types under $\Sp(8,\C)$—the
+linear wave equation, the second, modified, and first heavenly equations, the
+Husain equation, and the one-modulus general heavenly family depending on a
+cross-ratio parameter $(\alpha:\beta:\gamma)$ with $\alpha+\beta+\gamma=0$—and
+Ferapontov, Kruglikov, and Novikov~\cite[Theorems~3 and~4]{FKN21} proved that
+every nondegenerate integrable four-dimensional Hirota-type equation is
+automatically of SMA type and is characterised by self-duality (half-flatness)
+of its characteristic conformal structure $[g] = [G^{-1}]$ on every solution.
+
+In dimensions $d \ge 5$, the geometry changes sharply. Under the notion of a
+genuine dispersionless Lax pair (a rank-$2$ distribution on a correspondence
+space whose projection is characteristic), Calderbank and
+Kruglikov~\cite[Theorem~1]{CK21} proved that nondegenerate integrable
+equations exist only for $2 \le d \le 4$ (with real signatures $(2,1)$ up to
+sign in $3$D and $(2,2)$ in $4$D), because the annihilator of the projected
+two-plane is totally null of dimension $d - 2 \le 2$. Under the distinct
+definition of integrability by the method of hydrodynamic
+reductions~\cite{FK04,FK04b,FKN21}, where this coisotropic-plane obstruction
+does not directly apply, Ferapontov, Kruglikov, and
+Novikov~\cite[Remark after Theorem~6]{FKN21} conjectured that \emph{every
+nondegenerate integrable Hirota-type equation in $d \ge 5$ independent
+variables is linearisable}, i.e.\ $\Sp(2d,\K)$-equivalent to a linear
+constant-coefficient equation $\tr(AU) = 0$. Nondegeneracy is essential:
+degenerate integrable equations such as the rank-$4$ six-dimensional
+degenerate second heavenly equation and eight-dimensional general heavenly
+equation exist~\cite{FKN21,BFKN20}.
+
+To establish the SMA property in dimensions $d \ge 5$, the proof of
+Theorem~6 in~\cite{FKN21} invokes the assertion that a generic
+four-dimensional travelling-wave reduction of a higher-dimensional integrable
+nondegenerate Hirota-type equation inherits integrability by hydrodynamic
+reductions, reducing the question to the four-dimensional theorem. In this
+paper we bypass the four-dimensional classification altogether and establish
+linearisability for every $d \ge 5$ directly from the $d$-dimensional
+three-phase Gibbons--Tsarev compatibility identity, together with a uniform
+all-$n \ge 4$ finite-type classification of two-flat hypersurfaces in
+$\LG(n,2n)$ and an all-$n \ge 4$ conformal-flatness criterion.
+
+\subsection{Core definitions and standing conventions}
+
+Throughout, $\K \in \{\C, \R\}$, and $\Sym_n(\K)$ denotes the space of
+symmetric $n \times n$ matrices over $\K$ equipped with the trace pairing
+$(X, Y) \mapsto \tr(XY)$. For $a, b \in \K^n$, we write
+$a \odot b = \tfrac{1}{2}(a b^\top + b a^\top) \in \Sym_n(\K)$, so that
+$x \odot x = x x^\top$. In independent symmetric coordinates
+$\{u_{\alpha\beta} : 1 \le \alpha \le \beta \le n\}$, representing the
+differential $dF_U(M) = \tr(G(U) M)$ means that $G_{\alpha\alpha} = \partial F/\partial u_{\alpha\alpha}$
+and $G_{\alpha\beta} = \tfrac{1}{2}\partial F/\partial u_{\alpha\beta}$ for $\alpha \neq \beta$.
+
+\begin{definition}[Nondegenerate Hirota germ, characteristic conformal class, and Gauss invariants]
+\label{def:hirota-invariants}
+A \emph{regular Hirota-type hypersurface germ} at $p \in \Sym_n(\K)$ is a
+$C^4$ (holomorphic if $\K = \C$) hypersurface germ $X = \{F = 0\} \subset \Sym_n(\K)$
+with $dF_p \neq 0$, corresponding locally to the second-order PDE $F(D^2 u) = 0$.
+Write $L_G(M) := dF_U(M) = \tr(G(U)M)$ for the first differential and
+$H := d^2 F_U$ for the Hessian bilinear form on $\Sym_n(\K)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The point $U \in X$ is \emph{nondegenerate} if $\det G(U) \neq 0$. At
+any nondegenerate point the \emph{characteristic conformal structure} (adapted
+from~\cite{FHK10,FK14,FKN21}) is the conformal class $[g] = [G^{-1}]$ on
+$\K^n$, with symbol pairing $\langle x, y \rangle_G := x^\top G y$ on
+covectors $x, y \in \K^n$.
+\item The \emph{characteristic quartic} and \emph{algebraic Gauss curvature
+tensor} of $(G, H)$ are
+\[
+ Q(x) := H(x x^\top, x x^\top), \qquad
+ R_H(a,b,c,d) := H(a \odot c, b \odot d) - H(a \odot d, b \odot c).
+\]
+\end{enumerate}
+\end{definition}
+
+Note that $R_H$ satisfies all algebraic symmetries of a Riemann curvature
+tensor (skew-symmetry in $(a,b)$ and $(c,d)$, pair symmetry, and the first
+Bianchi identity).
+
+\begin{definition}[Two-flatness and Ricci-type prolongations]
+\label{def:twoflat}
+Let $n \ge 4$ and let $G \in \Sym_n(\K)$ be invertible.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A regular nondegenerate germ $X = \{F = 0\} \subset \Sym_n(\K)$ is
+\emph{two-flat} at $U \in X$ if its second jet $(G, H)$ satisfies both
+\begin{equation}
+\label{eq:twoflat-cond}
+ (x^\top G x) \mid Q(x) \qquad\text{and}\qquad \Weyl_G(R_H) = 0,
+\end{equation}
+where $\Weyl_G(R_H)$ is the trace-free Weyl component of $R_H$ with respect
+to $G$. (For symplectic Monge--Amp\`ere sections, $Q \equiv 0$ holds
+automatically, so~\eqref{eq:twoflat-cond} reduces to $\Weyl_G(R_H) = 0$.)
+\item Writing $V_G := \ker L_G \subset \Sym_n(\K)$, the \emph{Ricci-type
+quadratic subspace} is
+\[
+ \mathcal{R}_G := \big\{ U \mapsto \tr(G U S U)|_{V_G} : S \in \Sym_n(\K) \big\} \subset \Sym^2(V_G^*).
+\]
+Its \emph{first and second algebraic prolongations} are
+\begin{align*}
+ \mathcal{R}_G^{(1)} &:= \big\{ \tau \in \Sym^3(V_G^*) : \tau(Z,-,-) \in \mathcal{R}_G \text{ for all } Z \in V_G \big\}, \\
+ \mathcal{R}_G^{(2)} &:= \big\{ \sigma \in \Sym^4(V_G^*) : \sigma(W,-,-,-) \in \mathcal{R}_G^{(1)} \text{ for all } W \in V_G \big\}.
+\end{align*}
+\end{enumerate}
+\end{definition}
+
+We next distinguish the standard notion of integrability by hydrodynamic
+reductions from the purely algebraic three-phase Gibbons--Tsarev compatibility
+test derived from it.
+
+\begin{definition}[Hydrodynamic reductions and the formal Gibbons--Tsarev test]
+\label{def:hr-and-gt}
+Let $d \ge 4$ and let $X = \{F = 0\} \subset \Sym_d(\K)$ be a regular
+nondegenerate Hirota-type germ.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Following~\cite{FK04,FK04b,FKN21}, $F(D^2 u) = 0$ is \emph{integrable by
+hydrodynamic reductions} if for every $N \ge 1$ it admits local
+$N$-component hydrodynamic reductions $U = U(R^1,\dots,R^N)$ with commuting
+diagonal Riemann-invariant equations $\partial_\alpha R^I = k^I_\alpha(R)\,\partial_1 R^I$
+($\alpha = 2,\dots,d$, $k^I_1 \equiv 1$, pairwise distinct generic speeds)
+parametrised by $(d-2)N$ arbitrary functions of one variable.
+\item Let $\mathcal{N}_G := \{x \in \C^d : \langle x, x\rangle_G = 0\}$ be
+the complexified null cone of $G$, and set
+\[
+ h(x, y) := H(x x^\top, y y^\top), \qquad
+ B(x, y) := -\frac{h(x, y)}{2\langle x, y\rangle_G} \quad (\langle x, y\rangle_G \neq 0).
+\]
+On the Zariski-open locus of \emph{regular null triples}
+\[
+ \mathcal{N}_G^{3,\circ} := \big\{(x,y,z) \in \mathcal{N}_G^3 : \langle x,y\rangle_G \langle x,z\rangle_G \langle y,z\rangle_G \neq 0\big\},
+\]
+define the \emph{formal three-phase Gibbons--Tsarev residual} by
+\begin{equation}
+\label{eq:gt-residual-def}
+ \mathcal{E}_U(x, y, z) := D_z B(x, y) - B(x, z) B(y, z),
+\end{equation}
+where $D_z$ is the derivation acting on functions of $(U, x, y)$ by
+$D_z U = z z^\top$, $D_z x = B(x, z) z$, and $D_z y = B(y, z) z$. We say that
+$X$ \emph{passes the formal three-phase Gibbons--Tsarev test} if at every
+point $U \in X$, $\mathcal{E}_U$ vanishes on a Zariski-dense subset of
+$\mathcal{N}_G^{3,\circ}$ (equivalently, the cleared polynomial
+$2 r s t^2 \mathcal{E}_U$ vanishes identically on $\mathcal{N}_G^3$).
+\end{enumerate}
+\end{definition}
+
+As recalled in Proposition~\ref{prop:hr-to-gt} below, integrability by
+hydrodynamic reductions (for $N = 3$) implies the formal three-phase
+Gibbons--Tsarev test~\cite{FKN21,Cal21}. The pointwise neighbourhood condition
+("at every point $U \in X$") is essential: vanishing at a single point $p$
+forces two-flatness only at $p$, whereas integration of the finite-type radial
+ODE in Theorem~\ref{thm:twoflat}\textup{(i)} requires two-flatness
+throughout a neighbourhood.
+
+\subsection{Main results}
+
+\begin{theorem}[Linearisability for all $d \ge 5$]
+\label{thm:unconditional}
+Let $d \ge 5$ and $\K \in \{\C, \R\}$. Let $X = \{F = 0\} \subset \Sym_d(\K)$
+be a regular $C^4$ (holomorphic if $\K = \C$) nondegenerate Hirota-type
+hypersurface germ at $p$. Suppose that $X$ passes the formal three-phase
+Gibbons--Tsarev test (or, when $\K = \R$ and $G(p)$ is indefinite, that
+$\mathcal{E}_U$ vanishes on a nonempty open set of real regular null triples
+for every $U$ near $p$). In particular, this holds if $X$ is integrable by
+hydrodynamic reductions. Then $X$ is $\Sp(2d,\K)$-equivalent to the linear
+equation $\tr(J U) = 0$ for a diagonal signature matrix $J$ (with $J = I_d$
+over $\C$). Along any connected nondegenerate hypersurface satisfying this
+hypothesis everywhere, a single symplectic transformation defined throughout
+the hypersurface maps it into $\tr(J U) = 0$.
+\end{theorem}
+
+The algebraic backbone of Theorem~\ref{thm:unconditional} is a complete
+classification of two-flat hypersurface germs valid in every dimension
+$n \ge 4$, proved via finite-type prolongation without any case-by-case
+computer rank bounds.
+
+\begin{theorem}[Classification of two-flat germs and SMA sections for all $n \ge 4$]
+\label{thm:twoflat}
+Let $n \ge 4$ and $\K \in \{\C, \R\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every regular $C^4$ (holomorphic if $\K = \C$) nondegenerate two-flat
+hypersurface germ $X \subset \Sym_n(\K)$ is $\Sp(2n,\K)$-equivalent to the
+germ at $0$ of the \emph{Cayley model}
+\begin{equation}
+\label{eq:cayley-model}
+ P_{c,J}(U) = \sum_{2r+1 \le n} c^r e_{2r+1}(JU) = 0, \qquad
+ \det(I + tV) = \sum_{j=0}^n e_j(V)\, t^j,
+\end{equation}
+for some $c \in \K$ (normalisable by $U \mapsto \mu U$ to $c \in \{0,1\}$ over
+$\C$ and $c \in \{-1,0,1\}$ over $\R$) and a diagonal signature matrix $J$
+($J = I_n$ over $\C$). For $c \neq 0$, the complexified model lies in the
+$\Sp(2n,\C)$-orbit of $\{\det U = 1\}$.
+\item Globally over $\C$, every nondegenerate symplectic Monge--Amp\`ere
+hyperplane section $X \subset \LG(n,2n)$ that is two-flat on a nonempty open
+subset of its nondegenerate locus belongs to one of exactly two
+$\Sp(2n,\C)$-orbits, represented by $\{\tr U = 0\}$ and $\{\det U = 1\}$.
+\end{enumerate}
+\end{theorem}
+
+As a second consequence of Theorem~\ref{thm:twoflat}, we obtain an
+all-dimensional conformal-flatness criterion for $n \ge 4$, extending
+Theorem~4 of~\cite{FKN21} from $n = 4$ to all $n \ge 4$ without relying on the
+four-dimensional normal-form classification. Analyticity is assumed here so
+that every compatible $(3,4)$-jet is realised by a local solution via the
+Cauchy--Kovalevskaya theorem, whereas Theorems~\ref{thm:unconditional}
+and~\ref{thm:twoflat} inspect jets of $F$ directly and need only $C^4$.
+
+\begin{theorem}[Conformal-flatness criterion for all $n \ge 4$]
+\label{thm:conformal-flatness}
+Let $n \ge 4$ and $\K \in \{\C, \R\}$. A regular nondegenerate analytic
+Hirota-type hypersurface germ $X = \{F = 0\} \subset \Sym_n(\K)$ has
+conformally flat characteristic metric $[g] = [G^{-1}]$ on every local
+analytic solution if and only if $X$ is $\Sp(2n,\K)$-equivalent to a
+nondegenerate linear equation $\tr(AU) = 0$ ($A \in \Sym_n(\K)$ invertible).
+Along any connected nondegenerate equation, a single symplectic transformation
+suffices. Without connectedness, the disconnected polynomial equation
+$F(U) = \tr(U)(\tr(U) - 1) = 0$ is nondegenerate and conformally flat on every
+solution, yet admits no single linearising symplectic transformation.
+\end{theorem}
+
+We also establish the real geometry of both two-flat orbits.
+
+\begin{theorem}[Real descent and real forms for all $n \ge 4$]
+\label{thm:real-forms}
+Let $n \ge 4$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The projective closure in $\LG(n,2n)$ of $\{\tr(AU) = 0\}$ ($A \in \Sym_n(\C)$
+invertible) has a unique point of multiplicity at least $n-1$, namely the
+infinity Lagrangian $L_\infty$ (of multiplicity $n-1$). Consequently, every
+real Pl\"ucker hyperplane section whose complexification lies in the
+$\Sp(2n,\C)$-orbit of $\{\tr U = 0\}$ is $\Sp(2n,\R)$-equivalent to a real
+nondegenerate linear equation $\tr(A_0 U) = 0$.
+\item Every section in the $\Sp(2n,\C)$-orbit of $\{\det U = 1\}$ determines a
+unique unordered transverse pair of Lagrangians $\{L_1, L_2\} \subset \LG(n,2n)$.
+The $\Sp(2n,\R)$-orbits of real sections in this complex orbit are precisely
+the split forms
+\[
+ \det U = 1 \quad (n\ \text{odd}), \qquad \det U = \pm 1 \quad (n\ \text{even}),
+\]
+together with the $\lfloor n/2 \rfloor + 1$ conjugate forms
+\[
+ \operatorname{Im}\det(J_{p,q} + iU) = 0, \qquad J_{p,q} = \diag(I_p, -I_q), \qquad
+ p + q = n,\quad 0 \le q \le \lfloor n/2 \rfloor.
+\]
+At every real nondegenerate point of every real form in this list, there
+exists a local real-analytic solution whose real (Riemannian or
+pseudo-Riemannian) characteristic conformal structure $[g]$ has nonvanishing
+Weyl tensor, and the complexified three-phase Gibbons--Tsarev residual
+$\mathcal{E}$ does not vanish identically (yielding real null triples with
+$\mathcal{E} \neq 0$ at every point where the symbol $G$ is indefinite).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+{\small
+\begin{tikzcd}[column sep=3.4em, row sep=2.8em]
+\mathcal{E}\equiv 0 \text{ on } \mathcal{N}_G^{3,\circ}
+  \ar[r, "\text{Lem.~\ref{lem:double-pole}}"]
+  & h(x,y)\,h(w,z) = 0
+  \ar[r, "{\text{Lem.~\ref{lem:og2-irred}},\ d\ge 5}"]
+  & h|_{\mathcal{I}} = 0
+  \ar[r, "\text{Lem.~\ref{lem:null-plane-to-weyl}\textup{(ii)}}"]
+  & \text{two-flat}
+  \ar[d, "\text{Thm.~\ref{thm:twoflat}\textup{(i)}}"] \\
+  & X \cong \{\tr(JU) = 0\}
+  & \mathcal{E}_{\mathrm{model}} = -c\,rs \equiv 0
+  \ar[l, "c = 0"']
+  & X \cong \{P_{c,J} = 0\}
+  \ar[l, "\text{Lem.~\ref{lem:gt-cov-and-model}}"']
+\end{tikzcd}}
+\caption{Logical architecture of the all-$d \ge 5$ linearisability proof of Theorem~\ref{thm:unconditional}.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Formal verification.}
+All core algebraic, prolongation, local classification, connected chart-overlap
+continuation, real-orbit descent, explicit real-form non-flatness, and
+$d \ge 5$ formal Gibbons--Tsarev linearisability results of this paper are
+verified in Lean~4 with Mathlib using only the standard foundational axioms
+(propositional extensionality, classical choice, and quotient soundness), with
+no unproved placeholders and no trusted external evaluation. Only the
+classical algebraic-geometry irreducibility of arbitrary Pl\"ucker hyperplane
+sections in Lemma~\ref{lem:linear-descent}\textup{(i)}, the general
+Cauchy--Kovalevskaya jet-realisation converse in
+Lemma~\ref{lem:null-plane-to-weyl}\textup{(iii)} and
+Theorem~\ref{thm:conformal-flatness}, and the hydrodynamic-reduction
+derivation of Proposition~\ref{prop:hr-to-gt} are presented as self-contained
+classical proofs marked \textup{(paper proof)}, alongside the exploratory
+finite-field check in Section~\ref{sec:4d-contrast} marked
+\textup{(computation)}.
+
+% =====================================================================
+\section{Symplectic geometry of Lagrangian Grassmannians and real forms}
+\label{sec:lagrangian}
+
+Equip $E \oplus E^* \cong \K^{2n}$ with the standard symplectic form
+$\omega((x,y),(x',y')) = x^\top y' - y^\top x'$, and let $\LG(n,2n)$ be the
+Lagrangian Grassmannian of $n$-dimensional Lagrangian (maximal isotropic)
+subspaces. In the affine graph chart transverse to $L_\infty := 0 \oplus E^*$,
+each Lagrangian is written as $L_U = \{(x, Ux) : x \in E\}$ with
+$U \in \Sym_n(\K)$. A block matrix
+$g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Sp(2n,\K)$
+acts on $L_U$ by the fractional linear map
+\begin{equation}
+\label{eq:sp-action}
+ U' = (c + dU)(a + bU)^{-1}
+\end{equation}
+wherever $N := a + bU$ is invertible, with differential
+$\delta U' = N^{-\top} (\delta U) N^{-1}$. A \emph{symplectic Monge--Amp\`ere
+(SMA) hypersurface} is a proper hyperplane section
+$X = \{ \ell(\wedge^n L) = 0 \} \subset \LG(n,2n)$ in the Pl\"ucker embedding;
+in any graph chart $L_U$, $\ell(\wedge^n L_U)$ is a linear combination of
+minors of $U$ (including the empty minor $1$).
+
+\begin{definition}[Multiplicity on $\LG(n,2n)$]
+\label{def:multiplicity}
+For a hypersurface $X \subset \LG(n,2n)$ and a point $L \in X$, the
+\emph{multiplicity} $\operatorname{mult}_L(X)$ is the order of vanishing at
+$0$ of a local defining equation of $X$ in any affine graph chart centred at
+$L$. Because chart transitions on $\LG(n,2n)$ are local biholomorphisms,
+$\operatorname{mult}_L(X)$ is invariant under $\Sp(2n,\C)$ and under complex
+conjugation for real hypersurfaces.
+\end{definition}
+
+Over $\C$, Doubrov and Ferapontov~\cite[Theorem~2]{DF10} characterised
+linearisable nondegenerate SMA equations in arbitrary dimension $n$ by
+invariance under an $n^2$-dimensional subalgebra of $\spalg(2n,\C)$ (or
+containment of an osculating subspace $O_{n-2}$ of $\LG(n,2n)$), and
+Galgano~\cite[Proposition~3.1 and Theorem~3.2]{Gal24} established
+identifiability of the full-rank tangential ($\Theta_n$) and full-distance
+secant ($\Sigma_n$) orbits of $\LG(n,2n)$ in the primitive Pl\"ucker
+representation. Below we give self-contained elementary proofs tailored to
+real descent and to our boundary-degeneracy analysis.
+
+\begin{lemma}[Irreducibility and unique multiplicity-$(n-1)$ point]
+\label{lem:linear-descent}
+Let $n \ge 3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(paper proof)} Over $\C$, every proper Pl\"ucker hyperplane section
+$X \subset \LG(n,2n)$ is reduced and irreducible, and its intersection with
+any graph chart meeting it is Zariski dense.
+\item For any invertible symmetric $A \in \Sym_n(\C)$, the projective closure
+of $\{\tr(AU) = 0\}$ in $\LG(n,2n)$ has a unique point of multiplicity at
+least $n-1$, namely $L_\infty$, where the multiplicity is $n-1$.
+\item Consequently, every real Pl\"ucker hyperplane section whose
+complexification lies in the $\Sp(2n,\C)$-orbit of $\{\tr U = 0\}$ is
+$\Sp(2n,\R)$-equivalent to $\{\tr(A_0 U) = 0\}$ for an invertible real
+symmetric matrix $A_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{Step~1 (Irreducibility).} In a graph chart, any Pl\"ucker linear form
+$F(U)$ is a linear combination of minors of $U$, hence has degree at most $1$
+along every rank-one line $U + t v v^\top$. If $F = F_1 F_2$ with both factors
+nonconstant, choose $v \in \C^n$ such that the directional derivatives of both
+$F_1$ and $F_2$ along $v v^\top$ are nonzero polynomials (a nonempty
+Zariski-open condition since rank-one symmetric matrices span $\Sym_n(\C)$);
+for a generic base point $U$, both restrictions $t \mapsto F_1(U + tvv^\top)$
+and $t \mapsto F_2(U + tvv^\top)$ are nonconstant, so
+$\deg_t F(U + t v v^\top) = \deg_t F_1 + \deg_t F_2 \ge 2$, a contradiction.
+Since any two points of $\LG(n,2n)$ lie in a common graph chart (given two
+Lagrangians intersecting in dimension $r$, choose a symplectic basis putting
+them in the form $\langle e_1,\dots,e_n\rangle$ and
+$\langle e_1,\dots,e_r,f_{r+1},\dots,f_n\rangle$; then
+$\langle e_i + f_i \rangle$ is transverse to both), global irreducibility and
+reducedness follow from affine irreducibility.
+
+\textbf{Step~2 (Uniqueness of $L_\infty$).} Normalise $A = I_n$ by congruence.
+First, every point $L_U$ in the finite chart $\{\tr U = 0\}$ (including those
+with $\det U = 0$) is a smooth point of the linear hyperplane $\tr U = 0$,
+hence has multiplicity $1 < n - 1$ for $n \ge 3$.
+
+Next, consider the inverse chart $L^V = \{(Vy, y) : y \in E^*\}$ centred at
+$L_\infty$ ($V = 0$). Multiplying $\tr(V^{-1}) = 0$ by $\det V$ gives the
+polynomial equation
+\[
+ \tr(\adj V) = e_{n-1}(V) = 0,
+\]
+which is homogeneous of degree $n-1$, so $\operatorname{mult}_{L_\infty}(X) = n-1$.
+Suppose a point $V = B$ in this chart also has multiplicity at least $n-1$.
+Then all homogeneous parts of $e_{n-1}(B + V)$ of degree strictly less than
+$n-1$ vanish; in particular, the degree-$(n-2)$ part in $V$ is the directional
+derivative $D_B e_{n-1}(V) \equiv 0$. Evaluating on diagonal
+$V = \diag(v_1,\dots,v_n)$, the coefficient of $\prod_{k \neq i,j} v_k$ is
+$B_{ii} + B_{jj} = 0$ for all $i \neq j$. Since $n \ge 3$, every diagonal
+entry $B_{ii}$ vanishes. Because $e_{n-1}$ is $\SO(n)$-invariant, $B$ has zero
+diagonal in every orthonormal basis; applying $45^\circ$ plane rotations
+forces $B_{ij} = 0$ for all $i \neq j$, hence $B = 0$.
+
+Now let $L \neq L_\infty$ be any point outside the finite chart (i.e.\ not
+transverse to $L_\infty$). Set $T_L := \operatorname{pr}_E(L) \subsetneq E$;
+isotropy gives $L \cap E^* = T_L^\circ$, and $L$ defines a symmetric bilinear
+form $b$ on $T_L$ by $y|_{T_L} = b(x, -)$ for $(x,y) \in L$. The trace
+functional $S \mapsto \tr S$ does not vanish identically on the kernel of the
+restriction map $\Sym^2 E^* \to \Sym^2 T_L^*$, because choosing a nonzero unit
+vector $e \perp T_L$ gives $e e^\top$ in that kernel with $\tr(e e^\top) = 1 \neq 0$.
+Hence we may choose a symmetric matrix $S$ on $E$ with $\tr S = 0$ such that
+$b + S|_{T_L}$ is nondegenerate. The symplectic shear
+$(x,y) \mapsto (x, y + Sx)$ preserves $\{\tr U = 0\}$ (shifting $U \mapsto U + S$),
+fixes $L_\infty$, and maps $L$ into the inverse chart $L^V$ (transverse to
+$E$), where $L \neq L_\infty$ already has multiplicity strictly less than $n-1$.
+
+\textbf{Step~3 (Real descent).} If $X$ is defined over $\R$ and $X_\C$ lies in
+the complex orbit of $\{\tr U = 0\}$, complex conjugation preserves $X_\C$ and
+local multiplicities, hence fixes the unique multiplicity-$(n-1)$ point
+$L_\infty$. Thus $L_\infty$ is a real Lagrangian, and $\Sp(2n,\R)$ moves it to
+$0 \oplus E^*$. In the finite chart, the complex equivalence fixes
+$0 \oplus E^*$, so the equation is affine linear with invertible symmetric
+linear part; proportionality of defining forms makes it real affine linear,
+and a real translation $U \mapsto U + U_0$ removes the constant term.
+\end{proof}
+
+\begin{lemma}[Intrinsic pair, boundary degeneracy, and real forms of $\{\det U = 1\}$]
+\label{lem:real-forms}
+Let $n \ge 4$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The infinitesimal projective stabiliser of $\{\det U = 1\}$ in
+$\spalg(2n,\C)$ is $\slalg(E)$ acting on $E \oplus E^*$ (dimension $n^2 - 1$),
+whose only invariant $n$-planes are $E$ and $E^*$. Hence every section in the
+$\Sp(2n,\C)$-orbit of $\{\det U = 1\}$ determines a unique unordered
+transverse pair of Lagrangians $\{L_1, L_2\}$, and its nondegenerate locus
+consists precisely of the Lagrangians transverse to both $L_1$ and $L_2$, on
+which the stabiliser acts transitively (via $\SL(E)$ over $\C$, and via the
+real stabiliser over $\R$).
+\item The $\Sp(2n,\R)$-orbits of real sections in this complex orbit are
+precisely the split forms $\det U = 1$ ($n$ odd), $\det U = \pm 1$ ($n$ even),
+and the $\lfloor n/2 \rfloor + 1$ conjugate forms
+$\operatorname{Im}\det(J_{p,q} + iU) = 0$ ($p + q = n$,
+$0 \le q \le \lfloor n/2 \rfloor$). These orbits are pairwise inequivalent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i) Stabiliser and intrinsic pair.} An infinitesimal symplectic matrix
+$\begin{pmatrix} a & b \\ c & -a^\top \end{pmatrix}$ ($b,c \in \Sym_n(\C)$)
+varies the Pl\"ucker form $\det U - 1$ by
+\begin{equation}
+\label{eq:det-variation}
+ \tr(\adj(U)\,c) - \tr(a)\det U - \tr(a) - \tr(b U).
+\end{equation}
+Requiring~\eqref{eq:det-variation} to equal $\mu(\det U - 1)$ for all
+$U \in \Sym_n(\C)$ and comparing homogeneous degrees $0, 1, n-1, n$ (which are
+pairwise distinct for $n \ge 3$) forces $b = c = 0$ and $\tr a = \mu = 0$.
+Since $\slalg(E)$ acts irreducibly on $E$ and on $E^*$, and $E \not\cong E^*$
+as $\slalg(E)$-modules for $n \ge 3$, the subspaces $E$ and $E^*$ are the
+unique $\slalg(E)$-invariant $n$-planes. Thus the unordered transverse pair
+$\{L_1, L_2\}$ is intrinsic to the section.
+
+\textbf{Nondegenerate locus and transitivity.} If $L$ is transverse to both
+$L_1 = E^*$ and $L_2 = E$, then $L = L_U$ with $\det U = 1$, so $U$ is
+invertible and $G = \adj U = U^{-1}$ is nondegenerate; moreover $\SL(E)$ acts
+transitively on $\{U \in \Sym_n(\C) : \det U = 1\}$ by congruence
+$U \mapsto P^\top U P$. Conversely, suppose $L \in X$ meets $L_1$ or $L_2$
+nontrivially. By symmetry under the swap $U \mapsto -U^{-1}$, assume
+$\dim(L \cap E^*) = k \ge 1$. Pick a basis of $E$ so that
+$L \cap E^* = \langle f_1,\dots,f_k\rangle$ and
+$L = \langle f_1,\dots,f_k, e_{k+1},\dots,e_n\rangle$ after a partial
+shearing preserving $E^*$. In the graph chart centred at $L$ with symmetric
+coordinates $W = \begin{pmatrix} W_{11} & W_{12} \\ W_{12}^\top & W_{22} \end{pmatrix}$
+(blocks of size $k$ and $n-k$), the Pl\"ucker coordinates representing $1$ and
+$\det U$ become $\det W_{11}$ and $\pm\det W_{22}$ up to higher mixed minors.
+Specifically, the local equation of $X$ at $W = 0$ is
+\[
+ F(W) = \det W_{11} \pm \det W_{22} + \text{(terms of degree} \ge 2\text{ containing } W_{12}\text{)}.
+\]
+If $k = 1$, then $n - k = n - 1 \ge 3$, so $dF_0(\delta W) = \delta W_{11}$
+has symbol rank $1 < n$. If $2 \le k \le n - 2$, then $dF_0 = 0$ (singular,
+rank $0$). If $k = n - 1$, then $dF_0(\delta W) = \pm \delta W_{nn}$ has rank
+$1 < n$. If $k = n$, $L = E^*$ does not lie on $X$. In every case $L$ is
+degenerate.
+
+\textbf{(ii) Real forms.} For a real section, complex conjugation preserves
+$\{L_1, L_2\}$. The sections with intrinsic transverse pair $\{L_1, L_2\}$
+form the pencil $\alpha s_1 + \beta s_2 = 0$ ($\alpha\beta \neq 0$) spanned by
+the two incidence sections $s_1, s_2$ of $L_1, L_2$.
+\begin{itemize}
+\item \emph{Split case} ($\overline{L_1} = L_1$, $\overline{L_2} = L_2$). Real
+symplectic dual bases put the equation in the form $\det U = t$
+($t \in \R^\times$). Real congruences $U \mapsto P^\top U P$ scale $t$ by
+$\det(P)^2 > 0$, while the symplectic swap $(x,y) \mapsto (y,-x)$ sends
+$t \mapsto (-1)^n / t$. This leaves $\det U = 1$ for odd $n$ and
+$\det U = \pm 1$ for even $n$. For even $n$, $\det U = 1$ and $\det U = -1$
+are inequivalent in $\Sp(2n,\R)$ because every element preserving
+$\{E, E^*\}$ either preserves each plane (multiplying $\det U$ by
+$\det(P)^2 > 0$) or swaps them (sending $\det U \mapsto (-1)^n (\det U)^{-1} = (\det U)^{-1}$,
+which preserves the sign of $t$).
+\item \emph{Conjugate case} ($\overline{L_1} = L_2$). The form
+$h(v,w) = \tfrac{i}{2}\omega(v, \bar w)$ is a nondegenerate Hermitian form on
+$L_1$, and its unordered signature $\{p, q\}$ ($p + q = n$,
+$0 \le q \le \lfloor n/2 \rfloor$) is a complete $\Sp(2n,\R)$-invariant of the
+unordered transverse conjugate pair $\{L_1, \overline{L_1}\}$ (classifying the
+open $\Sp(2n,\R)$-orbits $\Sp(2n,\R)/\Ugrp(p,q)$ on $\LG(n,2n)$). Taking
+$L_1 = \operatorname{graph}(i J_{p,q})$, reality forces the pencil to have the
+form $\alpha s + \bar\alpha \bar s = 0$ ($\alpha \neq 0$) where
+$s(U) = \det(J_{p,q} + i U)$. The real ordered stabiliser $\Ugrp(p,q)$ acts on
+$s$ by $\det^{-1} \in S^1$ (transitively on phases) and transitively on the
+nondegenerate locus (real Lagrangians transverse to $L_1$ and $\overline{L_1}$,
+which is identified with the Hermitian symmetric space / open orbit). Thus
+every conjugate real section is $\Sp(2n,\R)$-equivalent to
+$\operatorname{Im}\det(J_{p,q} + i U) = 0$. At $U = 0$, the differential is
+$\det(J_{p,q})\tr(J_{p,q}\,\delta U)$, which is nondegenerate. Distinct pairs
+$(p,q)$ with $0 \le q \le \lfloor n/2 \rfloor$ are inequivalent because the
+unordered signature of $h$ is an $\Sp(2n,\R)$-invariant, and conjugate forms
+are inequivalent to split forms because conjugation fixes vs.\ swaps the
+intrinsic pair $\{L_1, L_2\}$.\qedhere
+\end{itemize}
+\end{proof}
+
+% =====================================================================
+\section{Finite-type prolongation and the two-flat classification}
+\label{sec:prolongation}
+
+We now prove Theorem~\ref{thm:twoflat} for all $n \ge 4$. Write the
+Kulkarni--Nomizu product of two symmetric matrices $G, S \in \Sym_n(\K)$ as
+\[
+ (G \owedge S)_{abcd} = G_{ac} S_{bd} + G_{bd} S_{ac} - G_{ad} S_{bc} - G_{bc} S_{ad}.
+\]
+Contracting with $G^{-1}$ yields
+$\Ric_G(G \owedge S)_{bd} = (n-2) S_{bd} + \tr(G^{-1} S) G_{bd}$, which is
+invertible on $\Sym_n(\K)$ for $n \ge 3$. Hence an algebraic curvature tensor
+$R$ has $\Weyl_G(R) = 0$ if and only if $R = G \owedge S$ for a unique
+$S \in \Sym_n(\K)$.
+
+\begin{lemma}[Intrinsic second-order condition]
+\label{lem:intrinsic-2nd}
+Let $n \ge 4$ and let $G \in \Sym_n(\K)$ be invertible. A quadratic form
+$\tfrac{1}{2}H(U,U)$ on $\Sym_n(\K)$ satisfies the two-flat
+condition~\eqref{eq:twoflat-cond} if and only if there exist unique symmetric
+matrices $B, S \in \Sym_n(\K)$ such that
+\begin{equation}
+\label{eq:H-decomp}
+ \tfrac{1}{2} H(U, U) = L_G(U) L_B(U) + \tr(G U S U).
+\end{equation}
+Equivalently, $\tfrac{1}{2}H|_{V_G} \in \mathcal{R}_G$, and $S \in \Sym_n(\K)$
+is uniquely determined by $\tfrac{1}{2}H|_{V_G}$.
+\end{lemma}
+
+\begin{proof}
+Direct expansion of the Hessians of $L_G(U) L_B(U)$ and $\tr(G U S U)$ gives
+\[
+ R_{L_G L_B} = G \owedge B, \qquad R_{\tr(GUSU)} = -\tfrac{1}{2} G \owedge S,
+\]
+with characteristic quartics $2(x^\top G x)(x^\top B x)$ and
+$2(x^\top G x)(x^\top S x)$ respectively. Conversely, $(Q, R_H)$ determines
+$H$ uniquely: if $R_H = 0$, then $H(a \odot c, b \odot d) = H(a \odot d, b \odot c)$
+together with symmetry in $(a,c)$ and $(b,d)$ makes $H(a \odot b, c \odot d)$
+totally symmetric in $(a,b,c,d)$, hence recovered by polarising $Q$.
+Given~\eqref{eq:twoflat-cond}, write $Q(x) = 2(x^\top G x)(x^\top C_1 x)$ and
+$R_H = G \owedge C_2$; solving $B + S = C_1$ and $B - \tfrac{1}{2}S = C_2$
+determines $B$ and $S$ uniquely and yields~\eqref{eq:H-decomp}.
+\end{proof}
+
+Multiplying a defining function $F$ by a nonvanishing unit $\varphi$ alters
+$\tfrac{1}{2}H$ at $U = 0$ by $\varphi(0)^{-1} L_G \cdot d\varphi_0$, while a
+symplectic shear $U \mapsto U(I + SU)^{-1} = U - USU + O(U^3)$ has derivative
+$\mathrm{id}$ at $U = 0$ (preserving $G(0)$) and adds $-\tr(G(0) U S U)$ to
+the quadratic part. Therefore~\eqref{eq:twoflat-cond} is $\Sp(2n,\K)$-invariant,
+and at any nondegenerate point of a two-flat germ a translation, shear, and
+congruence normalise $G(0) = J$ (with $J = I_n$ over $\C$ or a diagonal
+signature matrix over $\R$) and $H(0) = 0$.
+
+\begin{proposition}[First and second prolongations of $\mathcal{R}_G$ for all $n \ge 4$]
+\label{prop:prolongation}
+Let $n \ge 4$ and let $G \in \Sym_n(\K)$ be invertible. The first and second
+algebraic prolongations of $\mathcal{R}_G \subset \Sym^2(V_G^*)$ are
+\begin{equation}
+\label{eq:prolongations}
+ \mathcal{R}_G^{(1)} = \langle\, \tr((GU)^3)|_{V_G} \,\rangle, \qquad \mathcal{R}_G^{(2)} = 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By complexification and congruence it suffices to take $G = I_n$. Let
+$V = \{ X \in \Sym_n(\C) : \tr X = 0 \}$. By uniqueness of $S$ in
+Lemma~\ref{lem:intrinsic-2nd}, a symmetric trilinear form
+$\tau \in \mathcal{R}_I^{(1)}$ is represented uniquely by a linear map
+$B : V \to \Sym_n(\C)$ via
+\[
+ \tau(X, Y, Z) = \tr\big(B(Z)(XY + YX)\big) \qquad (X, Y, Z \in V).
+\]
+Symmetry $\tau(X, Y, Z) = \tau(Z, Y, X)$ for all $Y \in V$ says that the
+symmetric matrix
+\[
+ X B(Z) + B(Z) X - Z B(X) - B(X) Z
+\]
+annihilates $V$ under the trace pairing, hence is a scalar multiple of $I_n$:
+\begin{equation}
+\label{eq:prolong-symm}
+ X B(Z) + B(Z) X - Z B(X) - B(X) Z = \lambda(X, Z) I_n.
+\end{equation}
+Take $X = \diag(x_1,\dots,x_n)$ with $\sum x_a = 0$, and
+$Z = F_{ij} = E_{ij} + E_{ji}$ ($i \neq j$).
+\begin{enumerate}[label=\textbf{Step~\arabic*.}]
+\item \emph{Off-diagonal vanishing.} For any three pairwise distinct indices
+$i, j, k$, the $(i,k)$ entry of~\eqref{eq:prolong-symm} is
+\[
+ (x_i + x_k) B(F_{ij})_{ik} - B(X)_{jk} = 0, \qquad\text{i.e.}\qquad
+ B(X)_{jk} = (x_i + x_k) B(F_{ij})_{ik}.
+\]
+Because $n \ge 4$, for fixed $j \neq k$ there exist two distinct indices
+$i_1, i_2 \notin \{j, k\}$. The linear functionals $x_{i_1} + x_k$ and
+$x_{i_2} + x_k$ are linearly independent on the trace hyperplane
+$\sum x_a = 0$ (adjusting $x_j$ maintains zero trace). Hence $B(X)_{jk} = 0$
+and $B(F_{ij})_{ik} = 0$ whenever $i,j,k$ are distinct. In particular, $B(X)$
+is diagonal for every diagonal $X \in V$. For any distinct $k, l \notin \{i,j\}$,
+since $B(X)$ is diagonal and $F_{ij}$ is supported in rows and columns $i, j$,
+the $(k,l)$ entry of~\eqref{eq:prolong-symm} reads
+$(x_k + x_l) B(F_{ij})_{kl} = 0$; choosing $x_k + x_l \neq 0$ on the trace
+hyperplane forces $B(F_{ij})_{kl} = 0$. Thus $B(F_{ij})$ has no off-diagonal
+entries outside $(i,j)$ and $(j,i)$.
+
+\item \emph{Diagonal vanishing of $B(F_{ij})$ and proportionality.} Because
+$B(X)$ is diagonal, $(F_{ij} B(X))_{aa} = 0$ for all $a$ (for $a \notin \{i,j\}$
+row $a$ of $F_{ij}$ is zero, and for $a = i$, $(F_{ij}B(X))_{ii} = B(X)_{ji} = 0$,
+and similarly for $a = j$). Comparing diagonal entries of~\eqref{eq:prolong-symm}
+for diagonal $X$ and $Z = F_{ij}$ therefore gives
+$2 x_a B(F_{ij})_{aa} = \lambda(X, F_{ij})$ for every $a \in \{1,\dots,n\}$.
+Varying $X$ on the trace hyperplane forces $B(F_{ij})_{aa} = 0$ for all $a$,
+so $B(F_{ij}) = b_{ij} F_{ij}$ for scalars $b_{ij} = b_{ji}$. Applying~\eqref{eq:prolong-symm}
+to $X = F_{ij}$ and $Z = F_{jk}$ ($i,j,k$ distinct) gives
+$(b_{jk} - b_{ij}) F_{ik} = \lambda I_n$, so all $b_{ij}$ coincide with a
+single scalar $b \in \C$. Finally, the $(i,j)$ entry of~\eqref{eq:prolong-symm}
+for diagonal $X$ and $Z = F_{ij}$ yields
+\[
+ B(X)_{ii} + B(X)_{jj} = b (x_i + x_j) \qquad (\forall\, i \neq j).
+\]
+Since $n \ge 3$, this forces $B(X)_{ii} = b x_i$, so $B(X) = b X$ on all
+diagonal matrices in $V$ and on all $F_{ij}$, hence on all of $V$. Conversely,
+$B(X) = b X$ gives $\tau(X,Y,Z) = b\,\tr(Z(XY+YX))$, which is totally
+symmetric by cyclicity of the trace.
+
+\item \emph{Vanishing of the second prolongation.} Any $\sigma \in \mathcal{R}_I^{(2)}$
+has the form $\sigma(W, X, Y, Z) = \ell(W)\,\tau_0(X, Y, Z)$ for a linear
+functional $\ell : V \to \C$, where $\tau_0(X,Y,Z) = \tr(Z(XY+YX))$. If
+$\ell \neq 0$, symmetry in $(W, Z)$ forces
+$\ell(W)\tau_0(X, Y, Z) = \ell(Z)\tau_0(X, Y, W)$, so $\tau_0(-,-,Z) = 0$ for
+every $Z \in \ker \ell$. Choosing $W_0 \notin \ker \ell$ and any nonzero
+$Z \in \ker \ell$ (which exists since $\dim V \ge 2$) contradicts the
+injectivity of $Z \mapsto \tau_0(-,-,Z)$ (since $B(Z) = Z \neq 0$). Thus
+$\ell = 0$ and $\mathcal{R}_I^{(2)} = 0$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[The three-dimensional case]
+Exact linear-algebraic computation of~\eqref{eq:prolong-symm} shows that
+$\dim \mathcal{R}_G^{(1)} = 1$ and $\mathcal{R}_G^{(2)} = 0$ also hold at
+$n = 3$ (the hypothesis $n \ge 4$ in Proposition~\ref{prop:prolongation} is
+only used to pick two auxiliary indices $i_1, i_2 \notin \{j,k\}$). At
+$n = 3$, $\Weyl_G$ vanishes identically, so the $n = 3$ analogue of
+Theorem~\ref{thm:twoflat}\textup{(i)} classifies germs with $(x^\top G x) \mid Q(x)$
+in three variables inside the $21$-dimensional $\Sp(6)$-classification
+of~\cite{FHK10}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twoflat}]
+\textbf{Step~1 (Finite-type system and radial ODE uniqueness).}
+Translate the base point to $0$ and apply a shear $U \mapsto U(I + SU)^{-1}$
+and congruence to normalise $G(0) = J$ and $H(0) = 0$. Set $D_0 := J/n$ and
+$V := V_J = \ker L_J$, and write the hypersurface germ as a graph
+\[
+ U = X + f(X) D_0 \qquad (X \in V),
+\]
+where $f(0) = 0$, $df(0) = 0$, and $d^2 f(0) = 0$. Writing $F(U) = t - f(X)$
+for $U = X + t D_0$, at a point with slope $q = df(X) \in V^*$ the symbol
+$G(q)$ is the unique symmetric matrix representing the covector
+$Y + t D_0 \mapsto t - q(Y)$, and the pullback isomorphism
+$\iota_q : V \xrightarrow{\sim} V_{G(q)}$ is $Y \mapsto Y + q(Y) D_0$. Since
+$H = -d^2 f \circ \operatorname{pr}_V$, the two-flat
+condition~\eqref{eq:twoflat-cond} becomes the linear system
+\begin{equation}
+\label{eq:Pf-system}
+ P(df)\, d^2 f = 0,
+\end{equation}
+where $P(q) : \Sym^2(V^*) \to W$ is a $C^2$ (holomorphic over $\C$) family of
+linear operators into a fixed complement $W$ of $\mathcal{R}_J$ in
+$\Sym^2(V^*)$ whose kernel is precisely $\iota_q^* \mathcal{R}_{G(q)}$.
+
+Differentiating~\eqref{eq:Pf-system} once along $Z \in V$ gives
+\[
+ P(df)\, d^3 f(Z,-,-) + \big(dP_{df}(d^2 f(Z,-))\big) d^2 f = 0.
+\]
+Evaluating at $X = 0$ (where $df(0) = 0$ and $d^2 f(0) = 0$) yields
+$P(0)\, d^3 f(0)(Z,-,-) = 0$ for all $Z \in V$, so
+$d^3 f(0) \in \mathcal{R}_J^{(1)}$. Differentiating~\eqref{eq:Pf-system} a
+second time along $W_1, Z \in V$ gives
+\[
+ P(df)\, d^4 f(W_1, Z, -, -) = \Psi_1(df, d^2 f, d^3 f)(W_1, Z, -, -),
+\]
+where $\Psi_1$ is algebraic (hence smooth/holomorphic) in $(df, d^2 f, d^3 f)$
+and depends on $X$ only through $df(X)$. By Proposition~\ref{prop:prolongation},
+the linear map $\mathcal{L}(q) : \Sym^4(V^*) \to \Sym^2(V^*) \otimes W$ sending
+$\sigma \mapsto ((W_1, Z) \mapsto P(q)\,\sigma(W_1,Z,-,-))$ has kernel
+$\iota_q^* \mathcal{R}_{G(q)}^{(2)} = 0$ for all $q$ near $0$. Fixing a
+complement of $\operatorname{im}\mathcal{L}(0)$ yields a smooth (holomorphic
+over $\C$) left inverse $\mathcal{L}(q)^+$ near $q = 0$, expressing the fourth
+derivative autonomously as
+\begin{equation}
+\label{eq:d4f-ode}
+ d^4 f = \Phi(df, d^2 f, d^3 f)
+\end{equation}
+with $\Phi$ smooth (holomorphic over $\C$) near $0$. Along every short radial
+ray $\gamma_X(t) = t X$, the $3$-jet $(f, df, d^2 f, d^3 f)(\gamma_X(t))$
+satisfies a first-order ordinary differential equation with locally Lipschitz
+right-hand side determined by~\eqref{eq:d4f-ode}. By Picard--Lindel\"of
+uniqueness, the germ $f$ is uniquely determined by $d^3 f(0) \in \mathcal{R}_J^{(1)}$.
+
+\textbf{Step~2 (The Cayley models).} For $J = I_n$ and $c = \lambda^2 \neq 0$,
+expanding $\det(I \pm \lambda U) = \sum_{k=0}^n (\pm \lambda)^k e_k(U)$ yields
+the exact identity
+\begin{equation}
+\label{eq:cayley-id}
+ \det(I + \lambda U) - \det(I - \lambda U) = 2\lambda \sum_{2r+1 \le n} \lambda^{2r} e_{2r+1}(U) = 2\lambda P_{\lambda^2, I}(U).
+\end{equation}
+The block matrix $M_\lambda = (2\lambda)^{-1/2} \begin{pmatrix} I & -\lambda I \\ I & \lambda I \end{pmatrix}$
+lies in $\Sp(2n,\C)$ and transforms $U \mapsto \widetilde{U} = (I + \lambda U)(I - \lambda U)^{-1}$
+(matching~\eqref{eq:sp-action}) so that
+$\det(I - \lambda U)(\det \widetilde{U} - 1) = 2\lambda P_{\lambda^2, I}(U)$.
+On $\det \widetilde{U} = 1$, $G = \widetilde{U}^{-1}$ and
+$\tfrac{1}{2}H(M,M) = \tfrac{1}{2}(\tr(GM)^2 - \tr(GMGM))$, which has the
+form~\eqref{eq:H-decomp} with $B = \tfrac{1}{2}G$, $S = -\tfrac{1}{2}G$.
+Hence $P_{c,I}$ satisfies~\eqref{eq:twoflat-cond} for all $c \in \C$, and by
+complex congruence $K^\top K = J$ the real polynomial $P_{c,J}$
+satisfies~\eqref{eq:twoflat-cond} for all $c \in \R$. On $V = \ker L_J$,
+Newton's identity gives $e_3(JX) = \tfrac{1}{3}\tr((JX)^3)$, so the family
+$P_{c,J}$ realises every element of $\mathcal{R}_J^{(1)}$. Uniqueness in
+Step~1 gives~\textup{(i)}, and scaling $U \mapsto \mu U$ ($\mu \in \K^\times$)
+scales $c \mapsto \mu^2 c$, normalising $c \in \{0,1\}$ over $\C$ and
+$c \in \{-1,0,1\}$ over $\R$.
+
+\textbf{Step~3 (Global SMA classification and orbit distinctness).}
+For a complex SMA hyperplane section $X \subset \LG(n,2n)$, $Q \equiv 0$ holds
+automatically in every graph chart by rank-one affinity
+(Lemma~\ref{lem:linear-descent}). By irreducibility of $X$, a nonempty open
+subset of the nondegenerate locus is Zariski dense, so $\Weyl_G(R_H) = 0$
+propagates over the entire nondegenerate locus. Local equality with a
+transformed Cayley model then implies global equality of projective sections
+by Lemma~\ref{lem:linear-descent}\textup{(i)}, placing $X$ in the
+$\Sp(2n,\C)$-orbit of $\{\tr U = 0\}$ or $\{\det U = 1\}$. These two orbits
+are distinct: the infinitesimal $\spalg(2n,\C)$-stabiliser of $\{\tr U = 0\}$
+is $\{b = 0,\ \tr c = 0,\ a \in \C I \oplus \soalg(n,\C)\}$ of dimension
+$n^2$ (cf.~\cite[Theorem~2]{DF10}), whereas that of $\{\det U = 1\}$ is
+$\slalg(E)$ of dimension $n^2 - 1$ by Lemma~\ref{lem:real-forms}\textup{(i)}.
+This proves~\textup{(ii)}.
+\end{proof}
+
+% =====================================================================
+\section{Conformal flatness and the third-jet obstruction}
+\label{sec:conformal-flatness}
+
+We fix the Riemann curvature sign convention
+\[
+ R_{abcd} = g_{ae}\big(\partial_c \Gamma^e_{db} - \partial_d \Gamma^e_{cb}
+   + \Gamma^e_{cf}\Gamma^f_{db} - \Gamma^e_{df}\Gamma^f_{cb}\big)
+\]
+and set $\mathcal{K}_{abcd} := -R_{abcd}$. At a point $p$ where
+$g_{ab}(p) = \delta_{ab}$ and $\partial_c g_{ab}(p) = 0$, this reads
+\begin{equation}
+\label{eq:curv-origin}
+ \mathcal{K}_{abcd} = -\tfrac{1}{2}\big(g_{ad,bc} + g_{bc,ad} - g_{ac,bd} - g_{bd,ac}\big).
+\end{equation}
+Note that $\mathcal{K}$ has the same conformal Weyl tensor (up to overall
+sign) as $R$.
+
+\begin{lemma}[Null-quartic principal test and sectional balance]
+\label{lem:null-plane-to-weyl}
+Let $n \ge 4$ and $G \in \Sym_n(\C)$ be invertible.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $W$ be an algebraic curvature tensor with $\Ric_G(W) = 0$ whose
+sectional entries $K_{ij} = W_{ijij}$ in every $G$-orthonormal frame satisfy
+\begin{equation}
+\label{eq:sectional-balance}
+ K_{ik} - K_{il} - K_{jk} + K_{jl} = 0
+\end{equation}
+for all pairwise distinct $i, j, k, l$. Then $W = 0$.
+\item If $H(u u^\top, v v^\top) = 0$ for every pair of
+$G$-orthogonal null vectors $u, v \in \C^n$, then $(x^\top G x) \mid Q(x)$ and
+$\Weyl_G(R_H) = 0$.
+\item \textup{(paper proof)} At a nondegenerate point $p$ of a regular
+analytic Hirota equation $F = 0$, if the Weyl tensor of $[g] = [G^{-1}]$
+vanishes on all compatible solution $4$-jets with vanishing third jet
+$u_3 = 0$, then $(x^\top G x) \mid Q(x)$ and $\Weyl_G(R_H) = 0$ at $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i)} For fixed $i \neq j$, \eqref{eq:sectional-balance} says
+$K_{ik} - K_{jk}$ is independent of $k \notin \{i,j\}$. Summing over
+$k \notin \{i,j\}$ and using $\sum_k K_{ik} = 0$ and $K_{ij} = K_{ji}$ gives
+$(n-2)(K_{ik} - K_{jk}) = 0$, so $K_{ik} = K_{jk}$. Thus all off-diagonal
+$K_{ab}$ are equal, and trace-freeness forces $K_{ab} = 0$ in every
+orthonormal frame. Hence $W(x,y,x,y) = 0$ on all nondegenerate two-planes, and
+therefore identically by density and polarisation.
+
+\textbf{(ii)} Setting $v = u$ gives $Q(u) = H(u u^\top, u u^\top) = 0$ on the
+irreducible null quadric $u^\top G u = 0$, so $(x^\top G x) \mid Q(x)$.
+Subtracting the Hessian of $L_G L_B$ to cancel $Q$ (which shifts $R_H$ only by
+Ricci type and preserves $H(u u^\top, v v^\top) = 0$ on orthogonal null pairs)
+gives $H_0$ with $Q_{H_0} \equiv 0$. Extracting the $t^2$-coefficient of
+$Q_{H_0}(u + tv) \equiv 0$ on an orthogonal null pair yields
+$R_{H_0}(u, v, u, v) = \tfrac{3}{2} H_0(u u^\top, v v^\top) = 0$. Subtracting
+the Ricci part leaves $W = \Weyl_G(R_H)$ vanishing on all totally isotropic
+two-planes. For four distinct indices $i,j,k,l$ in a $G$-orthonormal frame,
+averaging
+$W(e_i \pm \sqrt{-1}\, e_j, e_k \pm \sqrt{-1}\, e_l, e_i \pm \sqrt{-1}\, e_j, e_k \pm \sqrt{-1}\, e_l) = 0$
+over the four sign choices yields~\eqref{eq:sectional-balance}, so $W = 0$
+by~\textup{(i)}.
+
+\textbf{(iii)} Normalise $G(p) = I_n$. Write $u_3$ and $u_4$ for the symmetric
+third and fourth jets of a solution $u$ at $p$, with matrix slices
+$(u_3)_i := (\partial_i u_{ab})_{ab}$ and $(u_4)_{ij} := (\partial_i\partial_j u_{ab})_{ab}$;
+a pair $(u_3, u_4)$ is a \emph{compatible $(3,4)$-jet} if it satisfies the
+prolonged equations $L_G((u_3)_i) = 0$ and
+$L_G((u_4)_{ij}) = -H((u_3)_i, (u_3)_j)$ for all $i, j$. For any nonzero null
+$\xi \in \C^n$, the pair $u_3 = 0$, $u_4 = \xi^{\otimes 4}$ is compatible
+since $\tr(\xi\xi^\top) = \langle \xi, \xi\rangle_I = 0$. Since
+$g = G(D^2 u)^{-1}$, $G(p) = I_n$, and $u_3 = 0$, we have $\partial g(p) = 0$
+and $g_{ab,cd}(p) = -G_{ab,cd}(p) = -H(e_a \odot e_b, \xi\xi^\top)\xi_c \xi_d$.
+Substituting into~\eqref{eq:curv-origin} gives
+\[
+ \mathcal{K}(x, m, y, m) = \tfrac{1}{2} H(x \odot y, \xi\xi^\top)
+\]
+for all $x, y \perp \xi$ and any null $m$ with $\langle \xi, m\rangle_I = 1$.
+
+By conformal flatness, $\mathcal{K} = I \owedge S$ for some $S \in \Sym_n(\C)$.
+For any orthonormal pair $a, b \perp \langle \xi, m\rangle$ (which exists
+since $n \ge 4$), we have $\mathcal{K}(a,\xi,a,m) = 0$ and
+$\mathcal{K}(a,b,a,b) = 0$; evaluating $I \owedge S$ on these two quadruples
+gives
+\[
+ S(a,a) + S(\xi, m) = 0, \qquad S(a,a) + S(b,b) = 0,
+\]
+and by symmetry $S(a,a) = S(b,b)$, whence $S(a,a) = 0$ and $S(\xi, m) = 0$.
+Now let $y \in \C^n$ be any null vector orthogonal to $\xi$:
+\begin{itemize}
+\item If $y$ is proportional to $\xi$, then
+$\tfrac{1}{2} Q(\xi) = \mathcal{K}(\xi, m, \xi, m) = (I \owedge S)(\xi, m, \xi, m) = -2 S(\xi, m) = 0$,
+so $H(y y^\top, \xi\xi^\top) = 0$.
+\item If $y \not\parallel \xi$, then $y \notin \operatorname{span}(\xi) = \operatorname{rad}(\xi^\perp)$,
+so there exists a null vector $m \perp y$ with $\langle \xi, m\rangle_I = 1$
+(choose $m_0 \in y^\perp$ with $\langle \xi, m_0\rangle_I = 1$ and set
+$m = m_0 - \tfrac{1}{2}\langle m_0, m_0\rangle_I \xi$). Then
+$\langle y, y\rangle_I = \langle m, m\rangle_I = \langle y, m\rangle_I = 0$,
+so $(I \owedge S)(y, m, y, m) = 0$, giving
+$H(y y^\top, \xi\xi^\top) = 2\mathcal{K}(y, m, y, m) = 0$.
+\end{itemize}
+Hence $H(y y^\top, \xi\xi^\top) = 0$ for every orthogonal null pair $(y, \xi)$,
+and~\textup{(ii)} completes the proof.
+\end{proof}
+
+\begin{lemma}[All-$n \ge 4$ third-jet obstruction on the determinant orbit]
+\label{lem:third-jet}
+Let $n \ge 4$. On $F(U) = \det U - 1$ at $U = I_n$, the characteristic metric
+is the Hessian metric $g_{ij} = u_{ij}$, whose curvature $\mathcal{K} = -R$ at
+$U = I_n$ depends only on the trace-free third jet $T_{ijk} := u_{ijk}$ via
+\begin{equation}
+\label{eq:hessian-curv}
+ \mathcal{K}_{abcd} = \tfrac{1}{4} \sum_{p=1}^n \big(T_{acp} T_{bdp} - T_{adp} T_{bcp}\big).
+\end{equation}
+The totally symmetric tensor $T$ with $T_{111} = 1$,
+$T_{122} = T_{212} = T_{221} = -1$, and all other entries $0$ is trace-free
+and satisfies $4\mathcal{K}_{1212} = -2$, while $\mathcal{K}_{ijij} = 0$
+whenever $\{i,j\} \neq \{1,2\}$. In particular,
+\[
+ \mathcal{K}_{1212} + \mathcal{K}_{3434} \neq \mathcal{K}_{1313} + \mathcal{K}_{2424},
+\]
+so $\Weyl_I(\mathcal{K}) \neq 0$.
+\end{lemma}
+
+\begin{proof}
+For the Hessian metric $g_{ij} = u_{ij}$, the Christoffel symbols are
+$\Gamma_{a,bc} = \tfrac{1}{2} u_{abc}$, which are totally symmetric in
+$(a,b,c)$. Hence all fourth-derivative terms cancel identically in
+$R_{abcd}$, leaving
+\[
+ \mathcal{K}_{abcd} = -R_{abcd} = \tfrac{1}{4} \sum_{p=1}^n \big(T_{acp} T_{bdp} - T_{adp} T_{bcp}\big)
+\]
+at $g = I_n$. Clearly $\sum_a T_{aac} = T_{111} + T_{221} = 1 - 1 = 0$ for
+$c = 1$ and $0$ for $c \neq 1$. Direct substitution gives
+\[
+ 4\mathcal{K}_{1212} = \sum_p \big(T_{11p} T_{22p} - T_{12p}^2\big) = T_{111} T_{221} - T_{122}^2 = -1 - 1 = -2,
+\]
+whereas any Ricci-type tensor $I \owedge S$ satisfies
+$(I \owedge S)_{1212} + (I \owedge S)_{3434} = (I \owedge S)_{1313} + (I \owedge S)_{2424}$.
+\end{proof}
+
+Note that the non-integrability of $\det U = 1$ (and $\det U = \tr U$) in
+arbitrary dimension was already observed in~\cite[\S 1.4]{FKN21};
+Lemma~\ref{lem:third-jet} supplies an explicit all-$n$ real third-jet Weyl
+obstruction independent of base point.
+
+\begin{proof}[Proof of Theorem~\ref{thm:conformal-flatness} (paper proof)]
+\textbf{Step~1 (Local equivalence).} At any nondegenerate point $p \in X$,
+the space of compatible $(3,4)$-jets is a linear space of $3$-jets together
+with an affine bundle of $4$-jets over it, both defined over $\K$; hence when
+$\K = \R$ the real compatible jets are Zariski dense in the complex compatible
+jet space. By the Cauchy--Kovalevskaya theorem (choosing a noncharacteristic
+analytic hypersurface through $p$), every compatible analytic $(3,4)$-jet is
+realised by a local analytic solution of $F(D^2 u) = 0$. If $[g] = [G^{-1}]$
+is conformally flat on every local analytic solution, then by Zariski density
+the Weyl tensor vanishes on all complex compatible $(3,4)$-jets at every point
+of $X$. Lemma~\ref{lem:null-plane-to-weyl}\textup{(iii)} forces the two-flat
+condition~\eqref{eq:twoflat-cond} throughout the germ, and
+Theorem~\ref{thm:twoflat}\textup{(i)} maps the germ by an element of
+$\Sp(2n,\K)$ to the Cayley model $P_{c,J} = 0$. If $c \neq 0$, complexifying
+maps the germ into $\{\det U = 1\}$; by Lemma~\ref{lem:third-jet} and
+$\SL(n,\C)$-transitivity on the nondegenerate locus (Lemma~\ref{lem:real-forms}\textup{(i)}),
+there is a compatible complex $3$-jet (hence a real compatible $3$-jet by
+Zariski density) with nonzero Weyl tensor, contradicting conformal flatness.
+Thus $c = 0$ and the germ is $\Sp(2n,\K)$-equivalent to $\tr(JU) = 0$.
+
+Conversely, by~\cite{FKN21} the symplectic equivalence group $\Sp(2n,\K)$ acts
+on second-order PDEs $F(D^2 u) = 0$ by special contact transformations
+(generalised Legendre transforms) preserving solutions and transforming the
+characteristic conformal class $[g] = [G^{-1}]$ by pullback (the symbol
+transforms by congruence $G' = N G N^\top$, while the tangent map of the
+induced diffeomorphism on independent variables is $N^{-\top}$). Since a
+linear equation $\tr(AU) = 0$ has constant (hence flat) characteristic metric
+$A^{-1}$ on every solution, every equation $\Sp(2n,\K)$-equivalent to it has
+conformally flat characteristic metric on every solution.
+
+\textbf{Step~2 (Global continuation along a connected nondegenerate hypersurface).}
+Let $X \subset \Sym_n(\K)$ be a connected nondegenerate analytic hypersurface
+whose characteristic metric is conformally flat on every local solution. By
+Step~1, every point of $X$ has an open neighbourhood mapped by some
+$g \in \Sp(2n,\K)$ into $\{\tr(JU) = 0\}$, hence contained in a projective
+Pl\"ucker hyperplane section $Y \subset \LG(n,2n)$ in the orbit of
+$\{\tr U = 0\}$. On any overlap of two such neighbourhoods, the identity
+theorem and irreducibility of Pl\"ucker sections
+(Lemma~\ref{lem:linear-descent}\textup{(i)}) force the two sections $Y$ to
+coincide. By connectedness, the entire hypersurface $X$ lies in a single
+projective section $Y$ in the $\Sp(2n,\K)$-orbit of $\{\tr U = 0\}$. Choose
+$g \in \Sp(2n,\K)$ mapping $Y$ onto the closure $\overline{\{\tr(J U) = 0\}}$.
+
+We claim that every point of $\overline{\{\tr(J U) = 0\}}$ outside the finite
+chart $L_U$ is degenerate. Since nondegeneracy is $\Sp(2n,\K)$-invariant,
+normalise $J = I_n$ over $\C$. By the shear reduction of
+Lemma~\ref{lem:linear-descent} (Step~2), any point $L \in \overline{\{\tr U = 0\}}$
+outside the finite chart is mapped by a shear fixing $L_\infty$ (which
+preserves $\{\tr U = 0\}$ and nondegeneracy) into the inverse chart $L^V$,
+where the equation is $e_{n-1}(V) = \tr(\adj V) = 0$ and $\det V = 0$ (since
+$L$ is not in the finite chart). Diagonalising $V$ by congruence to
+$\diag(I_{n-k}, 0_k)$ with $k = \operatorname{corank}(V) \ge 1$:
+\begin{itemize}
+\item If $k \ge 3$, every $(n-2)\times(n-2)$ minor of $V$ vanishes, so
+$de_{n-1}(V) = 0$ (symbol rank $0$).
+\item If $k = 2$, the only nonzero $(n-2)\times(n-2)$ principal minor is
+$\det(I_{n-2}) = 1$, and $de_{n-1}(V)(\delta V) = \delta V_{n-1,n-1} + \delta V_{nn}$,
+which has symbol rank $2 < n$.
+\item If $k = 1$, then $e_{n-1}(V) = \det(I_{n-1}) = 1 \neq 0$, so such points
+do not even lie on $\{e_{n-1}(V) = 0\}$.
+\end{itemize}
+Thus every point of $\overline{\{\tr(JU) = 0\}}$ outside the finite chart is
+degenerate. Since $X$ is nondegenerate everywhere, $g(X)$ lies entirely inside
+the finite chart, so $g$ is defined throughout $X$ and maps $X$ into
+$\{\tr(JU) = 0\}$.
+
+\textbf{Step~3 (Disconnected counterexample).} The polynomial equation
+$F(U) = \tr(U)(\tr(U) - 1) = 0$ has differential $dF_U = (2\tr U - 1)\tr(\delta U)$,
+so $G(U) = \pm I_n$ is nondegenerate on both disjoint flat sheets
+$\{\tr U = 0\}$ and $\{\tr U = 1\}$, yet no single symplectic map can send a
+reducible two-sheeted locus into the irreducible hyperplane section
+$\overline{\{\tr(AU) = 0\}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real-forms}]
+Parts~\textup{(i)} and the classification in~\textup{(ii)} follow directly
+from Lemmas~\ref{lem:linear-descent} and~\ref{lem:real-forms}. For the final
+assertion of~\textup{(ii)}, fix any real nondegenerate point $p$ of any real
+form in the list. Complexifying places the germ in the $\Sp(2n,\C)$-orbit of
+$\{\det U = 1\}$; by Lemma~\ref{lem:real-forms}\textup{(i)}, the complex
+stabiliser acts transitively on the nondegenerate locus, so
+Lemma~\ref{lem:third-jet} yields a compatible complex $3$-jet at $p$ with
+nonzero Weyl tensor. Since the real compatible $3$-jets are Zariski dense in
+the complex compatible $3$-jets, there exists a real compatible $3$-jet at $p$
+with nonzero Weyl tensor, realised by a local real-analytic solution via the
+Cauchy--Kovalevskaya theorem (valid for both definite and indefinite symbols).
+Likewise, by Lemma~\ref{lem:gt-cov-and-model} below, the complexified
+three-phase Gibbons--Tsarev residual $\mathcal{E}_p$ does not vanish
+identically at $p$; whenever $G(p)$ is indefinite, the real regular null
+triples are Zariski dense in $\mathcal{N}_{G(p)}^{3,\circ}$, yielding real
+null triples with $\mathcal{E}_p \neq 0$.
+\end{proof}
+
+% =====================================================================
+\section{Linearisability for all \texorpdfstring{$d \ge 5$}{d >= 5} via Gibbons--Tsarev compatibility}
+\label{sec:unconditional-gt}
+
+\subsection{From hydrodynamic reductions to the coordinate-free residual}
+
+We first record the bridge from hydrodynamic-reduction integrability to the
+formal three-phase Gibbons--Tsarev test of Definition~\ref{def:hr-and-gt},
+generalising the four-dimensional calculation in~\cite[proof of Theorem~3]{FKN21}
+to arbitrary dimension $d \ge 4$ (cf.~\cite{GT96,GT99,FK04b,Cal21}).
+
+\begin{proposition}[Hydrodynamic reductions imply the formal GT test (paper proof)]
+\label{prop:hr-to-gt}
+Let $d \ge 4$ and let $X = \{F = 0\} \subset \Sym_d(\K)$ be a regular
+nondegenerate Hirota-type germ that is integrable by hydrodynamic reductions
+(Definition~\ref{def:hr-and-gt}\textup{(i)}). Then $X$ passes the formal
+three-phase Gibbons--Tsarev test: at every $U \in X$, $\mathcal{E}_U(x,y,z) = 0$
+on a Zariski-dense subset of $\mathcal{N}_{G(U)}^{3,\circ}$.
+\end{proposition}
+
+\begin{proof}
+Consider a generic three-component hydrodynamic reduction $U = U(R^1, R^2, R^3)$
+with commuting diagonal flows $\partial_\alpha R^I = k^I_\alpha(R)\,\partial_1 R^I$
+($\alpha = 2,\dots,d$, normalised to $k^I_1 \equiv 1$ on the open locus where
+the first covector components are nonzero) and pairwise distinct characteristic
+speeds. By Tsarev's commutativity theorem for diagonal systems~\cite{FK04,FK04b},
+there exist functions $B_{IJ}$ ($I \neq J$) such that
+\begin{equation}
+\label{eq:tsarev-k}
+ \partial_J k^I_\alpha = a_J B_{IJ}\,(k^J_\alpha - k^I_\alpha) \qquad (I \neq J,\ \alpha = 1,\dots,d),
+\end{equation}
+where $a_I := \partial_I U_{11} \neq 0$ (generically). Compatibility of
+second partials $\partial_\alpha U_{\beta\gamma} = \partial_\beta U_{\alpha\gamma}$
+forces $\partial_I U = a_I k_I k_I^\top$, and cross-differentiating
+$\partial_J(\partial_I U) = \partial_I(\partial_J U)$ with~\eqref{eq:tsarev-k}
+yields $B_{IJ} = B_{JI}$ and $\partial_J a_I = 2 a_I a_J B_{IJ}$.
+
+Differentiating $F(U) = 0$ along $\partial_I$ gives the dispersion relation
+$\langle k_I, k_I\rangle_G = 0$, and differentiating a second time along
+$\partial_J$ ($J \neq I$) yields
+\[
+ 0 = H(k_I k_I^\top, k_J k_J^\top) + 2 B_{IJ}\,\langle k_I, k_J\rangle_G,
+\]
+determining $B_{IJ} = B(k_I, k_J)$ uniquely on $\langle k_I, k_J\rangle_G \neq 0$ by
+\begin{equation}
+\label{eq:BIJ}
+ B(x, y) = -\frac{h(x, y)}{2\,\langle x, y\rangle_G}, \qquad
+ h(x, y) = H(x x^\top, y y^\top).
+\end{equation}
+Next, imposing $\partial_K(\partial_J k^I_\alpha) = \partial_J(\partial_K k^I_\alpha)$
+for pairwise distinct $I, J, K$ and comparing coefficients of $k^J_\alpha - k^I_\alpha$
+and $k^K_\alpha - k^I_\alpha$ (valid for generic non-collinear covectors) gives
+the Gibbons--Tsarev compatibility identity (the $d$-dimensional form of the
+consistency conditions in~\cite[proof of Theorem~3]{FKN21}):
+\begin{equation}
+\label{eq:gt-fc}
+ \partial_K B_{IJ} = a_K \big(B_{IK} B_{JK} - B_{IK} B_{IJ} - B_{IJ} B_{JK}\big).
+\end{equation}
+On the other hand, $B(x, y)$ is homogeneous of degree $1$ in $x$ and degree $1$
+in $y$, so Euler's identity gives $\partial_x B(x,y)[x] = B(x,y)$ and
+$\partial_y B(x,y)[y] = B(x,y)$. Evaluating the chain rule on
+$B_{IJ} = B(k_I, k_J)$ using $\partial_K U = a_K k_K k_K^\top$ and
+$\partial_K k_I = a_K B_{IK}(k_K - k_I)$ therefore produces the Euler
+cancellation:
+\begin{equation}
+\label{eq:euler-cancel}
+ \partial_K B(k_I, k_J)
+ = a_K\Big[D_z B(x, y) - B(x, z) B(x, y) - B(y, z) B(x, y)\Big]_{x=k_I,\,y=k_J,\,z=k_K},
+\end{equation}
+where $D_z$ is the derivation of Definition~\ref{def:hr-and-gt}\textup{(ii)}
+(which is tangent to the null-pair variety since
+$D_z \langle x, x\rangle_G = h(x,z) + 2 B(x,z)\langle x,z\rangle_G = 0$, and
+similarly $D_z \langle y, y\rangle_G = 0$). Comparing~\eqref{eq:gt-fc}
+with~\eqref{eq:euler-cancel} and dividing by $a_K \neq 0$ yields
+$\mathcal{E}_U(k_I, k_J, k_K) = 0$. By the $(d-2)\cdot 3$-function freedom of
+three-component reductions (cf.~\cite[Theorem~1 and Corollary~5.3]{Cal21}),
+the point $U \in X$ and the three null covectors $(k_1, k_2, k_3)$ at a point
+vary over a Zariski-dense open locus in $X$ and $\mathcal{N}_{G(U)}^{3,\circ}$,
+so $\mathcal{E}_U \equiv 0$ on a Zariski-dense subset of
+$\mathcal{N}_{G(U)}^{3,\circ}$ at every $U \in X$.
+\end{proof}
+
+\subsection{Double-pole factorisation and irreducibility for \texorpdfstring{$d \ge 5$}{d >= 5}}
+
+Write $\mathcal{T} := d^3 F_U$ for the symmetric trilinear third derivative of
+$F$ at $U$.
+
+\begin{lemma}[Exact double-pole factorisation]
+\label{lem:double-pole}
+Write $t = \langle x, y\rangle_G$, $r = \langle x, z\rangle_G$,
+$s = \langle y, z\rangle_G$, and define
+\[
+ w := s x - r y.
+\]
+Then $\langle w, z\rangle_G = 0$, $\langle w, w\rangle_G = -2 r s t$ whenever
+$x, y$ are $G$-null, and for \emph{all} triples $(x, y, z) \in (\C^d)^3$ with
+$r s t \neq 0$,
+\begin{equation}
+\label{eq:five-term}
+\begin{aligned}
+ 2 r s t^2 \mathcal{E}_U(x, y, z)
+ &= -\tfrac{1}{2}\, h(x, y)\, h(w, z)
+    - t r s\, \mathcal{T}(x x^\top, y y^\top, z z^\top) \\
+ &\quad + t s\, h(x, z)\, H(x \odot z, y y^\top)
+    + t r\, h(y, z)\, H(x x^\top, y \odot z) \\
+ &\quad - \tfrac{1}{2}\, t^2\, h(x, z)\, h(y, z).
+\end{aligned}
+\end{equation}
+Let $P(x, y, z)$ denote the right-hand side of~\eqref{eq:five-term}. Then
+$P|_{t = 0} = -\tfrac{1}{2}\, h(x, y)\, h(w, z)$; consequently, the leading
+double-pole coefficient of $\mathcal{E}_U$ along the divisor $\{t = 0\}$ on
+$r s \neq 0$ is $-h(x, y)\, h(w, z)/(4 r s)$.
+\end{lemma}
+
+\begin{proof}
+First, $\langle w, z\rangle_G = s r - r s = 0$, and for $G$-null $x, y$,
+$\langle w, w\rangle_G = s^2 \langle x,x\rangle_G - 2 r s \langle x,y\rangle_G + r^2 \langle y,y\rangle_G = -2 r s t$.
+Differentiating $t = \langle x, y\rangle_G$ along $D_z$ gives
+\[
+ D_z t = H(x \odot y, z z^\top) + B(x, z) s + B(y, z) r
+       = \frac{2 r s\, H(x \odot y, z z^\top) - s^2 h(x, z) - r^2 h(y, z)}{2 r s}.
+\]
+Because $w w^\top = s^2 x x^\top - 2 r s (x \odot y) + r^2 y y^\top$, the
+numerator equals $-H(w w^\top, z z^\top) = -h(w, z)$, so
+$D_z t = -h(w, z)/(2 r s)$. Differentiating $h(x, y) = H(x x^\top, y y^\top)$
+along $D_z$ gives
+\[
+ D_z h(x, y) = \mathcal{T}(x x^\top, y y^\top, z z^\top)
+   + 2 B(x, z)\, H(x \odot z, y y^\top)
+   + 2 B(y, z)\, H(x x^\top, y \odot z).
+\]
+Substituting both derivatives into
+\[
+ \mathcal{E}_U(x, y, z) = -\frac{t\, D_z h(x, y) - h(x, y)\, D_z t}{2 t^2} - B(x, z) B(y, z)
+\]
+and multiplying through by $2 r s t^2$ yields~\eqref{eq:five-term} identically
+(note that nullity of $x, y, z$ is not needed for the algebraic
+identity~\eqref{eq:five-term}, only for the geometric meaning of
+$\mathcal{E}_U$). Setting $t = 0$ leaves $P|_{t=0} = -\tfrac{1}{2} h(x, y)\, h(w, z)$.
+\end{proof}
+
+\begin{lemma}[Irreducibility of independent isotropic pairs for $d \ge 5$]
+\label{lem:og2-irred}
+Let $d \ge 5$ and let $G \in \Sym_d(\C)$ be invertible. If
+$2 r s t^2 \mathcal{E}_U(x, y, z) = 0$ identically on $\mathcal{N}_G^3$, then
+$h(u, v) = H(u u^\top, v v^\top) = 0$ for every $G$-orthogonal null pair
+$(u, v) \in \mathcal{N}_G^2$, and hence $(x^\top G x) \mid Q(x)$ and
+$\Weyl_G(R_H) = 0$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{I} \subset \C^d \times \C^d$ be the variety of linearly
+independent $G$-orthogonal null pairs $(u, v)$ (a $\GL_2(\C)$-torsor over the
+orthogonal Grassmannian $\OG(2,d)$). By Witt's theorem, $\operatorname{O}(G)$
+acts transitively on $\mathcal{I}$. For $d \ge 5$, given any $(u, v) \in \mathcal{I}$,
+the orthogonal complement of a nondegenerate $4$-dimensional hyperbolic space
+containing $\operatorname{span}(u, v)$ has dimension $d - 4 \ge 1$, supplying
+a reflection that fixes $(u, v)$ and adjusts the determinant to $+1$. Hence
+the connected algebraic group $\SO(G)$ acts transitively on $\mathcal{I}$, so
+$\mathcal{I}$ is irreducible. Because the null quadric $\mathcal{N}_G$ is
+irreducible for $d \ge 3$, the incidence product
+$\mathcal{Z} := \{(x, y, z) \in \mathcal{I} \times \mathcal{N}_G : r s \neq 0\}$
+is an irreducible quasi-affine variety.
+
+By Lemma~\ref{lem:double-pole}, the polynomial product $h(x, y)\, h(w, z)$
+vanishes identically on $\mathcal{Z}$, so by set-theoretic irreducibility of
+$\mathcal{Z}$ either $h(x, y) \equiv 0$ on $\mathcal{Z}$ or
+$h(w, z) \equiv 0$ on $\mathcal{Z}$. The projection $(x, y, z) \mapsto (x, y)$
+maps $\mathcal{Z}$ surjectively onto $\mathcal{I}$ (for any $(x,y) \in \mathcal{I}$,
+the condition $r s \neq 0$ is nonempty Zariski-open on $\mathcal{N}_G$). The
+map $(x, y, z) \mapsto (w, z)$ also maps $\mathcal{Z}$ surjectively onto
+$\mathcal{I}$: given any $(u, v) \in \mathcal{I}$, since
+$v \notin \operatorname{span}(u) = \operatorname{rad}(u^\perp)$, choose
+$x_0 \in u^\perp$ with $\langle x_0, v\rangle_G = 1$ and set
+\[
+ x := x_0 - \tfrac{1}{2}\langle x_0, x_0\rangle_G\, v, \qquad
+ y := x - u, \qquad z := v.
+\]
+Then $\langle x, x\rangle_G = 0$, $\langle x, u\rangle_G = 0$,
+$\langle x, v\rangle_G = 1$, hence $\langle y, y\rangle_G = \langle x, y\rangle_G = 0$,
+$r = s = 1$, and $w = s x - r y = u$; moreover $(x, y) \in \mathcal{I}$
+because $u = x - y \neq 0$ and $\langle x, v\rangle_G = 1 \neq 0 = \langle u, v\rangle_G$,
+so $x$ and $y$ are linearly independent. Therefore $(x, y, z) \in \mathcal{Z}$
+maps to $(u, v)$. In either branch, $h(u, v) = 0$ identically on $\mathcal{I}$,
+hence on all orthogonal null pairs by closure.
+Lemma~\ref{lem:null-plane-to-weyl}\textup{(ii)} completes the proof.
+\end{proof}
+
+\begin{remark}[Contrast with $d = 4$]
+\label{rem:4d-contrast}
+In $d = 4$, the orthogonal Grassmannian
+$\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$ has \emph{two} connected
+components (corresponding to self-dual $\alpha$-planes and anti-self-dual
+$\beta$-planes; cf.~\cite{CK21}). For $(x, y)$ spanning an $\alpha$-plane and
+a generic null $z$ with $r s \neq 0$, the orthogonal null pair $(w, z)$ spans
+a $\beta$-plane. Thus the double-pole condition $h(x, y)\, h(w, z) = 0$
+reduces in four dimensions to $h|_{\alpha\text{-planes}} \cdot h|_{\beta\text{-planes}} = 0$,
+permitting half-flat equations (such as the heavenly equations) where only one
+chirality vanishes. For $d \ge 5$, $\OG(2, d)$ is connected and irreducible,
+closing this escape route completely.
+\end{remark}
+
+\subsection{Symplectic covariance, exclusion of $c \neq 0$, and proof of Theorem~\ref{thm:unconditional}}
+
+\begin{lemma}[Symplectic covariance of $\mathcal{E}$ and exclusion of $c \neq 0$]
+\label{lem:gt-cov-and-model}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The residual $\mathcal{E}_U$ is invariant under multiplying the defining
+function $F$ by a nonvanishing unit $\varphi$, and under any symplectic graph
+transformation $\Phi(U) = (c + dU)(a + bU)^{-1}$ with $N = a + bU$ invertible
+and $M = N^{-\top}$:
+\[
+ \mathcal{E}'_{\Phi(U)}(M x, M y, M z) = \mathcal{E}_U(x, y, z)
+\]
+for every regular null triple $(x, y, z) \in \mathcal{N}_{G(U)}^{3,\circ}$.
+\item At the origin $U = 0$ of the Cayley model
+$P_{c,J}(U) = \tr(JU) + c\, e_3(JU) + \cdots = 0$, we have $H = 0$,
+$\mathcal{T}(x x^\top, y y^\top, z z^\top) = c\,\det\Gram_J(x, y, z)$ for all
+$x, y, z \in \C^d$ (which equals $2c\, r s t$ on $J$-null triples), and
+\begin{equation}
+\label{eq:model-residual}
+ \mathcal{E}_0(x, y, z) = -c\, \langle x, z\rangle_J \langle y, z\rangle_J.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i) Unit invariance.} If $F' = \varphi F$ with $\varphi(U) \neq 0$,
+then on $F = 0$ we have $G' = \varphi G$ and
+$H'(M_1, M_2) = \varphi H(M_1, M_2) + d\varphi(M_1) L_G(M_2) + d\varphi(M_2) L_G(M_1)$.
+For $G$-null vectors $x, y$, $L_G(x x^\top) = L_G(y y^\top) = 0$, so
+$h'(x, y) = \varphi h(x, y)$ and $\langle x, y\rangle_{G'} = \varphi \langle x, y\rangle_G$,
+whence $B'(x, y) = B(x, y)$ on the null-pair variety. Because $D_z$ is tangent
+to the null-pair variety, $\mathcal{E}' = \mathcal{E}$.
+
+\textbf{Symplectic covariance.} Set $S_* := N^{-1} b$ (which is symmetric
+because $g \in \Sp(2n,\K)$). Differentiating $\Phi(U) = (c + dU)(a + bU)^{-1}$
+gives
+\[
+ d\Phi[Z] = M Z M^\top, \qquad dM[Z] = -M Z S_*, \qquad dS_*[Z] = -S_* Z S_*.
+\]
+Pulling back $F' \circ \Phi = F$ yields $\langle M x, M y\rangle_{G'} = \langle x, y\rangle_G$
+and
+\[
+ h'(M x, M y) = H'(M x x^\top M^\top, M y y^\top M^\top)
+              = h(x, y) + 2 t\,(x^\top S_* y),
+\]
+so $B'(M x, M y) = B(x, y) - x^\top S_* y$. Under the pushforward flow
+$D'_{Mz}$ (with $D'_{Mz}\Phi = (Mz)(Mz)^\top = d\Phi[zz^\top]$), we have
+\[
+ D_z(M x) = (dM[z z^\top]) x + M (D_z x)
+          = -M z (z^\top S_* x) + B(x, z) M z
+          = B'(M x, M z)\, M z,
+\]
+and similarly $D_z(M y) = B'(M y, M z)\, M z$. Hence $D_z$ intertwines with
+$D'_{Mz}$. Computing directly along $D_z$ yields
+\[
+ D_z(x^\top S_* y)
+ = B(x, z)(z^\top S_* y) + B(y, z)(x^\top S_* z) - (x^\top S_* z)(y^\top S_* z),
+\]
+so
+\begin{align*}
+ \mathcal{E}'_{\Phi(U)}(Mx, My, Mz)
+ &= D_z\big(B(x,y) - x^\top S_* y\big) - \big(B(x,z) - x^\top S_* z\big)\big(B(y,z) - y^\top S_* z\big) \\
+ &= D_z B(x, y) - B(x, z) B(y, z) = \mathcal{E}_U(x, y, z).
+\end{align*}
+
+\textbf{(ii)} At $U = 0$, $H = 0$ implies $B = 0$. Let $W = (x\ y\ z) \in \C^{d \times 3}$;
+for scalars $\alpha, \beta, \gamma$, Cauchy--Binet gives
+\begin{align*}
+ e_3\big(J(\alpha x x^\top + \beta y y^\top + \gamma z z^\top)\big)
+ &= e_3\big(J W \diag(\alpha,\beta,\gamma) W^\top\big) \\
+ &= \alpha\beta\gamma\,\det(W^\top J W)
+ = \alpha\beta\gamma\,\det\Gram_J(x, y, z).
+\end{align*}
+Polarising $c\, e_3(JU)$ therefore gives
+$\mathcal{T}(x x^\top, y y^\top, z z^\top) = c\,\det\Gram_J(x, y, z)$ for all
+$x, y, z \in \C^d$. On a $J$-null triple, $\Gram_J(x, y, z)$ has zero diagonal
+and off-diagonal entries $t, r, s$, so $\det\Gram_J(x, y, z) = 2 r s t$ and
+$\mathcal{T}(x x^\top, y y^\top, z z^\top) = 2 c r s t$. Substituting into~\eqref{eq:five-term}
+gives $2 r s t^2 \mathcal{E}_0 = -2 c r^2 s^2 t^2$, whence~\eqref{eq:model-residual}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unconditional}]
+If $\K = \R$ and $G(p)$ is indefinite, a nonempty open set of real regular
+null triples containing a smooth real point is Zariski dense in
+$\mathcal{N}_{G(U)}^{3,\circ}$; thus in all cases (including via
+Proposition~\ref{prop:hr-to-gt} when $X$ is integrable by hydrodynamic
+reductions), the cleared polynomial $2 r s t^2 \mathcal{E}_U$ vanishes
+identically on $\mathcal{N}_{G(U)}^3$ at every point $U$ of the germ. By
+Lemma~\ref{lem:og2-irred}, the two-flat condition~\eqref{eq:twoflat-cond}
+holds throughout the germ. Theorem~\ref{thm:twoflat}\textup{(i)} supplies a
+symplectic map $\Phi \in \Sp(2d,\K)$ (real when $\K = \R$) taking the pointed
+germ to $(P_{c,J} = 0, 0)$. By Lemma~\ref{lem:gt-cov-and-model}\textup{(i)},
+the vanishing of $\mathcal{E}$ transports to $P_{c,J} = 0$, and
+Lemma~\ref{lem:gt-cov-and-model}\textup{(ii)} gives
+$\mathcal{E}_0(x, y, z) = -c\,\langle x, z\rangle_J \langle y, z\rangle_J = 0$
+on $\mathcal{N}_J^{3,\circ}$, forcing $c = 0$. Continuation along any
+connected nondegenerate hypersurface by a single symplectic map follows
+identically to Step~2 of the proof of Theorem~\ref{thm:conformal-flatness}.
+\end{proof}
+
+\begin{remark}[Pullback under travelling-wave reductions]
+\label{rem:pullback}
+At the level of the formal Gibbons--Tsarev residual $\mathcal{E}$, inheritance
+under linear travelling-wave reductions is an immediate algebraic identity:
+if $A \in \K^{m \times d}$ has rank $m$ and $\tilde F(V) := F(A^\top V A)$ on
+$\Sym_m(\K)$, then by the chain rule $\tilde G_V = A\, G_{A^\top VA}\, A^\top$,
+$\tilde h_V(\tilde x, \tilde y) = h_{A^\top VA}(A^\top \tilde x, A^\top \tilde y)$,
+$\tilde B_V = B_{A^\top VA} \circ (A^\top \times A^\top)$, and the flow
+$\tilde D_{\tilde z}$ pushes forward to $D_{A^\top \tilde z}$, yielding
+\[
+ \tilde{\mathcal{E}}_V(\tilde x, \tilde y, \tilde z) = \mathcal{E}_{A^\top V A}(A^\top \tilde x, A^\top \tilde y, A^\top \tilde z).
+\]
+Consequently, whenever $\tilde G$ is nondegenerate, passing the formal
+three-phase GT test in dimension $d$ automatically pulls back to passing it in
+dimension $m < d$. The advantage of Theorem~\ref{thm:unconditional} over a
+travelling-wave reduction to $m = 4$ is therefore structural rather than an
+extra hypothesis: the double-pole / $\OG(2,d)$ argument proves linearisability
+directly in every dimension $d \ge 5$ without invoking the four-dimensional
+normal-form classification~\cite{DF10,FKN21}.
+\end{remark}
+
+% =====================================================================
+\section{Four-dimensional contrast and computational cross-checks}
+\label{sec:4d-contrast}
+
+In dimension $d = 4$, the splitting $\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$
+of Remark~\ref{rem:4d-contrast} mirrors the decomposition of the
+four-dimensional Weyl module into two five-dimensional irreducibles
+$S^2_0(\Lambda^2_+) \oplus S^2_0(\Lambda^2_-)$. Half-flat equations preserve
+one chirality while annihilating the other, and Kruglikov and
+Morozov~\cite[\S 2 and \S 4.2, Remark~4]{KM14} related the six
+Doubrov--Ferapontov normal-form types~\cite{DF10} to Petrov--Segre types and
+pencils of conics (noting also that Petrov types may vary from solution to
+solution). In dimensions $d \ge 5$, no such chiral splitting of $\OG(2,d)$ or
+of the Weyl module exists, which is why the surviving nondegenerate
+two-flat family collapses to the single Cayley pencil $P_{c,J} = 0$ and then
+to linear equations alone.
+
+As an independent computational cross-check of Theorem~\ref{thm:twoflat} in
+dimension $d = 5$ \textup{(computation)}, we ran a randomised finite-field
+screen across two families of sparse five-dimensional SMA polynomials
+($42{,}011$ and $45{,}870$ trials, totalling $87{,}881$ equations), testing
+two-flatness over a prime field; the screen found $98$ nondegenerate two-flat
+candidates, and every one of those $98$ equations was certified over $\Q$ by
+an explicit symplectic matrix in $\Sp(10,\Q)$ and an exact Pl\"ucker pullback
+identity in $\Lambda^5(\Q^{10})$ to lie in either the linear orbit
+$\{\tr U = 0\}$ ($42$ equations) or the determinant orbit $\{\det U = 1\}$
+($56$ equations).
+
+% =====================================================================
+\section{Open problems}
+\label{sec:open}
+
+\begin{problem}[Degenerate higher-dimensional Hirota equations of fixed symbol rank]
+\label{prob:degenerate}
+Classify integrable \emph{degenerate} Hirota-type equations in dimensions
+$d \ge 5$ whose symbol $G$ has fixed generic rank $r < d$—in particular the
+rank-$4$ regime containing the six-dimensional degenerate second heavenly
+equation and the eight-dimensional general heavenly equation~\cite{FKN21,BFKN20}—by
+extending the Gibbons--Tsarev double-pole analysis to singular characteristic
+quadrics.
+\end{problem}
+
+\begin{problem}[Complete algebraic classification of four-dimensional SMA equations]
+\label{prob:4d-algebraic}
+Give a direct, computer-free prolongation proof in dimension $n = 4$ showing
+how third- and fourth-order half-flatness on the $42$-dimensional primitive
+Pl\"ucker space $\Lambda^4_0 \C^8$ determine the higher jets from a pure
+half-Weyl $2$-jet $M \in S^2_0(\Lambda^2_\pm)$, recovering the six
+Doubrov--Ferapontov normal-form types~\cite{DF10} purely algebraically.
+\end{problem}
+
+\begin{problem}[Direct analytic travelling-wave inheritance for quasilinear systems]
+\label{prob:tw-inheritance}
+For general higher-dimensional quasilinear systems beyond the Hirota class
+(where Remark~\ref{rem:pullback} does not directly apply to a single scalar
+residual), determine directly whether every generic four-dimensional
+travelling-wave reduction $U = p + A^\top V A$ of a system admitting
+$(d-2)N$-parameter families of $N$-component hydrodynamic reductions inherits
+integrability by hydrodynamic reductions (cf.~\cite{Cal21}).
+\end{problem}
+
+% =====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BFKN20}
+S.~Berjawi, E.~V.~Ferapontov, B.~S.~Kruglikov, and V.~S.~Novikov,
+\emph{Second-order PDEs in 4D with half-flat conformal structure},
+Proc.\ R.\ Soc.\ A \textbf{476} (2020), 20190642,
+\url{https://doi.org/10.1098/rspa.2019.0642},
+\url{https://arxiv.org/abs/2002.00373}.
+
+\bibitem{Cal21}
+D.~M.~J.~Calderbank,
+\emph{Hydrodynamic integrability via geometry},
+preprint (2021),
+\url{https://arxiv.org/abs/2109.02727}.
+
+\bibitem{CK21}
+D.~M.~J.~Calderbank and B.~Kruglikov,
+\emph{Integrability via geometry: dispersionless differential equations in three and four dimensions},
+Comm.\ Math.\ Phys.\ \textbf{382} (2021), 1811--1841,
+\url{https://doi.org/10.1007/s00220-020-03913-y},
+\url{https://arxiv.org/abs/1612.02753}.
+
+\bibitem{DF10}
+B.~Doubrov and E.~V.~Ferapontov,
+\emph{On the integrability of symplectic Monge--Amp\`ere equations},
+J.\ Geom.\ Phys.\ \textbf{60} (2010), 1604--1616,
+\url{https://doi.org/10.1016/j.geomphys.2010.05.009},
+\url{https://arxiv.org/abs/0910.3407}.
+
+\bibitem{FHK10}
+E.~V.~Ferapontov, L.~Hadjikos, and K.~R.~Khusnutdinova,
+\emph{Integrable equations of the dispersionless Hirota type and hypersurfaces in the Lagrangian Grassmannian},
+Int.\ Math.\ Res.\ Not.\ IMRN (2010), no.~3, 496--535,
+\url{https://doi.org/10.1093/imrn/rnp134},
+\url{https://arxiv.org/abs/0705.1774}.
+
+\bibitem{FK04}
+E.~V.~Ferapontov and K.~R.~Khusnutdinova,
+\emph{On the integrability of $(2+1)$-dimensional quasilinear systems},
+Comm.\ Math.\ Phys.\ \textbf{248} (2004), 187--206,
+\url{https://doi.org/10.1007/s00220-004-1079-6},
+\url{https://arxiv.org/abs/nlin/0305044}.
+
+\bibitem{FK04b}
+E.~V.~Ferapontov and K.~R.~Khusnutdinova,
+\emph{Hydrodynamic reductions of multi-dimensional dispersionless PDEs: the test for integrability},
+J.\ Math.\ Phys.\ \textbf{45} (2004), 2365--2377,
+\url{https://doi.org/10.1063/1.1738951},
+\url{https://arxiv.org/abs/nlin/0312015}.
+
+\bibitem{FK14}
+E.~V.~Ferapontov and B.~Kruglikov,
+\emph{Dispersionless integrable systems in 3D and Einstein--Weyl geometry},
+J.\ Differential Geom.\ \textbf{97} (2014), 215--254,
+\url{https://doi.org/10.4310/jdg/1405447805},
+\url{https://arxiv.org/abs/1208.2728}.
+
+\bibitem{FKN21}
+E.~V.~Ferapontov, B.~Kruglikov, and V.~Novikov,
+\emph{Integrability of dispersionless Hirota-type equations and the symplectic Monge--Amp\`ere property},
+Int.\ Math.\ Res.\ Not.\ IMRN (2021), no.~18, 14220--14251,
+\url{https://doi.org/10.1093/imrn/rnaa025},
+\url{https://arxiv.org/abs/1707.08070}.
+
+\bibitem{Gal24}
+V.~Galgano,
+\emph{Secant varieties of generalised Grassmannians},
+preprint (2024),
+\url{https://arxiv.org/abs/2410.08158}.
+
+\bibitem{GT96}
+J.~Gibbons and S.~P.~Tsarev,
+\emph{Reductions of the Benney equations},
+Phys.\ Lett.\ A \textbf{211} (1996), 19--24,
+\url{https://doi.org/10.1016/0375-9601(95)00954-X}.
+
+\bibitem{GT99}
+J.~Gibbons and S.~P.~Tsarev,
+\emph{Conformal maps and reductions of the Benney equations},
+Phys.\ Lett.\ A \textbf{258} (1999), 263--271,
+\url{https://doi.org/10.1016/S0375-9601(99)00389-8}.
+
+\bibitem{KM14}
+B.~Kruglikov and O.~Morozov,
+\emph{Integrable dispersionless PDEs in 4D, their symmetry pseudogroups and deformations},
+Lett.\ Math.\ Phys.\ \textbf{105} (2015), 1703--1723,
+\url{https://doi.org/10.1007/s11005-015-0800-z},
+\url{https://arxiv.org/abs/1410.7104}.
+
+\end{thebibliography}
+
+\end{document}

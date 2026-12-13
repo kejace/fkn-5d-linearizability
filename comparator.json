@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FKNChallenge.thm1_1_gt_linearizes_connected",
+    "FKNChallenge.thm1_2_twoFlat_local_trichotomy",
+    "FKNChallenge.thm1_3_real_orbit_analytic_nonflat",
+    "FKNChallenge.thm1_4_real_orbit_classification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

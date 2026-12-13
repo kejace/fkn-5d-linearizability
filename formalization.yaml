@@ -1,0 +1,112 @@
+version: "v0.4"
+
+project:
+  name: "Linearisability of higher-dimensional dispersionless Hirota equations (FKN-5D)"
+  description: >-
+    Complete pure-Mathlib Lean 4 formalization of the Ferapontov-Kruglikov-Novikov
+    higher-dimensional linearisability theorem: (1) all d >= 5 formal Gibbons-Tsarev
+    linearizability and connected chart-overlap continuation to the trace hyperplane;
+    (2) all n >= 4 local classification of normalized two-flat hypersurface germs into
+    the trace hyperplane and split/conjugate Cayley determinant models; (3) explicit
+    real-analytic non-flat solutions on every real determinant orbit for all n >= 4;
+    and (4) complete Sp(2n, R) classification and census of real forms of {det U = 1}
+    for all n >= 3. Verified across 55 Lean 4.36 module files (1,418 audited public
+    declarations) using only standard foundational axioms.
+  license: "Apache-2.0"
+  authors:
+    - "Kristoffer Josefsson"
+  responsible_maintainers:
+    - "Kristoffer Josefsson"
+
+classification:
+  arxiv: []
+  msc2020:
+    - "35Q51"
+    - "35A30"
+    - "53A30"
+    - "53D12"
+    - "37K10"
+
+sources:
+  - title: "Linearisability of higher-dimensional dispersionless Hirota equations: two-flat hyperplane sections of Lagrangian Grassmannians"
+    authors:
+      - "Kristoffer Josefsson"
+    contributors:
+      - name: "Kristoffer Josefsson"
+        role: "author"
+    id: "fkn-5d-linearizability-2026"
+    type: "manuscript"
+    location: "paper/fkn-5d-linearizability.tex"
+    relationship: "primary"
+    note: "Companion 20-page manuscript included under paper/."
+    license: "Apache-2.0"
+    author_endorsement: "author-submitted"
+
+related_formalizations: []
+
+status:
+  scope: "complete-core"
+  sorry_count: 0
+  sorry_in_definitions: false
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "ai-assisted-formalization"
+      models:
+        - "gpt-6.1-sol"
+        - "claude-opus-5-5"
+      framework: "aimax / Lean 4.36"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib v4.36.0, etale slot governance, lake comparator"
+      cost:
+        wall_time: "~6 hours across parallel workers"
+        spend_usd: "subscription quota"
+        hardware: "Linux x86_64 workstation (40 cores, 250 GB RAM)"
+      prompting_notes: "Modular decomposition into 55 pure-Mathlib Lean 4.36 module files with independent kernel axiom audits."
+  spend_usd: "subscription quota"
+  notes: "Zero custom axioms, zero sorry, zero native_decide."
+
+fidelity:
+  divergences: >-
+    All four main theorems (d >= 5 formal Gibbons-Tsarev linearizability with connected
+    continuation, n >= 4 local two-flat trichotomy, n >= 4 explicit real-analytic
+    non-flatness on every real orbit, and n >= 3 real determinant orbit classification)
+    are kernel-checked in pure Mathlib. Only the classical algebraic-geometry
+    irreducibility of arbitrary Plucker hyperplane sections (Lemma 2.2(i)), the general
+    Cauchy-Kovalevskaya converse in Theorem 1.3, and the hydrodynamic-reduction-to-GT
+    derivation (Proposition 6.1) remain paper proofs in the companion manuscript.
+
+review:
+  status: "self-audited"
+  reviewers:
+    - "Kristoffer Josefsson"
+  notes: "Audited via FKNAxiomAudit (1,418 public theorems), check-lean-sources.py, validate-formalization.rb, and lake comparator (Lean + con-ron + nanoda)."
+
+alignment:
+  namespace: "FKNChallenge"
+  statements:
+    - source: "Theorem 1.1 (d >= 5 Gibbons-Tsarev linearizability + connected continuation)"
+      lean: "FKNChallenge.thm1_1_gt_linearizes_connected"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by FKNModelComparison.gtFormalTest_linearizes_standard and FKNSingleMapContinuation.gtFormalTest_linearizes_connected."
+    - source: "Theorem 1.2 (n >= 4 local two-flat classification & trichotomy)"
+      lean: "FKNChallenge.thm1_2_twoFlat_local_trichotomy"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by FKNCayleyClassification.definingFunction_local_classification_standard."
+    - source: "Theorems 1.3 & 1.4 (n >= 4 explicit real-analytic non-flatness on every real orbit)"
+      lean: "FKNChallenge.thm1_3_real_orbit_analytic_nonflat"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by FKNExplicitRealFormSolutions.real_orbit_analytic_nonflat."
+    - source: "Theorem 1.4 (n >= 3 complete Sp(2n, R) real determinant orbit classification)"
+      lean: "FKNChallenge.thm1_4_real_orbit_classification"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by FKNRealOrbitClassification.real_det_orbit_classification."
+
+acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, and Palomar Registry tooling."
