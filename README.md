@@ -1,27 +1,53 @@
 # Linearisability of Higher-Dimensional Dispersionless Hirota Equations (FKN-5D)
 
-Standalone, Palomar-ready Lean 4 (`v4.36.0`) formalization of the companion manuscript
-*Linearisability of higher-dimensional dispersionless Hirota equations: two-flat
-hyperplane sections of Lagrangian Grassmannians* (`paper/fkn-5d-linearizability.pdf`).
+Standalone, Palomar-ready Lean 4 (`v4.36.0`) formalization of the main verified results of
+the companion manuscript *Linearisability of higher-dimensional dispersionless Hirota
+equations: two-flat hyperplane sections of Lagrangian Grassmannians*
+(`paper/fkn-5d-linearizability.pdf`).
 
-## Main Verified Results (`Challenge.lean` / `Solution.lean`)
+## Selected Comparator Results (`Challenge.lean` / `Solution.lean` / `comparator.json`)
 
-1. **`FKNChallenge.thm1_1_gt_linearizes_connected`** ($d \ge 5$): every normalized
-   real-analytic defining function $F(U) = 0$ passing the formal three-phase
-   Gibbons–Tsarev compatibility test vanishes identically on the connected component of
-   $0$ in $\Omega \cap \{U \in \operatorname{Sym}_d(\mathbb{R}) : \operatorname{tr} U = 0\}$.
-2. **`FKNChallenge.thm1_2_twoFlat_local_trichotomy`** ($n \ge 4$): every smooth
-   normalized defining function with pointwise decomposable (two-flat) Hessian near $0$
-   agrees locally with the trace hyperplane $\{\operatorname{tr} U = 0\}$, the split
-   Cayley/determinant hypersurface $\{\det(I+\sqrt{c}\,U)=\det(I-\sqrt{c}\,U)\}$, or the
-   conjugate Cayley hypersurface $\{\operatorname{Im}\det(I+i\sqrt{c}\,U)=0\}$.
-3. **`FKNChallenge.thm1_3_real_orbit_analytic_nonflat`** ($n \ge 4$): every canonical
-   real determinant orbit admits an explicit real-analytic solution whose symbol metric
-   is nondegenerate and has non-Ricci-type Riemann curvature.
-4. **`FKNChallenge.thm1_4_real_orbit_classification`** ($n \ge 3$): every
-   conjugation-invariant $\operatorname{Sp}(2n,\mathbb{C})$-transform of $\{\det U = 1\}$
-   is $\operatorname{Sp}(2n,\mathbb{R})$-equivalent to a unique canonical real orbit
-   (count $\lfloor n/2\rfloor + 2$ odd, $n/2 + 3$ even).
+1. **`FKNChallenge.thm1_1_gt_linearizes_connected`** (Manuscript Theorem 1.4, normalized
+   real-analytic continuation core, $d \ge 5$): given a normalized real-analytic defining
+   function $F(U) = 0$ on an open set $\Omega \ni 0$ and supplied pointwise third-order
+   complex Taylor data passing the formal three-phase Gibbons–Tsarev test (`GTFormalTest`),
+   matched to $F$ via `RealTaylorFamily` (symbol and Hessian matched on nearby zeros
+   $\{F = 0\}$, and third derivative matched at $0$ in trace-free symmetric directions),
+   $F$ vanishes identically on the connected component of $0$ in
+   $\Omega \cap \{U \in \operatorname{Sym}_d(\mathbb{R}) : \operatorname{tr} U = 0\}$.
+   (The manuscript's broader Theorem 1.4 also covers symplectic linearisation of general
+   real/complex equations, with the implication from hydrodynamic reductions to the formal
+   GT test given as a paper proof in Proposition 5.1.)
+2. **`FKNChallenge.thm1_2_twoFlat_local_trichotomy`** (Manuscript Theorem 1.5(i), local
+   normalized real-analytic case, $n \ge 4$): every real-analytic (`ContDiffAt ℝ ⊤ F 0`)
+   normalized defining function with pointwise decomposable (two-flat) Hessian along
+   $\{F = 0\}$ near $0$ agrees locally with the trace hyperplane $\{\operatorname{tr} U = 0\}$,
+   the split Cayley/determinant hypersurface $\{\det(I+\sqrt{c}\,U)=\det(I-\sqrt{c}\,U)\}$,
+   or the conjugate Cayley hypersurface $\{\operatorname{Im}\det(I+i\sqrt{c}\,U)=0\}$.
+   (The manuscript also treats real $C^4$ and complex holomorphic germs with general
+   nondegenerate symbols and global complex classification.)
+3. **`FKNChallenge.thm1_3_real_orbit_analytic_nonflat`** (Manuscript Theorems 1.6 & 1.7,
+   $n \ge 4$): constructs an explicit real-analytic solution near $0$ for every canonical
+   real determinant orbit whose symbol metric is nondegenerate at $0$ and has
+   non-Ricci-type Riemann curvature. (Theorem 1.6 in the manuscript also states pointwise
+   existence at every real nondegenerate point via Cauchy–Kovalevskaya.)
+4. **`FKNChallenge.thm1_4_real_orbit_classification`** &
+   **`FKNChallenge.thm1_4_canonical_presentation_exists`** (Manuscript Theorem 1.7 &
+   Lemma 2.3, $n \ge 3$): every conjugation-invariant $\operatorname{Sp}(2n,\mathbb{C})$-transform
+   of $\{\det U = 1\}$ is $\operatorname{Sp}(2n,\mathbb{R})$-equivalent to a unique
+   canonical real orbit index (`thm1_4_real_orbit_classification`), and every canonical
+   index is realized by an explicit complex symplectic presentation
+   (`thm1_4_canonical_presentation_exists`), together establishing the exact real-orbit
+   count ($\lfloor n/2\rfloor + 2$ for odd $n$, $n/2 + 3$ for even $n$).
+5. **`FKNChallenge.thm1_5_degenerate_gt_linearizable_germ`** &
+   **`FKNChallenge.thm1_5_degenerate_rank_locally_constant_germ`** (Manuscript Theorem 1.8,
+   raw-$C^3$ degenerate-symbol results for symbol rank $\ge 5$): every $C^3$ defining
+   function $F$ on an open set $U \subseteq \operatorname{Mat}_d(\mathbb{R})$ whose
+   characteristic symbol at a symmetric zero $p$ has rank $\ge 5$ and which satisfies the
+   cleared Gibbons–Tsarev identity (`ClearedGT`) along the symmetric zero locus is locally
+   linearized on $\operatorname{Sym}_d$ by a single constant real symmetric shear $S_0$,
+   and its characteristic symbol rank is locally constant along the symmetric zero locus
+   near $p$. (Low symbol rank $r \le 4$ remains open as Problem 8.1 in the manuscript.)
 
 ## Verification
 

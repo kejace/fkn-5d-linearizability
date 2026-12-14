@@ -3,15 +3,23 @@ version: "v0.4"
 project:
   name: "Linearisability of higher-dimensional dispersionless Hirota equations (FKN-5D)"
   description: >-
-    Complete pure-Mathlib Lean 4 formalization of the Ferapontov-Kruglikov-Novikov
-    higher-dimensional linearisability theorem: (1) all d >= 5 formal Gibbons-Tsarev
-    linearizability and connected chart-overlap continuation to the trace hyperplane;
-    (2) all n >= 4 local classification of normalized two-flat hypersurface germs into
-    the trace hyperplane and split/conjugate Cayley determinant models; (3) explicit
-    real-analytic non-flat solutions on every real determinant orbit for all n >= 4;
-    and (4) complete Sp(2n, R) classification and census of real forms of {det U = 1}
-    for all n >= 3. Verified across 55 Lean 4.36 module files (1,418 audited public
-    declarations) using only standard foundational axioms.
+    Pure-Mathlib Lean 4 formalization of seven core theorems from the companion
+    manuscript (Theorems 1.4-1.8 and Lemma 2.3): (1) for d >= 5, normalized
+    real-analytic connected continuation to the trace-free symmetric hyperplane
+    under supplied pointwise Taylor data passing the formal three-phase
+    Gibbons-Tsarev test (symbol and Hessian matched on nearby zeros, third
+    derivative matched at 0 in trace-free symmetric directions; core of
+    Theorem 1.4); (2) for n >= 4, local normalized real-analytic two-flat
+    hypersurface trichotomy into the trace hyperplane and split/conjugate Cayley
+    models (local normalized real-analytic case of Theorem 1.5(i)); (3) for
+    n >= 4, an explicit real-analytic non-flat solution example on each canonical
+    real determinant orbit (Theorems 1.6-1.7); (4) for n >= 3, Sp(2n, R) orbit
+    uniqueness and canonical realization of real forms of {det U = 1}
+    (Theorem 1.7 and Lemma 2.3); and (5) raw-C^3 local shear linearisation and
+    local constancy of symbol rank for defining functions of symbol rank >= 5
+    satisfying the cleared Gibbons-Tsarev identity along the symmetric zero locus
+    (Theorem 1.8; low rank <= 4 remains Problem 8.1). Verified across 55 Lean
+    4.36 module files using only standard foundational axioms.
   license: "Apache-2.0"
   authors:
     - "Kristoffer Josefsson"
@@ -117,6 +125,12 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
+    - declaration: "FKNChallenge.thm1_4_canonical_presentation_exists"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
     - declaration: "FKNChallenge.thm1_5_degenerate_gt_linearizable_germ"
       file: "Challenge.lean"
       sorry_count: 0
@@ -148,13 +162,35 @@ automation:
 
 fidelity:
   divergences: >-
-    All four main theorems (d >= 5 formal Gibbons-Tsarev linearizability with connected
-    continuation, n >= 4 local two-flat trichotomy, n >= 4 explicit real-analytic
-    non-flatness on every real orbit, and n >= 3 real determinant orbit classification)
-    are kernel-checked in pure Mathlib. Only the classical algebraic-geometry
-    irreducibility of arbitrary Plucker hyperplane sections (Lemma 2.2(i)), the general
-    Cauchy-Kovalevskaya converse in Theorem 1.3, and the hydrodynamic-reduction-to-GT
-    derivation (Proposition 6.1) remain paper proofs in the companion manuscript.
+    The seven selected Comparator declarations verify the core normalized/local
+    theorems of Manuscripts Theorems 1.4-1.8 and Lemma 2.3 in pure Mathlib, with
+    explicit scope boundaries compared to the broader manuscript statements:
+    (1) thm1_1_gt_linearizes_connected (Theorem 1.4 core) assumes a normalized
+    real-analytic defining function F with supplied Taylor data passing
+    GTFormalTest and matched to F via RealTaylorFamily (symbol and Hessian on
+    nearby zeros, third derivative at 0 in trace-free symmetric directions), and
+    concludes vanishing on the connected component of 0 in Omega cap {tr U = 0};
+    the manuscript's broader Theorem 1.4 covers symplectic linearisation of
+    general real and complex equations, and the implication from hydrodynamic
+    reductions to the formal GT test (Proposition 5.1) is a paper proof.
+    (2) thm1_2_twoFlat_local_trichotomy (Theorem 1.5(i)) covers the local
+    normalized real-analytic case (ContDiffAt R top F 0 requires real analyticity
+    near 0 in Mathlib); the manuscript also treats real C^4 and complex
+    holomorphic germs with general nondegenerate symbols and gives a global
+    complex classification (using irreducibility of Plucker hyperplane sections,
+    Lemma 2.2(i), as a paper proof).
+    (3) thm1_3_real_orbit_analytic_nonflat constructs an explicit real-analytic
+    non-flat example for each canonical real orbit, whereas manuscript
+    Theorem 1.6 states existence at every real nondegenerate point via
+    Cauchy-Kovalevskaya (paper proof).
+    (4) thm1_4_real_orbit_classification and thm1_4_canonical_presentation_exists
+    together establish the Sp(2n, R) orbit classification and realization backing
+    the exact real-orbit census in Theorem 1.7 / Lemma 2.3.
+    (5) thm1_5_degenerate_gt_linearizable_germ and
+    thm1_5_degenerate_rank_locally_constant_germ verify the two rank >= 5
+    conclusions of manuscript Theorem 1.8 for raw C^3 defining functions
+    satisfying ClearedGT along the symmetric zero locus; low symbol rank r <= 4
+    remains open as Problem 8.1.
 
 review:
   status: "self-assessed"
@@ -165,35 +201,40 @@ review:
 alignment:
   namespace: "FKNChallenge"
   statements:
-    - source: "Theorem 1.1 (d >= 5 Gibbons-Tsarev linearizability + connected continuation)"
+    - source: "Manuscript Theorem 1.4 (normalized real-analytic connected continuation core, d >= 5)"
       lean: "FKNChallenge.thm1_1_gt_linearizes_connected"
       module: "Challenge"
       status: "proved"
-      note: "Backed by FKNModelComparison.gtFormalTest_linearizes_standard and FKNSingleMapContinuation.gtFormalTest_linearizes_connected."
-    - source: "Theorem 1.2 (n >= 4 local two-flat classification & trichotomy)"
+      note: "Verifies vanishing on the connected component of 0 in Omega cap {tr U = 0} from supplied GTFormalTest data matched via RealTaylorFamily; general symplectic linearisation and hydrodynamic reduction implication (Proposition 5.1) remain paper steps."
+    - source: "Manuscript Theorem 1.5(i) (local normalized real-analytic two-flat trichotomy, n >= 4)"
       lean: "FKNChallenge.thm1_2_twoFlat_local_trichotomy"
       module: "Challenge"
       status: "proved"
-      note: "Backed by FKNCayleyClassification.definingFunction_local_classification_standard."
-    - source: "Theorems 1.3 & 1.4 (n >= 4 explicit real-analytic non-flatness on every real orbit)"
+      note: "Local normalized real-analytic case (ContDiffAt R top F 0); general real C^4, complex holomorphic, and global complex classification appear in the manuscript."
+    - source: "Manuscript Theorems 1.6 & 1.7 (explicit real-analytic non-flat example on each canonical real orbit, n >= 4)"
       lean: "FKNChallenge.thm1_3_real_orbit_analytic_nonflat"
       module: "Challenge"
       status: "proved"
-      note: "Backed by FKNExplicitRealFormSolutions.real_orbit_analytic_nonflat."
-    - source: "Theorem 1.4 (n >= 3 complete Sp(2n, R) real determinant orbit classification)"
+      note: "Constructs an analytic non-flat example for each canonical real orbit; pointwise existence at every real nondegenerate point (Theorem 1.6) uses Cauchy-Kovalevskaya as a paper proof."
+    - source: "Manuscript Theorem 1.7 & Lemma 2.3 (Sp(2n, R) real determinant orbit uniqueness/classification, n >= 3)"
       lean: "FKNChallenge.thm1_4_real_orbit_classification"
       module: "Challenge"
       status: "proved"
-      note: "Backed by FKNRealOrbitClassification.real_det_orbit_classification."
-    - source: "Theorem 1.5 (Unqualified raw-C^3 degenerate-symbol FKN linearizability, d >= 5, rank >= 5)"
+      note: "Assigns a unique canonical index to every conjugation-invariant presentation; combined with thm1_4_canonical_presentation_exists gives the exact orbit census."
+    - source: "Manuscript Theorem 1.7 & Lemma 2.3 (realization of every canonical real orbit index, n >= 1)"
+      lean: "FKNChallenge.thm1_4_canonical_presentation_exists"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by FKNRealOrbitClassification.canonical_presentation_exists; ensures every canonical index is realized so counting indices equals the exact real-orbit count."
+    - source: "Manuscript Theorem 1.8, part 1 (raw-C^3 local shear linearisation for symbol rank >= 5)"
       lean: "FKNChallenge.thm1_5_degenerate_gt_linearizable_germ"
       module: "Challenge"
       status: "proved"
-      note: "Closes Open Problem (1) unconditionally via FKNDegenerateGermFinal.fkn_degenerate_gt_linearizable_germ."
-    - source: "Theorem 1.5(b) (Local constancy of degenerate symbol rank, rank >= 5)"
+      note: "Verified for C^3 defining functions with symbol rank >= 5 and ClearedGT along the symmetric zero locus (Problem 8.1 for rank <= 4 remains open)."
+    - source: "Manuscript Theorem 1.8, part 2 (local constancy of symbol rank for symbol rank >= 5)"
       lean: "FKNChallenge.thm1_5_degenerate_rank_locally_constant_germ"
       module: "Challenge"
       status: "proved"
-      note: "Backed by FKNDegenerateGermFinal.fkn_degenerate_rank_locally_constant_germ."
+      note: "Verified under the same C^3, rank >= 5, and ClearedGT hypotheses as Theorem 1.8 part 1."
 
 acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, and Palomar Registry tooling."

@@ -233,10 +233,14 @@ def ClearedGT {n : ℕ} (G : Mat ℂ n)
   ∀ x y z, gDot G x x = 0 → gDot G y y = 0 → gDot G z z = 0 →
     gtClearedPoly G H T x y z = 0
 
-/-- **Theorem 1.1 (Global connected Gibbons–Tsarev linearizability, `d ≥ 5`).**
-Every normalized real-analytic defining function `F(U) = 0` on a connected open set
-`Ω` containing `0` that passes the formal three-phase Gibbons–Tsarev test vanishes
-identically along the entire connected component of `0` in `Ω ∩ {U | Uᵀ = U ∧ tr U = 0}`. -/
+/-- **Manuscript Theorem 1.4 (normalized real-analytic connected continuation core, `d ≥ 5`).**
+Every normalized real-analytic defining function `F(U) = 0` (`F 0 = 0`, `fderiv F 0 = tr`,
+`iteratedFDeriv 2 F 0 = 0` on trace-free symmetric matrices) on an open set `Ω` containing `0`,
+equipped with supplied pointwise third-order complex Taylor data `data` satisfying the formal
+three-phase Gibbons–Tsarev compatibility test (`GTFormalTest data`) and matched to `F` via
+`RealTaylorFamily F data` (symbol and Hessian matched to `F` on nearby zeros `{F = 0}`, and
+third derivative matched at `0` in trace-free symmetric directions), vanishes identically on
+the connected component of `0` in `Ω ∩ {U | Uᵀ = U ∧ tr U = 0}`. -/
 theorem thm1_1_gt_linearizes_connected {n : ℕ} (hn : 5 ≤ n) {F : Mat ℝ n → ℝ}
     {Ω : Set (Mat ℝ n)} (h0 : (0 : Mat ℝ n) ∈ Ω) (hFan : ∀ U ∈ Ω, AnalyticAt ℝ F U)
     (hF0 : F 0 = 0) (hDF : ∀ M, M.IsSymm → fderiv ℝ F 0 M = M.trace)
@@ -247,11 +251,13 @@ theorem thm1_1_gt_linearizes_connected {n : ℕ} (hn : 5 ≤ n) {F : Mat ℝ n �
     ∀ U ∈ connectedComponentIn (Ω ∩ {U | IsTraceFreeSymm U}) 0, F U = 0 := by
   sorry
 
-/-- **Theorem 1.2 (Local two-flat trichotomy, `n ≥ 4`).**
-Every smooth normalized defining function `F` with pointwise decomposable (two-flat)
-Hessian along `{F = 0}` near `0` agrees near `0` with the trace hyperplane `{tr U = 0}`,
-the split Cayley/determinant hypersurface `{det(I + √c U) = det(I - √c U)}`, or the
-conjugate Cayley hypersurface `{Im det(I + i√c U) = 0}`. -/
+/-- **Manuscript Theorem 1.5(i) (local normalized real-analytic two-flat trichotomy, `n ≥ 4`).**
+Every real-analytic (`ContDiffAt ℝ ⊤ F 0`, where `⊤ = ω` in Mathlib) normalized defining
+function `F` with pointwise decomposable (two-flat) Hessian along `{F = 0}` near `0` agrees
+near `0` with the trace hyperplane `{tr U = 0}`, the split Cayley/determinant hypersurface
+`{det(I + √c U) = det(I - √c U)}`, or the conjugate Cayley hypersurface
+`{Im det(I + i√c U) = 0}`. (The manuscript also treats real `C⁴` and complex holomorphic
+germs with general nondegenerate symbols and global complex classification.) -/
 theorem thm1_2_twoFlat_local_trichotomy {n : ℕ} (hn : 4 ≤ n) {F : Mat ℝ n → ℝ}
     (hF : ContDiffAt ℝ ⊤ F 0) (hF0 : F 0 = 0)
     (hDF : ∀ M, M.IsSymm → fderiv ℝ F 0 M = M.trace)
@@ -273,10 +279,11 @@ theorem thm1_2_twoFlat_local_trichotomy {n : ℕ} (hn : 4 ≤ n) {F : Mat ℝ n 
             (W + f W • 1).map Complex.ofReal).det).im = 0)) := by
   sorry
 
-/-- **Theorems 1.3 & 1.4 (Explicit real-analytic non-flat solutions on every real orbit, `n ≥ 4`).**
+/-- **Manuscript Theorems 1.6 & 1.7 (analytic non-flat example on each canonical real orbit, `n ≥ 4`).**
 For every dimension `n ≥ 4` and every canonical real determinant orbit `o`, there exists
 an explicit real-analytic solution `u` near `0` whose characteristic symbol metric is
-nondegenerate at `0` and has non-Ricci-type Riemann curvature. -/
+nondegenerate at `0` and has non-Ricci-type Riemann curvature. (The manuscript's Theorem 1.6
+also states pointwise existence at every real nondegenerate point via Cauchy–Kovalevskaya.) -/
 theorem thm1_3_real_orbit_analytic_nonflat {n : ℕ} (hn : 4 ≤ n) (o : RealDetOrbit n) :
     ∃ u : Vec ℝ n → ℝ, AnalyticAt ℝ u 0 ∧
       (∀ᶠ x in 𝓝 0, canonicalGraphEq o (solutionHessian u x)) ∧
@@ -285,10 +292,11 @@ theorem thm1_3_real_orbit_analytic_nonflat {n : ℕ} (hn : 4 ≤ n) (o : RealDet
         kulkarniNomizu (realOrbitMetric o u 0) S := by
   sorry
 
-/-- **Theorem 1.4 (Complete real determinant orbit classification, `n ≥ 3`).**
+/-- **Manuscript Theorem 1.7 & Lemma 2.3 (real determinant orbit classification, `n ≥ 3`).**
 Every conjugation-invariant complex $\operatorname{Sp}(2n, \mathbb{C})$-transform of
 $\{\det U = 1\}$ is $\operatorname{Sp}(2n, \mathbb{R})$-equivalent to a unique canonical
-real orbit `o : RealDetOrbit n`. -/
+real orbit `o : RealDetOrbit n`. Combined with `thm1_4_canonical_presentation_exists`, this
+establishes the exact orbit count ($\lfloor n/2 \rfloor + 2$ for odd $n$, $n/2 + 3$ for even $n$). -/
 theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
     (g : symplecticGroup (Fin n) ℂ)
     (hzero : ∀ F : Frame ℂ n, IsLagrangian F →
@@ -297,11 +305,20 @@ theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
       RealEquivalent {F | sectionValue (g.val * F) = 0} (canonicalZeroSet o) := by
   sorry
 
-/-- **Theorem 1.5 (Unqualified raw-`C³` degenerate-symbol FKN linearizability, `d ≥ 5`, `rank ≥ 5`).**
-Resolves Open Problem (1) without nondegeneracy or analyticity: every `C³` defining function `F`
-on an open set `U ⊆ Mat ℝ d` whose characteristic symbol at a symmetric zero `p` has rank at least `5`
-and which satisfies the cleared Gibbons–Tsarev identity along the symmetric zero locus is locally
-linearized on `Sym_d` by a single constant real symmetric shear `S₀`. -/
+/-- **Manuscript Theorem 1.7 & Lemma 2.3 (realization of every canonical real orbit, `n ≥ 1`).**
+Every canonical real orbit index `o : RealDetOrbit n` is realized as the zero locus of
+`sectionValue (g.val * ·)` for some `g ∈ Sp(2n, ℂ)`. Together with
+`thm1_4_real_orbit_classification`, this justifies the exact real-orbit census. -/
+theorem thm1_4_canonical_presentation_exists {n : ℕ} (hn : 0 < n) (o : RealDetOrbit n) :
+    ∃ g : symplecticGroup (Fin n) ℂ, ∀ F : Frame ℂ n,
+      sectionValue (g.val * F) = 0 ↔ F ∈ canonicalZeroSet o := by
+  sorry
+
+/-- **Manuscript Theorem 1.8, part 1 (raw-`C³` local shear linearisation for symbol rank `≥ 5`).**
+Every `C³` defining function `F` on an open set `U ⊆ Mat ℝ d` whose characteristic symbol at
+a symmetric zero `p` has rank at least `5` and which satisfies the cleared Gibbons–Tsarev
+identity (`ClearedGT`) along the symmetric zero locus is locally linearized on `Sym_d` by a
+single constant real symmetric shear `S₀`. (Low symbol rank `r ≤ 4` remains Open Problem 8.1.) -/
 theorem thm1_5_degenerate_gt_linearizable_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
     (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
     (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)
@@ -312,9 +329,10 @@ theorem thm1_5_degenerate_gt_linearizable_germ {d : ℕ} (F : Mat ℝ d → ℝ)
         (rawSymbol F p * ((u - p) * (1 + S₀ * (u - p))⁻¹)).trace = 0) := by
   sorry
 
-/-- **Theorem 1.5(b) (Local constancy of degenerate symbol rank, `rank ≥ 5`).**
-Under the hypotheses of Theorem 1.5, the characteristic symbol rank is locally constant along
-the symmetric zero set near `p`. -/
+/-- **Manuscript Theorem 1.8, part 2 (local constancy of symbol rank for rank `≥ 5`).**
+Under the hypotheses of Theorem 1.8 (`C³`, symbol rank `≥ 5` at `p`, and `ClearedGT` along
+the symmetric zero locus), the characteristic symbol rank is locally constant along the
+symmetric zero set near `p`. -/
 theorem thm1_5_degenerate_rank_locally_constant_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
     (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
     (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)

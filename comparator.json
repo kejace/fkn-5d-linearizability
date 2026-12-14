@@ -6,6 +6,7 @@
     "FKNChallenge.thm1_2_twoFlat_local_trichotomy",
     "FKNChallenge.thm1_3_real_orbit_analytic_nonflat",
     "FKNChallenge.thm1_4_real_orbit_classification",
+    "FKNChallenge.thm1_4_canonical_presentation_exists",
     "FKNChallenge.thm1_5_degenerate_gt_linearizable_germ",
     "FKNChallenge.thm1_5_degenerate_rank_locally_constant_germ"
   ],

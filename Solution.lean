@@ -419,6 +419,14 @@ theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
     have heq := huniq (toLibOrbit p) hp
     rw [← ofLib_toLib p, heq]
 
+theorem thm1_4_canonical_presentation_exists {n : ℕ} (hn : 0 < n) (o : RealDetOrbit n) :
+    ∃ g : symplecticGroup (Fin n) ℂ, ∀ F : Frame ℂ n,
+      sectionValue (g.val * F) = 0 ↔ F ∈ canonicalZeroSet o := by
+  obtain ⟨g, hg⟩ := FKNRealOrbitClassification.canonical_presentation_exists hn (toLibOrbit o)
+  refine ⟨g, fun F ↦ ?_⟩
+  rw [canonicalZeroSet_eq]
+  exact hg F
+
 theorem thm1_5_degenerate_gt_linearizable_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
     (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
     (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)
