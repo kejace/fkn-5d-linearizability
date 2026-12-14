@@ -233,14 +233,18 @@ def ClearedGT {n : ℕ} (G : Mat ℂ n)
   ∀ x y z, gDot G x x = 0 → gDot G y y = 0 → gDot G z z = 0 →
     gtClearedPoly G H T x y z = 0
 
-/-- **Manuscript Theorem 1.4 (normalized real-analytic connected continuation core, `d ≥ 5`).**
-Every normalized real-analytic defining function `F(U) = 0` (`F 0 = 0`, `fderiv F 0 = tr`,
-`iteratedFDeriv 2 F 0 = 0` on trace-free symmetric matrices) on an open set `Ω` containing `0`,
-equipped with supplied pointwise third-order complex Taylor data `data` satisfying the formal
-three-phase Gibbons–Tsarev compatibility test (`GTFormalTest data`) and matched to `F` via
-`RealTaylorFamily F data` (symbol and Hessian matched to `F` on nearby zeros `{F = 0}`, and
-third derivative matched at `0` in trace-free symmetric directions), vanishes identically on
-the connected component of `0` in `Ω ∩ {U | Uᵀ = U ∧ tr U = 0}`. -/
+/-- **Manuscript Theorem 1.4 (definite-symbol normalized real-analytic connected continuation core, `d ≥ 5`).**
+Every real-analytic defining function `F(U) = 0` normalized to the **definite** identity symbol
+at `0` (`F 0 = 0`, `fderiv F 0 M = M.trace`, `iteratedFDeriv 2 F 0 = 0` on trace-free symmetric
+matrices) on an open set `Ω` containing `0`, equipped with supplied pointwise third-order
+complex Taylor data `data` satisfying the formal three-phase Gibbons–Tsarev compatibility test
+(`GTFormalTest data`) and matched to `F` via `RealTaylorFamily F data` (`(data 0).G = 1`, symbol
+and Hessian matched to `F` on nearby zeros `{F = 0}`, and third derivative matched at `0` in
+trace-free symmetric directions), vanishes identically on the connected component of `0` in
+`Ω ∩ {U | Uᵀ = U ∧ tr U = 0}`. Because `fderiv F 0 = tr` fixes the base-point symbol to `I`,
+this theorem covers only real equations whose characteristic symbol is **definite** at the base
+point; indefinite-symbol equations (`G(0) = J ≠ ±I`), general symplectic linearisation, and the
+hydrodynamic-reduction bridge (Proposition 5.1) are paper proofs in the manuscript. -/
 theorem thm1_1_gt_linearizes_connected {n : ℕ} (hn : 5 ≤ n) {F : Mat ℝ n → ℝ}
     {Ω : Set (Mat ℝ n)} (h0 : (0 : Mat ℝ n) ∈ Ω) (hFan : ∀ U ∈ Ω, AnalyticAt ℝ F U)
     (hF0 : F 0 = 0) (hDF : ∀ M, M.IsSymm → fderiv ℝ F 0 M = M.trace)
@@ -251,13 +255,16 @@ theorem thm1_1_gt_linearizes_connected {n : ℕ} (hn : 5 ≤ n) {F : Mat ℝ n �
     ∀ U ∈ connectedComponentIn (Ω ∩ {U | IsTraceFreeSymm U}) 0, F U = 0 := by
   sorry
 
-/-- **Manuscript Theorem 1.5(i) (local normalized real-analytic two-flat trichotomy, `n ≥ 4`).**
-Every real-analytic (`ContDiffAt ℝ ⊤ F 0`, where `⊤ = ω` in Mathlib) normalized defining
-function `F` with pointwise decomposable (two-flat) Hessian along `{F = 0}` near `0` agrees
-near `0` with the trace hyperplane `{tr U = 0}`, the split Cayley/determinant hypersurface
+/-- **Manuscript Theorem 1.5(i) (local definite-symbol real-analytic two-flat trichotomy, `n ≥ 4`).**
+Every real-analytic (`ContDiffAt ℝ ⊤ F 0`, where `⊤ = ω` in Mathlib) defining function `F`
+normalized to the **definite** identity symbol at `0` (`fderiv ℝ F 0 M = M.trace`) with
+pointwise decomposable (two-flat) Hessian along `{F = 0}` near `0` agrees near `0` with the
+trace hyperplane `{tr U = 0}`, the split Cayley/determinant hypersurface
 `{det(I + √c U) = det(I - √c U)}`, or the conjugate Cayley hypersurface
-`{Im det(I + i√c U) = 0}`. (The manuscript also treats real `C⁴` and complex holomorphic
-germs with general nondegenerate symbols and global complex classification.) -/
+`{Im det(I + i√c U) = 0}`. Because `fderiv F 0 = tr` fixes the base-point symbol to `I`, this
+declaration covers only real-analytic germs whose characteristic symbol is **definite** at `0`;
+indefinite-signature Cayley models (`G(0) = J ≠ ±I`), real `C⁴` and complex holomorphic germs,
+and the global complex classification are paper proofs in the manuscript. -/
 theorem thm1_2_twoFlat_local_trichotomy {n : ℕ} (hn : 4 ≤ n) {F : Mat ℝ n → ℝ}
     (hF : ContDiffAt ℝ ⊤ F 0) (hF0 : F 0 = 0)
     (hDF : ∀ M, M.IsSymm → fderiv ℝ F 0 M = M.trace)
@@ -279,11 +286,13 @@ theorem thm1_2_twoFlat_local_trichotomy {n : ℕ} (hn : 4 ≤ n) {F : Mat ℝ n 
             (W + f W • 1).map Complex.ofReal).det).im = 0)) := by
   sorry
 
-/-- **Manuscript Theorems 1.6 & 1.7 (analytic non-flat example on each canonical real orbit, `n ≥ 4`).**
+/-- **Manuscript Theorem 1.7(ii) (explicit analytic non-flat example on each canonical real orbit, `n ≥ 4`).**
 For every dimension `n ≥ 4` and every canonical real determinant orbit `o`, there exists
 an explicit real-analytic solution `u` near `0` whose characteristic symbol metric is
-nondegenerate at `0` and has non-Ricci-type Riemann curvature. (The manuscript's Theorem 1.6
-also states pointwise existence at every real nondegenerate point via Cauchy–Kovalevskaya.) -/
+nondegenerate at `0` and has non-Ricci-type Riemann curvature. The stronger assertions in the
+final sentence of manuscript Theorem 1.7(ii)—pointwise existence at every real nondegenerate
+point via Cauchy–Kovalevskaya and nonvanishing of the complexified Gibbons–Tsarev residual
+`𝓔`—are paper proofs and are not formalized here. -/
 theorem thm1_3_real_orbit_analytic_nonflat {n : ℕ} (hn : 4 ≤ n) (o : RealDetOrbit n) :
     ∃ u : Vec ℝ n → ℝ, AnalyticAt ℝ u 0 ∧
       (∀ᶠ x in 𝓝 0, canonicalGraphEq o (solutionHessian u x)) ∧

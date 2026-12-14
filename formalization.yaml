@@ -4,17 +4,18 @@ project:
   name: "Linearisability of higher-dimensional dispersionless Hirota equations (FKN-5D)"
   description: >-
     Pure-Mathlib Lean 4 formalization of seven core theorems from the companion
-    manuscript (Theorems 1.4-1.8 and Lemma 2.3): (1) for d >= 5, normalized
-    real-analytic connected continuation to the trace-free symmetric hyperplane
-    under supplied pointwise Taylor data passing the formal three-phase
-    Gibbons-Tsarev test (symbol and Hessian matched on nearby zeros, third
-    derivative matched at 0 in trace-free symmetric directions; core of
-    Theorem 1.4); (2) for n >= 4, local normalized real-analytic two-flat
-    hypersurface trichotomy into the trace hyperplane and split/conjugate Cayley
-    models (local normalized real-analytic case of Theorem 1.5(i)); (3) for
-    n >= 4, an explicit real-analytic non-flat solution example on each canonical
-    real determinant orbit (Theorems 1.6-1.7); (4) for n >= 3, Sp(2n, R) orbit
-    uniqueness and canonical realization of real forms of {det U = 1}
+    manuscript (Theorems 1.4, 1.5(i), 1.7, 1.8, and Lemma 2.3): (1) for d >= 5,
+    definite-symbol (G(0) = I) normalized real-analytic connected continuation to
+    the trace-free symmetric hyperplane under supplied pointwise Taylor data
+    passing the formal three-phase Gibbons-Tsarev test (symbol and Hessian matched
+    on nearby zeros, third derivative matched at 0 in trace-free symmetric
+    directions; definite-symbol core of Theorem 1.4); (2) for n >= 4, local
+    definite-symbol (G(0) = I) real-analytic two-flat hypersurface trichotomy into
+    the trace hyperplane and split/conjugate Cayley models (local definite-symbol
+    real-analytic case of Theorem 1.5(i)); (3) for n >= 4, an explicit
+    real-analytic non-flat solution example on each canonical real determinant
+    orbit (explicit-example core of Theorem 1.7(ii)); (4) for n >= 3, Sp(2n, R)
+    orbit uniqueness and canonical realization of real forms of {det U = 1}
     (Theorem 1.7 and Lemma 2.3); and (5) raw-C^3 local shear linearisation and
     local constancy of symbol rank for defining functions of symbol rank >= 5
     satisfying the cleared Gibbons-Tsarev identity along the symmetric zero locus
@@ -46,9 +47,9 @@ sources:
       - name: "Kristoffer Josefsson"
         role: "author"
     id: "fkn-5d-linearizability-2026"
-    type: "original-proof"
-    location: "paper/fkn-5d-linearizability.tex (Theorems 1.4-1.8)"
-    relationship: "other"
+    type: "preprint"
+    location: "paper/fkn-5d-linearizability.tex (Theorems 1.4, 1.5(i), 1.7, 1.8, Lemma 2.3)"
+    relationship: "formalizes"
     note: "Companion 21-page manuscript included under paper/."
     license: "Apache-2.0"
     author_endorsement: "participated"
@@ -162,27 +163,33 @@ automation:
 
 fidelity:
   divergences: >-
-    The seven selected Comparator declarations verify the core normalized/local
-    theorems of Manuscripts Theorems 1.4-1.8 and Lemma 2.3 in pure Mathlib, with
-    explicit scope boundaries compared to the broader manuscript statements:
-    (1) thm1_1_gt_linearizes_connected (Theorem 1.4 core) assumes a normalized
-    real-analytic defining function F with supplied Taylor data passing
-    GTFormalTest and matched to F via RealTaylorFamily (symbol and Hessian on
-    nearby zeros, third derivative at 0 in trace-free symmetric directions), and
-    concludes vanishing on the connected component of 0 in Omega cap {tr U = 0};
-    the manuscript's broader Theorem 1.4 covers symplectic linearisation of
-    general real and complex equations, and the implication from hydrodynamic
-    reductions to the formal GT test (Proposition 5.1) is a paper proof.
-    (2) thm1_2_twoFlat_local_trichotomy (Theorem 1.5(i)) covers the local
-    normalized real-analytic case (ContDiffAt R top F 0 requires real analyticity
-    near 0 in Mathlib); the manuscript also treats real C^4 and complex
-    holomorphic germs with general nondegenerate symbols and gives a global
-    complex classification (using irreducibility of Plucker hyperplane sections,
-    Lemma 2.2(i), as a paper proof).
+    The seven selected Comparator declarations verify the core theorems of
+    manuscript Theorems 1.4, 1.5(i), 1.7, 1.8, and Lemma 2.3 in pure Mathlib, with
+    explicit scope boundaries compared to the broader manuscript statements (and
+    matching the manuscript's Formal verification paragraph):
+    (1) thm1_1_gt_linearizes_connected (Theorem 1.4 definite-symbol core) assumes
+    a real-analytic defining function F normalized to the definite identity symbol
+    at 0 (fderiv R F 0 M = M.trace and (data 0).G = 1), with supplied Taylor data
+    passing GTFormalTest and matched to F via RealTaylorFamily (symbol and Hessian
+    on nearby zeros, third derivative at 0 in trace-free symmetric directions),
+    and concludes vanishing on the connected component of 0 in Omega cap {tr U = 0}.
+    It therefore covers only real equations whose symbol is definite at the base
+    point; indefinite-symbol equations (G(0) = J != +/-I), general symplectic
+    linearisation of real/complex equations, and the implication from hydrodynamic
+    reductions to the formal GT test (Proposition 5.1) remain paper proofs.
+    (2) thm1_2_twoFlat_local_trichotomy (Theorem 1.5(i) definite-symbol local case)
+    assumes ContDiffAt R top F 0 (real analyticity near 0 in Mathlib) and
+    fderiv R F 0 M = M.trace, so it covers only local real-analytic germs whose
+    symbol is definite at 0. Indefinite-signature Cayley models (G(0) = J != +/-I),
+    real C^4 and complex holomorphic germs, and the global complex classification
+    (using irreducibility of Plucker hyperplane sections, Lemma 2.2(i)) remain
+    paper proofs.
     (3) thm1_3_real_orbit_analytic_nonflat constructs an explicit real-analytic
-    non-flat example for each canonical real orbit, whereas manuscript
-    Theorem 1.6 states existence at every real nondegenerate point via
-    Cauchy-Kovalevskaya (paper proof).
+    non-flat solution near 0 for each canonical real orbit; the stronger claims in
+    the final sentence of manuscript Theorem 1.7(ii) (pointwise existence at every
+    real nondegenerate point via Cauchy-Kovalevskaya, and nonvanishing of the
+    complexified Gibbons-Tsarev residual) and the Cauchy-Kovalevskaya converse in
+    Theorem 1.6 remain paper proofs and are not formalized.
     (4) thm1_4_real_orbit_classification and thm1_4_canonical_presentation_exists
     together establish the Sp(2n, R) orbit classification and realization backing
     the exact real-orbit census in Theorem 1.7 / Lemma 2.3.
@@ -201,21 +208,21 @@ review:
 alignment:
   namespace: "FKNChallenge"
   statements:
-    - source: "Manuscript Theorem 1.4 (normalized real-analytic connected continuation core, d >= 5)"
+    - source: "Manuscript Theorem 1.4 (definite-symbol normalized real-analytic connected continuation core, d >= 5)"
       lean: "FKNChallenge.thm1_1_gt_linearizes_connected"
       module: "Challenge"
       status: "proved"
-      note: "Verifies vanishing on the connected component of 0 in Omega cap {tr U = 0} from supplied GTFormalTest data matched via RealTaylorFamily; general symplectic linearisation and hydrodynamic reduction implication (Proposition 5.1) remain paper steps."
-    - source: "Manuscript Theorem 1.5(i) (local normalized real-analytic two-flat trichotomy, n >= 4)"
+      note: "Assumes definite identity base-point symbol (fderiv F 0 = tr, (data 0).G = 1) and verifies vanishing on the connected component of 0 in Omega cap {tr U = 0} from supplied GTFormalTest data matched via RealTaylorFamily; indefinite-symbol equations (G(0) = J != +/-I), general symplectic linearisation, and the hydrodynamic reduction bridge (Proposition 5.1) remain paper proofs."
+    - source: "Manuscript Theorem 1.5(i) (local definite-symbol real-analytic two-flat trichotomy, n >= 4)"
       lean: "FKNChallenge.thm1_2_twoFlat_local_trichotomy"
       module: "Challenge"
       status: "proved"
-      note: "Local normalized real-analytic case (ContDiffAt R top F 0); general real C^4, complex holomorphic, and global complex classification appear in the manuscript."
-    - source: "Manuscript Theorems 1.6 & 1.7 (explicit real-analytic non-flat example on each canonical real orbit, n >= 4)"
+      note: "Local definite-symbol (fderiv F 0 = tr) real-analytic case (ContDiffAt R top F 0); indefinite-signature Cayley models (G(0) = J != +/-I), real C^4, complex holomorphic, and global complex classification remain paper proofs."
+    - source: "Manuscript Theorem 1.7(ii) (explicit real-analytic non-flat example on each canonical real orbit, n >= 4)"
       lean: "FKNChallenge.thm1_3_real_orbit_analytic_nonflat"
       module: "Challenge"
       status: "proved"
-      note: "Constructs an analytic non-flat example for each canonical real orbit; pointwise existence at every real nondegenerate point (Theorem 1.6) uses Cauchy-Kovalevskaya as a paper proof."
+      note: "Constructs an explicit real-analytic non-flat solution near 0 for each canonical real orbit; the remaining assertions in the final sentence of Theorem 1.7(ii) (pointwise existence at every real nondegenerate point via Cauchy-Kovalevskaya and nonvanishing of the complexified Gibbons-Tsarev residual) are paper proofs and are not formalized."
     - source: "Manuscript Theorem 1.7 & Lemma 2.3 (Sp(2n, R) real determinant orbit uniqueness/classification, n >= 3)"
       lean: "FKNChallenge.thm1_4_real_orbit_classification"
       module: "Challenge"
