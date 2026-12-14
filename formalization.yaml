@@ -16,7 +16,7 @@ project:
     an explicit real-analytic non-flat solution example on each canonical real
     determinant orbit (explicit-example core of Theorem 1.7(ii)); (4) for n >= 3,
     Sp(2n, R) orbit uniqueness and canonical realization of real forms of
-    {det U = 1} (first sentence of Theorem 1.7(ii) and Lemma 2.3(ii)); and (5)
+    {det U = 1} (second sentence (orbit-classification clause) of Theorem 1.7(ii) and Lemma 2.3(ii)); and (5)
     raw-C^3 local shear linearisation and local constancy of symbol rank for
     defining functions of symbol rank >= 5 satisfying the cleared Gibbons-Tsarev
     identity along the symmetric zero locus (Theorem 1.8; low rank <= 4 remains
@@ -198,7 +198,7 @@ fidelity:
     Theorem 1.6 remain paper proofs and are not formalized.
     (4) thm1_4_real_orbit_classification and thm1_4_canonical_presentation_exists
     together establish the Sp(2n, R) orbit classification and realization backing
-    the first sentence of Theorem 1.7(ii) and Lemma 2.3(ii); Theorem 1.7(i) and
+    the second sentence (orbit-classification clause) of Theorem 1.7(ii) and Lemma 2.3(ii); Theorem 1.7(i) and
     Lemma 2.3(i) remain paper proofs.
     (5) thm1_5_degenerate_gt_linearizable_germ and
     thm1_5_degenerate_rank_locally_constant_germ verify the two rank >= 5
@@ -230,12 +230,12 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Constructs an explicit real-analytic non-flat solution near 0 for each canonical real orbit; the remaining assertions in the final sentence of Theorem 1.7(ii) (pointwise existence at every real nondegenerate point via Cauchy-Kovalevskaya and nonvanishing of the complexified Gibbons-Tsarev residual) are paper proofs and are not formalized."
-    - source: "Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (Sp(2n, R) real determinant orbit uniqueness/classification, n >= 3)"
+    - source: "Manuscript Theorem 1.7(ii) (second sentence (orbit-classification clause)) & Lemma 2.3(ii) (Sp(2n, R) real determinant orbit uniqueness/classification, n >= 3)"
       lean: "FKNChallenge.thm1_4_real_orbit_classification"
       module: "Challenge"
       status: "proved"
       note: "Assigns a unique canonical index to every conjugation-invariant presentation; combined with thm1_4_canonical_presentation_exists gives the exact orbit census in Theorem 1.7(ii) and Lemma 2.3(ii) (Theorem 1.7(i) and Lemma 2.3(i) remain paper proofs)."
-    - source: "Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (realization of every canonical real orbit index, n >= 1)"
+    - source: "Manuscript Theorem 1.7(ii) (second sentence (orbit-classification clause)) & Lemma 2.3(ii) (realization of every canonical real orbit index, n >= 1)"
       lean: "FKNChallenge.thm1_4_canonical_presentation_exists"
       module: "Challenge"
       status: "proved"

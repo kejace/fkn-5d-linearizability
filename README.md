@@ -40,8 +40,7 @@ equations: two-flat hyperplane sections of Lagrangian Grassmannians*
    Cauchy–Kovalevskaya and nonvanishing of the complexified Gibbons–Tsarev residual
    $\mathcal{E}$—are paper proofs and are not formalized here.)
 4. **`FKNChallenge.thm1_4_real_orbit_classification`** &
-   **`FKNChallenge.thm1_4_canonical_presentation_exists`** (Manuscript Theorem 1.7(ii) [first
-   sentence] & Lemma 2.3(ii), $n \ge 3$): every conjugation-invariant
+   **`FKNChallenge.thm1_4_canonical_presentation_exists`** (Manuscript Theorem 1.7(ii) [second sentence (orbit-classification clause)] & Lemma 2.3(ii), $n \ge 3$): every conjugation-invariant
    $\operatorname{Sp}(2n,\mathbb{C})$-transform of $\{\det U = 1\}$ is
    $\operatorname{Sp}(2n,\mathbb{R})$-equivalent to a unique canonical real orbit index
    (`thm1_4_real_orbit_classification`), and every canonical index is realized by an explicit

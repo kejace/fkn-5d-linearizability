@@ -302,7 +302,7 @@ theorem thm1_3_real_orbit_analytic_nonflat {n : ℕ} (hn : 4 ≤ n) (o : RealDet
         kulkarniNomizu (realOrbitMetric o u 0) S := by
   sorry
 
-/-- **Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (real determinant orbit classification, `n ≥ 3`).**
+/-- **Manuscript Theorem 1.7(ii) (second sentence (orbit-classification clause)) & Lemma 2.3(ii) (real determinant orbit classification, `n ≥ 3`).**
 Every conjugation-invariant complex $\operatorname{Sp}(2n, \mathbb{C})$-transform of
 $\{\det U = 1\}$ is $\operatorname{Sp}(2n, \mathbb{R})$-equivalent to a unique canonical
 real orbit `o : RealDetOrbit n`. Combined with `thm1_4_canonical_presentation_exists`, this
@@ -316,7 +316,7 @@ theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
       RealEquivalent {F | sectionValue (g.val * F) = 0} (canonicalZeroSet o) := by
   sorry
 
-/-- **Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (realization of every canonical real orbit, `n ≥ 1`).**
+/-- **Manuscript Theorem 1.7(ii) (second sentence (orbit-classification clause)) & Lemma 2.3(ii) (realization of every canonical real orbit, `n ≥ 1`).**
 Every canonical real orbit index `o : RealDetOrbit n` is realized as the zero locus of
 `sectionValue (g.val * ·)` for some `g ∈ Sp(2n, ℂ)`. Together with
 `thm1_4_real_orbit_classification`, this justifies the exact real-orbit census.
