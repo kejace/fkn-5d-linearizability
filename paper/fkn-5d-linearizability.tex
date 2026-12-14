@@ -1484,8 +1484,62 @@ normal-form classification~\cite{DF10,FKN21}.
 \section{Four-dimensional contrast and computational cross-checks}
 \label{sec:4d-contrast}
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!65, rounded corners=2.5pt, fill=black!3, align=center, inner sep=6pt, text width=6.1cm, minimum height=4.85cm},
+  rulingA/.style={draw=blue!65!black, thick},
+  rulingB/.style={draw=red!68!black, thick, densely dashed},
+  cone/.style={draw=black!75, thick}
+]
+  % Left panel: d = 4
+  \node[box] (L) at (0,0) {};
+  \node[font=\footnotesize\bfseries, anchor=north] at (L.north) [yshift=-6pt] {$d = 4$: reducible null Grassmannian};
+  \begin{scope}[shift={(-0.25,0.18)}]
+    % Hyperboloid quadric Q_G in P^3 with two rulings
+    \draw[cone, fill=black!6, fill opacity=0.45]
+      (-1.35, 0.92) .. controls (-0.72, 0.22) and (-0.72,-0.22) .. (-1.35,-0.92)
+      -- (1.35,-0.92) .. controls (0.72,-0.22) and (0.72, 0.22) .. (1.35, 0.92) -- cycle;
+    % Alpha ruling (blue)
+    \foreach \t in {-0.85,-0.42,0.0,0.42,0.85}{
+      \draw[rulingA] ({\t*1.05 - 0.46}, 0.90) -- ({\t*1.05 + 0.46}, -0.90);
+    }
+    % Beta ruling (red dashed)
+    \foreach \t in {-0.85,-0.42,0.0,0.42,0.85}{
+      \draw[rulingB] ({\t*1.05 + 0.46}, 0.90) -- ({\t*1.05 - 0.46}, -0.90);
+    }
+    \node[font=\scriptsize, blue!65!black, anchor=west] at (1.36, 0.52) {$\PP^1_\alpha \subset \Lambda^2_+$};
+    \node[font=\scriptsize, red!68!black, anchor=west] at (1.36,-0.52) {$\PP^1_\beta \subset \Lambda^2_-$};
+  \end{scope}
+  \node[font=\scriptsize, align=center, anchor=south] at (L.south) [yshift=7pt]
+    {$\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$\\[2pt]
+     $\Weyl = S^2_0(\Lambda^2_+) \oplus S^2_0(\Lambda^2_-)$: half-flat escapes};
+
+  % Right panel: d >= 5
+  \node[box] (R) at (7.1,0) {};
+  \node[font=\footnotesize\bfseries, anchor=north] at (R.north) [yshift=-6pt] {$d \ge 5$: irreducible $\OG(2,d)$};
+  \begin{scope}[shift={(7.1,0.18)}]
+    \draw[cone, fill=teal!10!black!6, fill opacity=0.55]
+      (0,0.02) ellipse (1.68cm and 0.88cm);
+    \draw[draw=teal!60!black, thick]
+      (-1.18, 0.02) .. controls (-0.60, 0.58) and (0.60, 0.58) .. (1.18, 0.02)
+      .. controls (0.60,-0.54) and (-0.60,-0.54) .. (-1.18, 0.02);
+    \fill[black!85] (-0.92, 0.24) circle (1.8pt) node[above left=0pt, font=\scriptsize] {$\Pi_1$};
+    \fill[black!85] ( 0.92, 0.24) circle (1.8pt) node[above right=0pt, font=\scriptsize] {$\Pi_2$};
+    \fill[black!85] ( 0.00,-0.46) circle (1.8pt) node[below=1pt, font=\scriptsize] {$\Pi_3$};
+    \draw[->, >=Stealth, thick, teal!55!black] (-0.82, 0.28) to[bend left=14] node[below=2pt, font=\scriptsize] {$\SO(d,\C)$} (0.82, 0.28);
+  \end{scope}
+  \node[font=\scriptsize, align=center, anchor=south] at (R.south) [yshift=7pt]
+    {single irreducible component ($\dim = 2d-5$)\\[2pt]
+     $h|_{\mathcal{I}} = 0 \implies \Weyl_G = 0 \implies$ linearisable};
+\end{tikzpicture}
+\caption{Geometric origin of the $d = 4$ versus $d \ge 5$ dichotomy: in four dimensions the null quadric $Q_G \subset \PP^3$ carries two disjoint rulings $\PP^1_\alpha \sqcup \PP^1_\beta$, permitting nonlinear half-flat equations (such as the heavenly equations); for $d \ge 5$, the orthogonal Grassmannian $\OG(2,d)$ is irreducible, forcing the entire Weyl tensor to vanish.}
+\label{fig:null-quadric-dichotomy}
+\end{figure}
+
 In dimension $d = 4$, the splitting $\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$
-of Remark~\ref{rem:4d-contrast} mirrors the decomposition of the
+of Remark~\ref{rem:4d-contrast} (Figure~\ref{fig:null-quadric-dichotomy}) mirrors the decomposition of the
 four-dimensional Weyl module into two five-dimensional irreducibles
 $S^2_0(\Lambda^2_+) \oplus S^2_0(\Lambda^2_-)$. Half-flat equations preserve
 one chirality while annihilating the other, and Kruglikov and
@@ -1519,8 +1573,24 @@ Lemma~\ref{lem:intrinsic-2nd}, and the $C^4$ fourth-order prolongation ODE in
 Theorem~\ref{thm:twoflat}\textup{(i)}. When $\det G = 0$, neither tool is
 available. In this section we outline the inverse-free proof of
 Theorem~\ref{thm:degenerate-gt}---requiring only raw $C^3$ regularity and
-$\rank G(p) \ge 5$---together with its explicit sharpness controls and its
-Lean~4 formalisation across eight dedicated modules ($4{,}278$ lines).
+$\rank G(p) \ge 5$---together with its explicit sharpness controls
+(Figure~\ref{fig:degenerate-shear}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzcd}[column sep=4.6em, row sep=2.8em]
+  \begin{array}{c}\text{Raw } C^3 \text{ germ } F=0\\ \rank G(p) \ge 5\end{array}
+    \arrow[r, "\text{cleared 5-term GT}"]
+    \arrow[d, "\R^d = V_{\mathrm{nd}} \oplus \ker G(p)"']
+  & H(x,y) = 0 \text{ on } \mathcal{N}_G^{\perp}
+    \arrow[d, "{\text{inverse-free }(S,C)}"] \\
+  \begin{array}{c}\text{constant shear } S_0 \in \Sym_d(\R)\\ \rank G(u) \equiv \rank G(p)\end{array}
+  & \begin{array}{c}G(u) = A(u)^{-\top} G(p)\,A(u)^{-1}\\ A(u) := I + S_0(u-p)\end{array}
+    \arrow[l, "\text{Riccati ODE}"']
+\end{tikzcd}
+\caption{Inverse-free linearisation diagram for degenerate symbols of rank $r = \rank G(p) \ge 5$ (Theorem~\ref{thm:degenerate-gt}). Null triples engaging $\ker G(p)$ force $H$ to vanish on all $G$-orthogonal null pairs, uniquely reconstructing the $C^1$ Riccati data $(S,C)$ without $G^{-1}$ and integrating to a single constant real symmetric shear $S_0$ that preserves $\rank G(u)$ locally. At $r = 4$ the reconstruction fails and the second heavenly cylinder escapes (Proposition~\ref{prop:sharpness}\textup{(ii)}).}
+\label{fig:degenerate-shear}
+\end{figure}
 
 \subsection{Quadric vanishing with radicals and inverse-free \texorpdfstring{$(S,C)$}{(S,C)} reconstruction}
 
