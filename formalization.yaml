@@ -4,23 +4,24 @@ project:
   name: "Linearisability of higher-dimensional dispersionless Hirota equations (FKN-5D)"
   description: >-
     Pure-Mathlib Lean 4 formalization of seven core theorems from the companion
-    manuscript (Theorems 1.4, 1.5(i), 1.7, 1.8, and Lemma 2.3): (1) for d >= 5,
-    definite-symbol (G(0) = I) normalized real-analytic connected continuation to
-    the trace-free symmetric hyperplane under supplied pointwise Taylor data
-    passing the formal three-phase Gibbons-Tsarev test (symbol and Hessian matched
-    on nearby zeros, third derivative matched at 0 in trace-free symmetric
-    directions; definite-symbol core of Theorem 1.4); (2) for n >= 4, local
-    definite-symbol (G(0) = I) real-analytic two-flat hypersurface trichotomy into
-    the trace hyperplane and split/conjugate Cayley models (local definite-symbol
-    real-analytic case of Theorem 1.5(i)); (3) for n >= 4, an explicit
-    real-analytic non-flat solution example on each canonical real determinant
-    orbit (explicit-example core of Theorem 1.7(ii)); (4) for n >= 3, Sp(2n, R)
-    orbit uniqueness and canonical realization of real forms of {det U = 1}
-    (Theorem 1.7 and Lemma 2.3); and (5) raw-C^3 local shear linearisation and
-    local constancy of symbol rank for defining functions of symbol rank >= 5
-    satisfying the cleared Gibbons-Tsarev identity along the symmetric zero locus
-    (Theorem 1.8; low rank <= 4 remains Problem 8.1). Verified across 55 Lean
-    4.36 module files using only standard foundational axioms.
+    manuscript (Theorems 1.4, 1.5(i), 1.7(ii), 1.8, and Lemma 2.3(ii)): (1) for
+    d >= 5, second-order-normalised definite-symbol (G(0) = I, vanishing
+    base-point Hessian on Sym_d via (data 0).H = 0) real-analytic connected
+    continuation to the trace-free symmetric hyperplane under supplied pointwise
+    Taylor data passing the formal three-phase Gibbons-Tsarev test (core of
+    Theorem 1.4); (2) for n >= 4, local second-order-normalised definite-symbol
+    (G(0) = I, vanishing base-point Hessian on trace-free symmetric matrices)
+    real-analytic two-flat hypersurface trichotomy into the trace hyperplane and
+    split/conjugate Cayley models (local core of Theorem 1.5(i)); (3) for n >= 4,
+    an explicit real-analytic non-flat solution example on each canonical real
+    determinant orbit (explicit-example core of Theorem 1.7(ii)); (4) for n >= 3,
+    Sp(2n, R) orbit uniqueness and canonical realization of real forms of
+    {det U = 1} (first sentence of Theorem 1.7(ii) and Lemma 2.3(ii)); and (5)
+    raw-C^3 local shear linearisation and local constancy of symbol rank for
+    defining functions of symbol rank >= 5 satisfying the cleared Gibbons-Tsarev
+    identity along the symmetric zero locus (Theorem 1.8; low rank <= 4 remains
+    Problem 8.1). Verified across 55 Lean 4.36 module files using only standard
+    foundational axioms.
   license: "Apache-2.0"
   authors:
     - "Kristoffer Josefsson"
@@ -48,7 +49,7 @@ sources:
         role: "author"
     id: "fkn-5d-linearizability-2026"
     type: "preprint"
-    location: "paper/fkn-5d-linearizability.tex (Theorems 1.4, 1.5(i), 1.7, 1.8, Lemma 2.3)"
+    location: "paper/fkn-5d-linearizability.tex (Theorems 1.4, 1.5(i), 1.7(ii), 1.8, Lemma 2.3(ii))"
     relationship: "formalizes"
     note: "Companion 21-page manuscript included under paper/."
     license: "Apache-2.0"
@@ -164,26 +165,31 @@ automation:
 fidelity:
   divergences: >-
     The seven selected Comparator declarations verify the core theorems of
-    manuscript Theorems 1.4, 1.5(i), 1.7, 1.8, and Lemma 2.3 in pure Mathlib, with
-    explicit scope boundaries compared to the broader manuscript statements (and
-    matching the manuscript's Formal verification paragraph):
-    (1) thm1_1_gt_linearizes_connected (Theorem 1.4 definite-symbol core) assumes
-    a real-analytic defining function F normalized to the definite identity symbol
-    at 0 (fderiv R F 0 M = M.trace and (data 0).G = 1), with supplied Taylor data
-    passing GTFormalTest and matched to F via RealTaylorFamily (symbol and Hessian
-    on nearby zeros, third derivative at 0 in trace-free symmetric directions),
-    and concludes vanishing on the connected component of 0 in Omega cap {tr U = 0}.
-    It therefore covers only real equations whose symbol is definite at the base
-    point; indefinite-symbol equations (G(0) = J != +/-I), general symplectic
+    manuscript Theorems 1.4, 1.5(i), 1.7(ii), 1.8, and Lemma 2.3(ii) in pure
+    Mathlib, with explicit scope boundaries compared to the broader manuscript
+    statements (matching the manuscript's Formal verification paragraph):
+    (1) thm1_1_gt_linearizes_connected (Theorem 1.4 second-order-normalised
+    definite-symbol core) assumes a real-analytic defining function F normalized
+    at 0 to the definite identity symbol (fderiv R F 0 M = M.trace, (data 0).G = 1)
+    AND vanishing base-point Hessian (iteratedFDeriv R 2 F 0 ![X, Y] = 0 on
+    trace-free symmetric matrices, and full vanishing of the base-point Hessian
+    of F on Sym_n via (data 0).H = 0 in RealTaylorFamily), with supplied Taylor
+    data passing GTFormalTest and matched to F via RealTaylorFamily, and concludes
+    vanishing on the connected component of 0 in Omega cap {tr U = 0}. Reducing a
+    general definite germ to this second-order normal form (shear-and-gauge
+    normalisation and the pointwise step from the GT test to two-flatness at 0),
+    indefinite-symbol equations (G(0) = J != +/-I), general symplectic
     linearisation of real/complex equations, and the implication from hydrodynamic
     reductions to the formal GT test (Proposition 5.1) remain paper proofs.
-    (2) thm1_2_twoFlat_local_trichotomy (Theorem 1.5(i) definite-symbol local case)
-    assumes ContDiffAt R top F 0 (real analyticity near 0 in Mathlib) and
-    fderiv R F 0 M = M.trace, so it covers only local real-analytic germs whose
-    symbol is definite at 0. Indefinite-signature Cayley models (G(0) = J != +/-I),
-    real C^4 and complex holomorphic germs, and the global complex classification
-    (using irreducibility of Plucker hyperplane sections, Lemma 2.2(i)) remain
-    paper proofs.
+    (2) thm1_2_twoFlat_local_trichotomy (Theorem 1.5(i) second-order-normalised
+    definite-symbol local core) assumes ContDiffAt R top F 0 (real analyticity
+    near 0 in Mathlib), fderiv R F 0 M = M.trace (definite identity symbol), AND
+    vanishing base-point Hessian on trace-free symmetric directions
+    (hD2 : iteratedFDeriv R 2 F 0 ![X, Y] = 0). Reducing a general definite germ
+    to this second-order normal form (shear-and-gauge normalisation),
+    indefinite-signature Cayley models (G(0) = J != +/-I), real C^4 and complex
+    holomorphic germs, and the global complex classification (using irreducibility
+    of Plucker hyperplane sections, Lemma 2.2(i)) remain paper proofs.
     (3) thm1_3_real_orbit_analytic_nonflat constructs an explicit real-analytic
     non-flat solution near 0 for each canonical real orbit; the stronger claims in
     the final sentence of manuscript Theorem 1.7(ii) (pointwise existence at every
@@ -192,7 +198,8 @@ fidelity:
     Theorem 1.6 remain paper proofs and are not formalized.
     (4) thm1_4_real_orbit_classification and thm1_4_canonical_presentation_exists
     together establish the Sp(2n, R) orbit classification and realization backing
-    the exact real-orbit census in Theorem 1.7 / Lemma 2.3.
+    the first sentence of Theorem 1.7(ii) and Lemma 2.3(ii); Theorem 1.7(i) and
+    Lemma 2.3(i) remain paper proofs.
     (5) thm1_5_degenerate_gt_linearizable_germ and
     thm1_5_degenerate_rank_locally_constant_germ verify the two rank >= 5
     conclusions of manuscript Theorem 1.8 for raw C^3 defining functions
@@ -208,31 +215,31 @@ review:
 alignment:
   namespace: "FKNChallenge"
   statements:
-    - source: "Manuscript Theorem 1.4 (definite-symbol normalized real-analytic connected continuation core, d >= 5)"
+    - source: "Manuscript Theorem 1.4 (second-order-normalised definite-symbol real-analytic connected continuation core, d >= 5)"
       lean: "FKNChallenge.thm1_1_gt_linearizes_connected"
       module: "Challenge"
       status: "proved"
-      note: "Assumes definite identity base-point symbol (fderiv F 0 = tr, (data 0).G = 1) and verifies vanishing on the connected component of 0 in Omega cap {tr U = 0} from supplied GTFormalTest data matched via RealTaylorFamily; indefinite-symbol equations (G(0) = J != +/-I), general symplectic linearisation, and the hydrodynamic reduction bridge (Proposition 5.1) remain paper proofs."
-    - source: "Manuscript Theorem 1.5(i) (local definite-symbol real-analytic two-flat trichotomy, n >= 4)"
+      note: "Assumes definite identity base-point symbol (fderiv F 0 = tr, (data 0).G = 1) AND vanishing base-point Hessian (iteratedFDeriv 2 F 0 = 0 on trace-free symmetric matrices and full vanishing on Sym_n via (data 0).H = 0), verifying vanishing on the connected component of 0 in Omega cap {tr U = 0} from supplied GTFormalTest data matched via RealTaylorFamily. Shear-and-gauge reduction to this second-order normal form, the pointwise GT-to-two-flat step at 0, indefinite-symbol equations (G(0) = J != +/-I), general symplectic linearisation, and the hydrodynamic reduction bridge (Proposition 5.1) remain paper proofs."
+    - source: "Manuscript Theorem 1.5(i) (local second-order-normalised definite-symbol real-analytic two-flat trichotomy, n >= 4)"
       lean: "FKNChallenge.thm1_2_twoFlat_local_trichotomy"
       module: "Challenge"
       status: "proved"
-      note: "Local definite-symbol (fderiv F 0 = tr) real-analytic case (ContDiffAt R top F 0); indefinite-signature Cayley models (G(0) = J != +/-I), real C^4, complex holomorphic, and global complex classification remain paper proofs."
+      note: "Local real-analytic (ContDiffAt R top F 0) case normalized to definite identity symbol (fderiv F 0 = tr) AND vanishing base-point Hessian on trace-free symmetric directions (hD2). Shear-and-gauge reduction to this second-order normal form, indefinite-signature Cayley models (G(0) = J != +/-I), real C^4, complex holomorphic, and global complex classification remain paper proofs."
     - source: "Manuscript Theorem 1.7(ii) (explicit real-analytic non-flat example on each canonical real orbit, n >= 4)"
       lean: "FKNChallenge.thm1_3_real_orbit_analytic_nonflat"
       module: "Challenge"
       status: "proved"
       note: "Constructs an explicit real-analytic non-flat solution near 0 for each canonical real orbit; the remaining assertions in the final sentence of Theorem 1.7(ii) (pointwise existence at every real nondegenerate point via Cauchy-Kovalevskaya and nonvanishing of the complexified Gibbons-Tsarev residual) are paper proofs and are not formalized."
-    - source: "Manuscript Theorem 1.7 & Lemma 2.3 (Sp(2n, R) real determinant orbit uniqueness/classification, n >= 3)"
+    - source: "Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (Sp(2n, R) real determinant orbit uniqueness/classification, n >= 3)"
       lean: "FKNChallenge.thm1_4_real_orbit_classification"
       module: "Challenge"
       status: "proved"
-      note: "Assigns a unique canonical index to every conjugation-invariant presentation; combined with thm1_4_canonical_presentation_exists gives the exact orbit census."
-    - source: "Manuscript Theorem 1.7 & Lemma 2.3 (realization of every canonical real orbit index, n >= 1)"
+      note: "Assigns a unique canonical index to every conjugation-invariant presentation; combined with thm1_4_canonical_presentation_exists gives the exact orbit census in Theorem 1.7(ii) and Lemma 2.3(ii) (Theorem 1.7(i) and Lemma 2.3(i) remain paper proofs)."
+    - source: "Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (realization of every canonical real orbit index, n >= 1)"
       lean: "FKNChallenge.thm1_4_canonical_presentation_exists"
       module: "Challenge"
       status: "proved"
-      note: "Backed by FKNRealOrbitClassification.canonical_presentation_exists; ensures every canonical index is realized so counting indices equals the exact real-orbit count."
+      note: "Backed by FKNRealOrbitClassification.canonical_presentation_exists; ensures every canonical index is realized so counting indices equals the exact real-orbit count in Theorem 1.7(ii) and Lemma 2.3(ii) (Theorem 1.7(i) and Lemma 2.3(i) remain paper proofs)."
     - source: "Manuscript Theorem 1.8, part 1 (raw-C^3 local shear linearisation for symbol rank >= 5)"
       lean: "FKNChallenge.thm1_5_degenerate_gt_linearizable_germ"
       module: "Challenge"

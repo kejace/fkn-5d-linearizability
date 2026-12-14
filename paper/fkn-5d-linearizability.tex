@@ -379,24 +379,31 @@ with Mathlib using only the standard foundational axioms (propositional
 extensionality, classical choice, and quotient soundness), with no unproved
 placeholders and no trusted external evaluation. Specifically, the seven
 independently checked Comparator declarations in \texttt{Challenge.lean} verify:
-(i)~for $d \ge 5$, the definite-symbol ($G(0) = I$) normalised real-analytic
-connected-continuation core of Theorem~\ref{thm:unconditional} from supplied
-pointwise third-order Taylor data satisfying the formal three-phase
-Gibbons--Tsarev test; (ii)~for $n \ge 4$, the local definite-symbol ($G(0) = I$)
+(i)~for $d \ge 5$, the second-order-normalised definite-symbol core of
+Theorem~\ref{thm:unconditional} ($F(0)=0$, $dF_0=\tr$ so $G(0)=I$, vanishing
+base-point Hessian $d^2 F_0 = 0$ on $\Sym_d(\R)$ via $(data\,0).H = 0$, and
+supplied pointwise third-order Taylor data satisfying the formal three-phase
+Gibbons--Tsarev test); (ii)~for $n \ge 4$, the local second-order-normalised
+definite-symbol ($G(0) = I$, $d^2 F_0 = 0$ on trace-free symmetric matrices)
 real-analytic case of Theorem~\ref{thm:twoflat}\textup{(i)}; (iii)~for $n \ge 4$,
 existence of an explicit real-analytic non-flat solution near $0$ on each
 canonical real determinant orbit (supporting Theorem~\ref{thm:real-forms}\textup{(ii)});
 (iv)~for $n \ge 3$, the $\Sp(2n,\R)$ real-orbit uniqueness and canonical
-realisation backing Theorem~\ref{thm:real-forms} and Lemma~\ref{lem:real-forms};
-and (v)~both conclusions of Theorem~\ref{thm:degenerate-gt} for raw-$C^3$
-defining functions with $\rank G(p) \ge 5$ (low symbol rank $r \le 4$ remains
-Problem~\ref{prob:low-rank}). The broader manuscript statements that remain
-paper proofs---and are not covered by the seven Comparator declarations---are
-the indefinite-signature ($G(0) = J \neq \pm I$) and general symplectic
-linearisation steps of Theorem~\ref{thm:unconditional}, the real $C^4$,
-indefinite-signature, complex holomorphic, and global complex cases of
-Theorem~\ref{thm:twoflat} (including irreducibility of Pl\"ucker hyperplane
-sections in Lemma~\ref{lem:linear-descent}\textup{(i)}), the Cauchy--Kovalevskaya
+realisation backing the first sentence of Theorem~\ref{thm:real-forms}\textup{(ii)}
+and Lemma~\ref{lem:real-forms}\textup{(ii)}; and (v)~both conclusions of
+Theorem~\ref{thm:degenerate-gt} for raw-$C^3$ defining functions with
+$\rank G(p) \ge 5$ (low symbol rank $r \le 4$ remains Problem~\ref{prob:low-rank}).
+The broader manuscript statements that remain paper proofs---and are not covered
+by the seven Comparator declarations---are: reducing a general definite germ to
+the second-order normal form $d^2 F_0 = 0$ (the shear-and-gauge normalisation
+and, in Theorem~\ref{thm:unconditional}, the pointwise step from the
+Gibbons--Tsarev test to two-flatness at the base point), the indefinite-signature
+($G(0) = J \neq \pm I$) and general symplectic linearisation steps of
+Theorem~\ref{thm:unconditional}, the real $C^4$, indefinite-signature, complex
+holomorphic, and global complex cases of Theorem~\ref{thm:twoflat} (including
+irreducibility of Pl\"ucker hyperplane sections in
+Lemma~\ref{lem:linear-descent}\textup{(i)}), Theorem~\ref{thm:real-forms}\textup{(i)}
+and Lemma~\ref{lem:real-forms}\textup{(i)}, the Cauchy--Kovalevskaya
 pointwise-existence and jet-realisation converses in
 Lemma~\ref{lem:null-plane-to-weyl}\textup{(iii)},
 Theorem~\ref{thm:conformal-flatness}, and Theorem~\ref{thm:real-forms}\textup{(ii)}

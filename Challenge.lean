@@ -233,18 +233,18 @@ def ClearedGT {n : ℕ} (G : Mat ℂ n)
   ∀ x y z, gDot G x x = 0 → gDot G y y = 0 → gDot G z z = 0 →
     gtClearedPoly G H T x y z = 0
 
-/-- **Manuscript Theorem 1.4 (definite-symbol normalized real-analytic connected continuation core, `d ≥ 5`).**
-Every real-analytic defining function `F(U) = 0` normalized to the **definite** identity symbol
-at `0` (`F 0 = 0`, `fderiv F 0 M = M.trace`, `iteratedFDeriv 2 F 0 = 0` on trace-free symmetric
-matrices) on an open set `Ω` containing `0`, equipped with supplied pointwise third-order
-complex Taylor data `data` satisfying the formal three-phase Gibbons–Tsarev compatibility test
-(`GTFormalTest data`) and matched to `F` via `RealTaylorFamily F data` (`(data 0).G = 1`, symbol
-and Hessian matched to `F` on nearby zeros `{F = 0}`, and third derivative matched at `0` in
-trace-free symmetric directions), vanishes identically on the connected component of `0` in
-`Ω ∩ {U | Uᵀ = U ∧ tr U = 0}`. Because `fderiv F 0 = tr` fixes the base-point symbol to `I`,
-this theorem covers only real equations whose characteristic symbol is **definite** at the base
-point; indefinite-symbol equations (`G(0) = J ≠ ±I`), general symplectic linearisation, and the
-hydrodynamic-reduction bridge (Proposition 5.1) are paper proofs in the manuscript. -/
+/-- **Manuscript Theorem 1.4 (second-order-normalized definite-symbol real-analytic connected continuation core, `d ≥ 5`).**
+Every real-analytic defining function `F(U) = 0` normalized at `0` to the **definite** identity
+symbol (`F 0 = 0`, `fderiv ℝ F 0 M = M.trace`) and **vanishing base-point Hessian**
+(`iteratedFDeriv ℝ 2 F 0 ![X, Y] = 0` on trace-free symmetric matrices, and full vanishing of
+the base-point Hessian on `Sym_n` via `(data 0).H = 0` in `RealTaylorFamily`) on an open set
+`Ω` containing `0`, equipped with supplied pointwise third-order complex Taylor data `data`
+satisfying `GTFormalTest data` and `RealTaylorFamily F data`, vanishes identically on the
+connected component of `0` in `Ω ∩ {U | Uᵀ = U ∧ tr U = 0}`. Reducing a general definite germ
+to this second-order normal form (via shear-and-gauge normalisation and the pointwise step from
+the Gibbons–Tsarev test to two-flatness at `0`), indefinite-symbol equations (`G(0) = J ≠ ±I`),
+general symplectic linearisation, and the hydrodynamic-reduction bridge (Proposition 5.1) remain
+paper proofs in the manuscript. -/
 theorem thm1_1_gt_linearizes_connected {n : ℕ} (hn : 5 ≤ n) {F : Mat ℝ n → ℝ}
     {Ω : Set (Mat ℝ n)} (h0 : (0 : Mat ℝ n) ∈ Ω) (hFan : ∀ U ∈ Ω, AnalyticAt ℝ F U)
     (hF0 : F 0 = 0) (hDF : ∀ M, M.IsSymm → fderiv ℝ F 0 M = M.trace)
@@ -255,16 +255,17 @@ theorem thm1_1_gt_linearizes_connected {n : ℕ} (hn : 5 ≤ n) {F : Mat ℝ n �
     ∀ U ∈ connectedComponentIn (Ω ∩ {U | IsTraceFreeSymm U}) 0, F U = 0 := by
   sorry
 
-/-- **Manuscript Theorem 1.5(i) (local definite-symbol real-analytic two-flat trichotomy, `n ≥ 4`).**
+/-- **Manuscript Theorem 1.5(i) (local second-order-normalized definite-symbol real-analytic two-flat trichotomy, `n ≥ 4`).**
 Every real-analytic (`ContDiffAt ℝ ⊤ F 0`, where `⊤ = ω` in Mathlib) defining function `F`
-normalized to the **definite** identity symbol at `0` (`fderiv ℝ F 0 M = M.trace`) with
-pointwise decomposable (two-flat) Hessian along `{F = 0}` near `0` agrees near `0` with the
-trace hyperplane `{tr U = 0}`, the split Cayley/determinant hypersurface
-`{det(I + √c U) = det(I - √c U)}`, or the conjugate Cayley hypersurface
-`{Im det(I + i√c U) = 0}`. Because `fderiv F 0 = tr` fixes the base-point symbol to `I`, this
-declaration covers only real-analytic germs whose characteristic symbol is **definite** at `0`;
-indefinite-signature Cayley models (`G(0) = J ≠ ±I`), real `C⁴` and complex holomorphic germs,
-and the global complex classification are paper proofs in the manuscript. -/
+normalized at `0` to the **definite** identity symbol (`fderiv ℝ F 0 M = M.trace`) and
+**vanishing base-point Hessian on trace-free symmetric directions**
+(`hD2 : iteratedFDeriv ℝ 2 F 0 ![X, Y] = 0`) with pointwise decomposable (two-flat) Hessian
+along `{F = 0}` near `0` agrees near `0` with the trace hyperplane `{tr U = 0}`, the split
+Cayley/determinant hypersurface `{det(I + √c U) = det(I - √c U)}`, or the conjugate Cayley
+hypersurface `{Im det(I + i√c U) = 0}`. Reducing a general definite germ to this second-order
+normal form (shear-and-gauge normalisation), indefinite-signature Cayley models
+(`G(0) = J ≠ ±I`), real `C⁴` and complex holomorphic germs, and the global complex
+classification remain paper proofs in the manuscript. -/
 theorem thm1_2_twoFlat_local_trichotomy {n : ℕ} (hn : 4 ≤ n) {F : Mat ℝ n → ℝ}
     (hF : ContDiffAt ℝ ⊤ F 0) (hF0 : F 0 = 0)
     (hDF : ∀ M, M.IsSymm → fderiv ℝ F 0 M = M.trace)
@@ -301,11 +302,12 @@ theorem thm1_3_real_orbit_analytic_nonflat {n : ℕ} (hn : 4 ≤ n) (o : RealDet
         kulkarniNomizu (realOrbitMetric o u 0) S := by
   sorry
 
-/-- **Manuscript Theorem 1.7 & Lemma 2.3 (real determinant orbit classification, `n ≥ 3`).**
+/-- **Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (real determinant orbit classification, `n ≥ 3`).**
 Every conjugation-invariant complex $\operatorname{Sp}(2n, \mathbb{C})$-transform of
 $\{\det U = 1\}$ is $\operatorname{Sp}(2n, \mathbb{R})$-equivalent to a unique canonical
 real orbit `o : RealDetOrbit n`. Combined with `thm1_4_canonical_presentation_exists`, this
-establishes the exact orbit count ($\lfloor n/2 \rfloor + 2$ for odd $n$, $n/2 + 3$ for even $n$). -/
+establishes the exact orbit count ($\lfloor n/2 \rfloor + 2$ for odd $n$, $n/2 + 3$ for even $n$).
+(Theorem 1.7(i) and Lemma 2.3(i) remain paper proofs.) -/
 theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
     (g : symplecticGroup (Fin n) ℂ)
     (hzero : ∀ F : Frame ℂ n, IsLagrangian F →
@@ -314,10 +316,11 @@ theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
       RealEquivalent {F | sectionValue (g.val * F) = 0} (canonicalZeroSet o) := by
   sorry
 
-/-- **Manuscript Theorem 1.7 & Lemma 2.3 (realization of every canonical real orbit, `n ≥ 1`).**
+/-- **Manuscript Theorem 1.7(ii) (first sentence) & Lemma 2.3(ii) (realization of every canonical real orbit, `n ≥ 1`).**
 Every canonical real orbit index `o : RealDetOrbit n` is realized as the zero locus of
 `sectionValue (g.val * ·)` for some `g ∈ Sp(2n, ℂ)`. Together with
-`thm1_4_real_orbit_classification`, this justifies the exact real-orbit census. -/
+`thm1_4_real_orbit_classification`, this justifies the exact real-orbit census.
+(Theorem 1.7(i) and Lemma 2.3(i) remain paper proofs.) -/
 theorem thm1_4_canonical_presentation_exists {n : ℕ} (hn : 0 < n) (o : RealDetOrbit n) :
     ∃ g : symplecticGroup (Fin n) ℂ, ∀ F : Frame ℂ n,
       sectionValue (g.val * F) = 0 ↔ F ∈ canonicalZeroSet o := by
