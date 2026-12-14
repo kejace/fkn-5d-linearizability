@@ -65,66 +65,32 @@ dispersionless Hirota equations\\[4pt]
 \maketitle
 
 \begin{abstract}
-Non-degenerate second-order dispersionless Hirota-type partial differential
-equations $F(D^2 u) = 0$ admit rich families of integrable equations in three
-and four independent variables, yet no nonlinear nondegenerate integrable
-example has ever been found in dimension five or higher; Ferapontov,
-Kruglikov, and Novikov~\cite{FKN21} conjectured that every such equation in
-dimension $d \ge 5$ is linearisable. We resolve this problem over $\C$, and
-over $\R$ under the complexified (or, when the symbol is indefinite, real)
-three-phase Gibbons--Tsarev test, via a direct geometric analysis that does
-not pass through the four-dimensional classification.
+Nondegenerate second-order dispersionless Hirota-type equations $F(D^2 u) = 0$
+admit rich integrable families in dimensions $3$ and $4$, whereas Ferapontov,
+Kruglikov, and Novikov~\cite{FKN21} conjectured that every nondegenerate
+integrable equation in dimension $d \ge 5$ is linearisable. We resolve this
+conjecture over $\C$, and over $\R$ under the complexified (or, for indefinite
+symbols, real) three-phase Gibbons--Tsarev test, via a direct geometric
+argument bypassing the four-dimensional classification.
 
-First, for every $n \ge 4$ and $\K \in \{\C,\R\}$, we classify all regular
-nondegenerate \emph{two-flat} hypersurface germs $X \subset \Sym_n(\K)$—those
-whose characteristic quartic is divisible by the symbol quadric and whose
-algebraic Gauss--Weyl tensor $\Weyl_G(R_H)$ vanishes. A uniform finite-type
-prolongation calculation shows that the first prolongation is one-dimensional,
-spanned by $\tr((GU)^3)|_{\ker L_G}$, and the second prolongation vanishes
-identically. Consequently, every two-flat germ is $\Sp(2n,\K)$-equivalent to
-a member of the one-parameter Cayley family
-$P_{c,J}(U) = \sum_{2r+1 \le n} c^r e_{2r+1}(JU) = 0$, and globally over $\C$
-there are exactly two $\Sp(2n,\C)$-orbits of nondegenerate two-flat symplectic
-Monge--Amp\`ere hyperplane sections of $\LG(n,2n)$, represented by
-$\{\tr U = 0\}$ and $\{\det U = 1\}$.
-
-Second, we prove an all-dimensional conformal-flatness criterion for $n \ge 4$,
-extending Theorem~4 of~\cite{FKN21} without invoking the four-dimensional
-classification: a nondegenerate analytic Hirota-type equation has conformally
-flat characteristic metric $[G^{-1}]$ on every local solution if and only if
-it is locally—and along any connected nondegenerate hypersurface, by a single
-symplectic map—linearisable.
-
-Third, for every $d \ge 5$, we show that every regular $C^4$ nondegenerate
-Hirota-type germ passing the formal three-phase Gibbons--Tsarev test (in
-particular, every equation integrable by hydrodynamic reductions) is
-$\Sp(2d,\K)$-linearisable. Clearing denominators in the Gibbons--Tsarev
-residual $\mathcal{E}(k_1,k_2,k_3)$ produces a five-term polynomial whose
-leading double-pole coefficient along $\langle k_1,k_2\rangle_G = 0$ is
-proportional to $H(k_1k_1^\top,k_2k_2^\top)\,H(ww^\top,k_3k_3^\top)$ with
-$w = \langle k_2,k_3\rangle_G k_1 - \langle k_1,k_3\rangle_G k_2$. Whereas
-the orthogonal Grassmannian $\OG(2,4)$ splits into $\alpha$- and
-$\beta$-planes (permitting half-flat four-dimensional equations), for
-$d \ge 5$ the variety of independent orthogonal null pairs is irreducible,
-forcing two-flatness pointwise and hence equivalence to a Cayley model
-$P_{c,J} = 0$; evaluating the residual at the origin yields
-$\mathcal{E} = -c\langle k_1,k_3\rangle_J\langle k_2,k_3\rangle_J$, forcing
-$c = 0$. Finally, we establish real descent of the linear orbit via the unique
-multiplicity-$(n-1)$ point $L_\infty$ and classify all real forms of
-$\{\det U = 1\}$ in $\Sp(2n,\R)$.
-
-Fourth, we resolve the degenerate-symbol regime for every symbol rank
-$r = \rank G(p) \ge 5$, dropping both nondegeneracy and
-analyticity and requiring only raw $C^3$ regularity: if $F \in C^3(U,\R)$ on
-an open $U \subseteq M_d(\R)$ ($d \ge 5$) vanishes at $p \in U \cap \Sym_d(\R)$
-with $\rank G(p) \ge 5$ and satisfies the cleared five-term Gibbons--Tsarev
-identity on all complex null triples (including radical directions) along
-$\{u \in U \cap \Sym_d(\R) : F(u) = 0\}$, then on a neighbourhood
-$V \ni p$ a single constant real symmetric shear $S_0$ linearises the zero set
-as $\tr(G(p)(u-p)(I + S_0(u-p))^{-1}) = 0$, and $\rank G(u) = \rank G(p)$ is
-locally constant along the zero locus. Explicit rank-$5$ and rank-$4$ controls
-confirm that both the Gibbons--Tsarev hypothesis and the threshold
-$\rank G(p) \ge 5$ are sharp.
+First, for every $n \ge 4$ and $\K \in \{\C,\R\}$, finite-type prolongation
+($\dim \mathcal{R}_G^{(1)} = 1$, $\mathcal{R}_G^{(2)} = 0$) classifies all
+regular $C^4$ nondegenerate \emph{two-flat} germs $X \subset \Sym_n(\K)$ up to
+$\Sp(2n,\K)$ as the Cayley pencil $P_{c,J}(U) = 0$; globally over $\C$,
+nondegenerate two-flat symplectic Monge--Amp\`ere hyperplane sections of
+$\LG(n,2n)$ form exactly two $\Sp(2n,\C)$-orbits, $\{\tr U = 0\}$ and
+$\{\det U = 1\}$, for which we establish real descent and classify all real
+forms. Second, we deduce an all-$n \ge 4$ conformal-flatness criterion
+extending~\cite[Theorem~4]{FKN21}, and prove linearisability for every
+$d \ge 5$ directly from the three-phase Gibbons--Tsarev test: a double-pole
+factorisation along $\langle x,y\rangle_G = 0$ together with irreducibility of
+$\OG(2,d)$ for $d \ge 5$ (unlike $\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$)
+forces two-flatness and $c = 0$. Finally, bypassing $G^{-1}$ and fourth-order
+prolongation, we prove a raw-$C^3$ degenerate-symbol theorem for every $d \ge 5$
+and $\rank G(p) \ge 5$: the cleared five-term Gibbons--Tsarev identity on all
+complex null triples along $\{F = 0\}$ forces local linearisation by a single
+constant real symmetric shear $S_0$ and local rank constancy of $G(u)$, with
+explicit rank-$5$ and rank-$4$ sharpness controls.
 \end{abstract}
 
 % =====================================================================
@@ -136,81 +102,63 @@ Second-order dispersionless Hirota-type partial differential equations
 \label{eq:hirota}
  F(U) = 0, \qquad U = (u_{\alpha\beta})_{1 \le \alpha,\beta \le d} \in \Sym_d(\K),
 \end{equation}
-where $\K \in \{\C, \R\}$ and $u_{\alpha\beta} = \partial_\alpha \partial_\beta u$,
-occupy a central place in mathematical physics and projective differential
-geometry. In three independent variables, integrability by hydrodynamic
-reductions leads to a $21$-dimensional family (prior to quotienting by the
-equivalence group $\Sp(6,\C)$) governed by Einstein--Weyl
-geometry~\cite{FHK10,FK14}. In four independent variables, Doubrov and
-Ferapontov~\cite[Theorem~4]{DF10} classified integrable symplectic
-Monge--Amp\`ere (SMA) equations into six normal-form types under $\Sp(8,\C)$—the
-linear wave equation, the second, modified, and first heavenly equations, the
-Husain equation, and the one-modulus general heavenly family depending on a
-cross-ratio parameter $(\alpha:\beta:\gamma)$ with $\alpha+\beta+\gamma=0$—and
+with $\K \in \{\C, \R\}$ and $u_{\alpha\beta} = \partial_\alpha \partial_\beta u$,
+lie at the crossroads of mathematical physics and projective differential
+geometry. Integrability by hydrodynamic reductions yields in $3$D a
+$21$-dimensional family governed by Einstein--Weyl geometry~\cite{FHK10,FK14},
+and in $4$D six $\Sp(8,\C)$-normal forms of integrable symplectic
+Monge--Amp\`ere (SMA) equations classified by Doubrov and
+Ferapontov~\cite[Theorem~4]{DF10} (the linear wave, second, modified, and
+first heavenly, Husain, and one-modulus general heavenly equations);
 Ferapontov, Kruglikov, and Novikov~\cite[Theorems~3 and~4]{FKN21} proved that
-every nondegenerate integrable four-dimensional Hirota-type equation is
-automatically of SMA type and is characterised by self-duality (half-flatness)
-of its characteristic conformal structure $[g] = [G^{-1}]$ on every solution.
+every nondegenerate integrable $4$D Hirota equation is automatically of SMA
+type and is characterised by half-flatness of its characteristic conformal
+structure $[g] = [G^{-1}]$ on every solution.
 
-In dimensions $d \ge 5$, the geometry changes sharply. Under the notion of a
-genuine dispersionless Lax pair (a rank-$2$ distribution on a correspondence
-space whose projection is characteristic), Calderbank and
-Kruglikov~\cite[Theorem~1]{CK21} proved that nondegenerate integrable
-equations exist only for $2 \le d \le 4$ (with real signatures $(2,1)$ up to
-sign in $3$D and $(2,2)$ in $4$D), because the annihilator of the projected
-two-plane is totally null of dimension $d - 2 \le 2$. Under the distinct
-definition of integrability by the method of hydrodynamic
-reductions~\cite{FK04,FK04b,FKN21}, where this coisotropic-plane obstruction
+For $d \ge 5$, the geometry changes sharply. Under a genuine dispersionless Lax
+pair, Calderbank and Kruglikov~\cite[Theorem~1]{CK21} proved that nondegenerate
+integrable equations exist only for $2 \le d \le 4$ (forcing a totally null
+annihilator of dimension $d-2 \le 2$). For integrability by hydrodynamic
+reductions~\cite{FK04,FK04b,FKN21}, where that coisotropic-plane obstruction
 does not directly apply, Ferapontov, Kruglikov, and
 Novikov~\cite[Remark after Theorem~6]{FKN21} conjectured that \emph{every
 nondegenerate integrable Hirota-type equation in $d \ge 5$ independent
 variables is linearisable}, i.e.\ $\Sp(2d,\K)$-equivalent to a linear
-constant-coefficient equation $\tr(AU) = 0$. Low-rank degeneracy provides
-genuine nonlinear integrable examples, such as the rank-$4$ six-dimensional
-degenerate second heavenly equation and eight-dimensional general heavenly
-equation~\cite{FKN21,BFKN20}; as we show in Section~\ref{sec:degenerate},
-however, nondegeneracy itself is not required---the sharp linearisability
-threshold is $\rank G(p) \ge 5$.
+constant-coefficient equation $\tr(AU) = 0$. Low-rank degenerate equations
+still admit genuine nonlinear integrable examples, such as the rank-$4$ $6$D
+degenerate second heavenly and $8$D general heavenly
+equations~\cite{FKN21,BFKN20}; as Section~\ref{sec:degenerate} shows, the sharp
+threshold for linearisability is not nondegeneracy but $\rank G(p) \ge 5$.
 
-To establish the SMA property in dimensions $d \ge 5$, the proof of
-Theorem~6 in~\cite{FKN21} invokes the assertion that a generic
-four-dimensional travelling-wave reduction of a higher-dimensional integrable
-nondegenerate Hirota-type equation inherits integrability by hydrodynamic
-reductions, reducing the question to the four-dimensional theorem. In this
-paper we bypass the four-dimensional classification altogether and establish
-linearisability for every $d \ge 5$ directly from the $d$-dimensional
-three-phase Gibbons--Tsarev compatibility identity, together with a uniform
-all-$n \ge 4$ finite-type classification of two-flat hypersurfaces in
-$\LG(n,2n)$, an all-$n \ge 4$ conformal-flatness criterion, and an unqualified
-raw-$C^3$ degenerate-symbol linearisability and local rank-constancy theorem
-for every symbol rank $\rank G(p) \ge 5$.
+Whereas the proof of Theorem~6 in~\cite{FKN21} invokes generic four-dimensional
+travelling-wave reductions to deduce the SMA property for $d \ge 5$, we bypass
+the four-dimensional classification altogether, deriving linearisability
+directly from the $d$-dimensional three-phase Gibbons--Tsarev identity,
+finite-type prolongation on $\LG(n,2n)$, and (for singular symbols)
+inverse-free Riccati integration.
 
 \subsection{Core definitions and standing conventions}
 
-Throughout, $\K \in \{\C, \R\}$, and $\Sym_n(\K)$ denotes the space of
-symmetric $n \times n$ matrices over $\K$ equipped with the trace pairing
-$(X, Y) \mapsto \tr(XY)$. For $a, b \in \K^n$, we write
-$a \odot b = \tfrac{1}{2}(a b^\top + b a^\top) \in \Sym_n(\K)$, so that
-$x \odot x = x x^\top$. In independent symmetric coordinates
-$\{u_{\alpha\beta} : 1 \le \alpha \le \beta \le n\}$, representing the
-differential $dF_U(M) = \tr(G(U) M)$ means that $G_{\alpha\alpha} = \partial F/\partial u_{\alpha\alpha}$
-and $G_{\alpha\beta} = \tfrac{1}{2}\partial F/\partial u_{\alpha\beta}$ for $\alpha \neq \beta$.
+Throughout, $\K \in \{\C, \R\}$, $\Sym_n(\K)$ carries the trace pairing
+$(X, Y) \mapsto \tr(XY)$, and $a \odot b := \tfrac{1}{2}(a b^\top + b a^\top)$
+for $a, b \in \K^n$ (so $x \odot x = x x^\top$). Representing $dF_U(M) = \tr(G(U) M)$
+in independent symmetric coordinates $\{u_{\alpha\beta} : \alpha \le \beta\}$
+means $G_{\alpha\alpha} = \partial F/\partial u_{\alpha\alpha}$ and
+$G_{\alpha\beta} = \tfrac{1}{2}\partial F/\partial u_{\alpha\beta}$ ($\alpha \neq \beta$).
 
 \begin{definition}[Nondegenerate Hirota germ, characteristic conformal class, and Gauss invariants]
 \label{def:hirota-invariants}
 A \emph{regular Hirota-type hypersurface germ} at $p \in \Sym_n(\K)$ is a
 $C^4$ (holomorphic if $\K = \C$) hypersurface germ $X = \{F = 0\} \subset \Sym_n(\K)$
-with $dF_p \neq 0$, corresponding locally to the second-order PDE $F(D^2 u) = 0$.
-Write $L_G(M) := dF_U(M) = \tr(G(U)M)$ for the first differential and
-$H := d^2 F_U$ for the Hessian bilinear form on $\Sym_n(\K)$.
+with $dF_p \neq 0$, corresponding locally to $F(D^2 u) = 0$. Write
+$L_G(M) := dF_U(M) = \tr(G(U)M)$ and $H := d^2 F_U$ on $\Sym_n(\K)$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item The point $U \in X$ is \emph{nondegenerate} if $\det G(U) \neq 0$. At
-any nondegenerate point the \emph{characteristic conformal structure} (adapted
-from~\cite{FHK10,FK14,FKN21}) is the conformal class $[g] = [G^{-1}]$ on
-$\K^n$, with symbol pairing $\langle x, y \rangle_G := x^\top G y$ on
-covectors $x, y \in \K^n$.
+\item The point $U \in X$ is \emph{nondegenerate} if $\det G(U) \neq 0$; the
+\emph{characteristic conformal structure}~\cite{FHK10,FK14,FKN21} is the
+conformal class $[g] = [G^{-1}]$ on $\K^n$, with symbol pairing
+$\langle x, y \rangle_G := x^\top G y$.
 \item The \emph{characteristic quartic} and \emph{algebraic Gauss curvature
-tensor} of $(G, H)$ are
+tensor} (which has all algebraic symmetries of a Riemann curvature tensor) are
 \[
  Q(x) := H(x x^\top, x x^\top), \qquad
  R_H(a,b,c,d) := H(a \odot c, b \odot d) - H(a \odot d, b \odot c).
@@ -218,39 +166,29 @@ tensor} of $(G, H)$ are
 \end{enumerate}
 \end{definition}
 
-Note that $R_H$ satisfies all algebraic symmetries of a Riemann curvature
-tensor (skew-symmetry in $(a,b)$ and $(c,d)$, pair symmetry, and the first
-Bianchi identity).
-
 \begin{definition}[Two-flatness and Ricci-type prolongations]
 \label{def:twoflat}
 Let $n \ge 4$ and let $G \in \Sym_n(\K)$ be invertible.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item A regular nondegenerate germ $X = \{F = 0\} \subset \Sym_n(\K)$ is
-\emph{two-flat} at $U \in X$ if its second jet $(G, H)$ satisfies both
+\emph{two-flat} at $U \in X$ if its second jet $(G, H)$ satisfies
 \begin{equation}
 \label{eq:twoflat-cond}
  (x^\top G x) \mid Q(x) \qquad\text{and}\qquad \Weyl_G(R_H) = 0,
 \end{equation}
-where $\Weyl_G(R_H)$ is the trace-free Weyl component of $R_H$ with respect
-to $G$. (For symplectic Monge--Amp\`ere sections, $Q \equiv 0$ holds
-automatically, so~\eqref{eq:twoflat-cond} reduces to $\Weyl_G(R_H) = 0$.)
-\item Writing $V_G := \ker L_G \subset \Sym_n(\K)$, the \emph{Ricci-type
+where $\Weyl_G(R_H)$ is the trace-free Weyl component of $R_H$ relative to $G$.
+(For SMA sections, $Q \equiv 0$ holds automatically, so~\eqref{eq:twoflat-cond}
+reduces to $\Weyl_G(R_H) = 0$.)
+\item Setting $V_G := \ker L_G \subset \Sym_n(\K)$, the \emph{Ricci-type
 quadratic subspace} is
-\[
- \mathcal{R}_G := \big\{ U \mapsto \tr(G U S U)|_{V_G} : S \in \Sym_n(\K) \big\} \subset \Sym^2(V_G^*).
-\]
-Its \emph{first and second algebraic prolongations} are
+$\mathcal{R}_G := \{ U \mapsto \tr(G U S U)|_{V_G} : S \in \Sym_n(\K) \} \subset \Sym^2(V_G^*)$,
+with \emph{first and second algebraic prolongations}
 \begin{align*}
  \mathcal{R}_G^{(1)} &:= \big\{ \tau \in \Sym^3(V_G^*) : \tau(Z,-,-) \in \mathcal{R}_G \text{ for all } Z \in V_G \big\}, \\
  \mathcal{R}_G^{(2)} &:= \big\{ \sigma \in \Sym^4(V_G^*) : \sigma(W,-,-,-) \in \mathcal{R}_G^{(1)} \text{ for all } W \in V_G \big\}.
 \end{align*}
 \end{enumerate}
 \end{definition}
-
-We next distinguish the standard notion of integrability by hydrodynamic
-reductions from the purely algebraic three-phase Gibbons--Tsarev compatibility
-test derived from it.
 
 \begin{definition}[Hydrodynamic reductions and the formal Gibbons--Tsarev test]
 \label{def:hr-and-gt}
@@ -259,41 +197,35 @@ nondegenerate Hirota-type germ.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item Following~\cite{FK04,FK04b,FKN21}, $F(D^2 u) = 0$ is \emph{integrable by
 hydrodynamic reductions} if for every $N \ge 1$ it admits local
-$N$-component hydrodynamic reductions $U = U(R^1,\dots,R^N)$ with commuting
-diagonal Riemann-invariant equations $\partial_\alpha R^I = k^I_\alpha(R)\,\partial_1 R^I$
+$N$-component reductions $U = U(R^1,\dots,R^N)$ with commuting diagonal
+equations $\partial_\alpha R^I = k^I_\alpha(R)\,\partial_1 R^I$
 ($\alpha = 2,\dots,d$, $k^I_1 \equiv 1$, pairwise distinct generic speeds)
 parametrised by $(d-2)N$ arbitrary functions of one variable.
 \item Let $\mathcal{N}_G := \{x \in \C^d : \langle x, x\rangle_G = 0\}$ be
-the complexified null cone of $G$, and set
-\[
- h(x, y) := H(x x^\top, y y^\top), \qquad
- B(x, y) := -\frac{h(x, y)}{2\langle x, y\rangle_G} \quad (\langle x, y\rangle_G \neq 0).
-\]
-On the Zariski-open locus of \emph{regular null triples}
-\[
- \mathcal{N}_G^{3,\circ} := \big\{(x,y,z) \in \mathcal{N}_G^3 : \langle x,y\rangle_G \langle x,z\rangle_G \langle y,z\rangle_G \neq 0\big\},
-\]
-define the \emph{formal three-phase Gibbons--Tsarev residual} by
+the complexified null cone of $G$, set
+$h(x, y) := H(x x^\top, y y^\top)$ and
+$B(x, y) := -h(x, y)/(2\langle x, y\rangle_G)$ for $\langle x, y\rangle_G \neq 0$,
+and let
+$\mathcal{N}_G^{3,\circ} := \{(x,y,z) \in \mathcal{N}_G^3 : \langle x,y\rangle_G \langle x,z\rangle_G \langle y,z\rangle_G \neq 0\}$
+be the locus of \emph{regular null triples}. The \emph{formal three-phase
+Gibbons--Tsarev residual} on $\mathcal{N}_G^{3,\circ}$ is
 \begin{equation}
 \label{eq:gt-residual-def}
  \mathcal{E}_U(x, y, z) := D_z B(x, y) - B(x, z) B(y, z),
 \end{equation}
-where $D_z$ is the derivation acting on functions of $(U, x, y)$ by
-$D_z U = z z^\top$, $D_z x = B(x, z) z$, and $D_z y = B(y, z) z$. We say that
-$X$ \emph{passes the formal three-phase Gibbons--Tsarev test} if at every
-point $U \in X$, $\mathcal{E}_U$ vanishes on a Zariski-dense subset of
-$\mathcal{N}_G^{3,\circ}$ (equivalently, the cleared polynomial
-$2 r s t^2 \mathcal{E}_U$ vanishes identically on $\mathcal{N}_G^3$).
+where $D_z$ acts on functions of $(U, x, y)$ by $D_z U = z z^\top$,
+$D_z x = B(x, z) z$, and $D_z y = B(y, z) z$. We say that $X$ \emph{passes the
+formal three-phase Gibbons--Tsarev test} if at every $U \in X$, $\mathcal{E}_U$
+vanishes on a Zariski-dense subset of $\mathcal{N}_G^{3,\circ}$ (equivalently,
+the cleared five-term polynomial of Lemma~\ref{lem:double-pole} vanishes
+identically on $\mathcal{N}_G^3$).
 \end{enumerate}
 \end{definition}
 
-As recalled in Proposition~\ref{prop:hr-to-gt} below, integrability by
-hydrodynamic reductions (for $N = 3$) implies the formal three-phase
-Gibbons--Tsarev test~\cite{FKN21,Cal21}. The pointwise neighbourhood condition
-("at every point $U \in X$") is essential: vanishing at a single point $p$
-forces two-flatness only at $p$, whereas integration of the finite-type radial
-ODE in Theorem~\ref{thm:twoflat}\textup{(i)} requires two-flatness
-throughout a neighbourhood.
+Hydrodynamic-reduction integrability (already at $N = 3$) implies the formal
+Gibbons--Tsarev test (Proposition~\ref{prop:hr-to-gt}; cf.~\cite{FKN21,Cal21}).
+Vanishing at every $U \in X$ (not just at a single base point) is essential to
+integrate the finite-type ODE in Theorem~\ref{thm:twoflat}\textup{(i)}.
 
 \subsection{Main results}
 
@@ -312,10 +244,8 @@ hypothesis everywhere, a single symplectic transformation defined throughout
 the hypersurface maps it into $\tr(J U) = 0$.
 \end{theorem}
 
-The algebraic backbone of Theorem~\ref{thm:unconditional} is a complete
-classification of two-flat hypersurface germs valid in every dimension
-$n \ge 4$, proved via finite-type prolongation without any case-by-case
-computer rank bounds.
+The algebraic backbone is a uniform finite-type classification of two-flat
+germs for all $n \ge 4$.
 
 \begin{theorem}[Classification of two-flat germs and SMA sections for all $n \ge 4$]
 \label{thm:twoflat}
@@ -340,13 +270,9 @@ $\Sp(2n,\C)$-orbits, represented by $\{\tr U = 0\}$ and $\{\det U = 1\}$.
 \end{enumerate}
 \end{theorem}
 
-As a second consequence of Theorem~\ref{thm:twoflat}, we obtain an
-all-dimensional conformal-flatness criterion for $n \ge 4$, extending
-Theorem~4 of~\cite{FKN21} from $n = 4$ to all $n \ge 4$ without relying on the
-four-dimensional normal-form classification. Analyticity is assumed here so
-that every compatible $(3,4)$-jet is realised by a local solution via the
-Cauchy--Kovalevskaya theorem, whereas Theorems~\ref{thm:unconditional}
-and~\ref{thm:twoflat} inspect jets of $F$ directly and need only $C^4$.
+As a second consequence, we extend Theorem~4 of~\cite{FKN21} to all $n \ge 4$
+(assuming analyticity so Cauchy--Kovalevskaya realises every compatible
+$(3,4)$-jet by a local solution).
 
 \begin{theorem}[Conformal-flatness criterion for all $n \ge 4$]
 \label{thm:conformal-flatness}
@@ -361,8 +287,6 @@ $F(U) = \tr(U)(\tr(U) - 1) = 0$ is nondegenerate and conformally flat on every
 solution, yet admits no single linearising symplectic transformation.
 \end{theorem}
 
-We also establish the real geometry of both two-flat orbits.
-
 \begin{theorem}[Real descent and real forms for all $n \ge 4$]
 \label{thm:real-forms}
 Let $n \ge 4$.
@@ -376,49 +300,41 @@ nondegenerate linear equation $\tr(A_0 U) = 0$.
 \item Every section in the $\Sp(2n,\C)$-orbit of $\{\det U = 1\}$ determines a
 unique unordered transverse pair of Lagrangians $\{L_1, L_2\} \subset \LG(n,2n)$.
 The $\Sp(2n,\R)$-orbits of real sections in this complex orbit are precisely
-the split forms
-\[
- \det U = 1 \quad (n\ \text{odd}), \qquad \det U = \pm 1 \quad (n\ \text{even}),
-\]
-together with the $\lfloor n/2 \rfloor + 1$ conjugate forms
+the split forms $\det U = 1$ ($n$ odd), $\det U = \pm 1$ ($n$ even), together
+with the $\lfloor n/2 \rfloor + 1$ conjugate forms
 \[
  \operatorname{Im}\det(J_{p,q} + iU) = 0, \qquad J_{p,q} = \diag(I_p, -I_q), \qquad
  p + q = n,\quad 0 \le q \le \lfloor n/2 \rfloor.
 \]
-At every real nondegenerate point of every real form in this list, there
-exists a local real-analytic solution whose real (Riemannian or
-pseudo-Riemannian) characteristic conformal structure $[g]$ has nonvanishing
-Weyl tensor, and the complexified three-phase Gibbons--Tsarev residual
-$\mathcal{E}$ does not vanish identically (yielding real null triples with
-$\mathcal{E} \neq 0$ at every point where the symbol $G$ is indefinite).
+At every real nondegenerate point of every real form above, there is a local
+real-analytic solution whose characteristic conformal structure $[g]$ has
+nonvanishing Weyl tensor, and the complexified residual $\mathcal{E}$ does not
+vanish identically (with real null triples giving $\mathcal{E} \neq 0$ whenever
+$G$ is indefinite).
 \end{enumerate}
 \end{theorem}
 
-Finally, bypassing both the inverse symbol $G^{-1}$ and fourth-order
-finite-type prolongation altogether, we resolve the degenerate-symbol regime
-for every symbol rank at least five under only raw $C^3$ regularity. Here
-$M_d(\R)$ denotes the space of all real $d \times d$ matrices, and for
-$F \in C^3(U, \R)$ on an open set $U \subseteq M_d(\R)$ the raw symmetric
-characteristic symbol $G(u) \in \Sym_d(\R)$ is defined by
-$dF_u(M) = \tr(G(u) M)$ for all $M \in \Sym_d(\R)$.
+Finally, writing $M_d(\R)$ for all real $d \times d$ matrices and defining the
+raw symmetric symbol $G(u) \in \Sym_d(\R)$ of $F \in C^3(U, \R)$ by
+$dF_u(M) = \tr(G(u) M)$ ($M \in \Sym_d(\R)$), we resolve the degenerate-symbol
+regime for every rank at least five without $G^{-1}$, analyticity, or $C^4$
+regularity.
 
-\begin{theorem}[Unqualified raw-$C^3$ degenerate-symbol Gibbons--Tsarev linearisability and local rank constancy]
+\begin{theorem}[Unqualified raw-$C^3$ degenerate-symbol linearisability and rank constancy]
 \label{thm:degenerate-gt}
 Let $d \ge 5$, let $U \subseteq M_d(\R)$ be open, and let $F \in C^3(U, \R)$
-vanish at a symmetric matrix $p \in U \cap \Sym_d(\R)$ whose characteristic
-symbol satisfies $\rank G(p) \ge 5$ (with neither nondegeneracy nor analyticity
-assumed). Suppose that at every $u \in U \cap \Sym_d(\R)$ with $F(u) = 0$,
-the complexified symbol $G(u)$, Hessian $H(u)$, and third jet $\mathcal{T}(u)$
-satisfy the cleared five-term Gibbons--Tsarev identity~\eqref{eq:five-term} on
-all complex null triples $(x, y, z) \in \mathcal{N}_{G(u)}^3$ (including
-radical directions in $\ker G(u)$). Then there exist an open neighbourhood
-$V \ni p$ in $M_d(\R)$ and a constant real symmetric matrix
-$S_0 \in \Sym_d(\R)$ such that for every $u \in V \cap \Sym_d(\R)$:
+vanish at $p \in U \cap \Sym_d(\R)$ with $\rank G(p) \ge 5$ (with neither
+nondegeneracy nor analyticity assumed). Suppose that at every
+$u \in U \cap \Sym_d(\R)$ with $F(u) = 0$, the complexified $3$-jet
+$(G(u), H(u), \mathcal{T}(u))$ satisfies the cleared five-term Gibbons--Tsarev
+identity~\eqref{eq:five-term} on all complex null triples
+$(x, y, z) \in \mathcal{N}_{G(u)}^3$ (including radical directions in
+$\ker G(u)$). Then there exist an open neighbourhood $V \ni p$ in $M_d(\R)$ and
+a constant real symmetric matrix $S_0 \in \Sym_d(\R)$ such that for every
+$u \in V \cap \Sym_d(\R)$:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item the matrix $I + S_0(u - p)$ is invertible and
-\[
- F(u) = 0 \iff \tr\!\big(G(p)(u - p)(I + S_0(u - p))^{-1}\big) = 0;
-\]
+\item $I + S_0(u - p)$ is invertible and
+$F(u) = 0 \iff \tr\!\big(G(p)(u - p)(I + S_0(u - p))^{-1}\big) = 0$;
 \item if $F(u) = 0$, then $\rank G(u) = \rank G(p)$.
 \end{enumerate}
 \end{theorem}
@@ -445,24 +361,31 @@ $S_0 \in \Sym_d(\R)$ such that for every $u \in V \cap \Sym_d(\R)$:
 \label{fig:architecture}
 \end{figure}
 
+\paragraph{Organisation of the paper.}
+Section~\ref{sec:lagrangian} treats the geometry and real forms of $\LG(n,2n)$;
+Section~\ref{sec:prolongation} proves the finite-type prolongation and
+Theorem~\ref{thm:twoflat}; Section~\ref{sec:conformal-flatness} proves
+Theorems~\ref{thm:conformal-flatness} and~\ref{thm:real-forms}.
+Section~\ref{sec:unconditional-gt} executes the Gibbons--Tsarev double-pole
+proof of Theorem~\ref{thm:unconditional} (Figure~\ref{fig:architecture}), and
+Section~\ref{sec:4d-contrast} contrasts $d = 4$ with $d \ge 5$ alongside a $5$D
+computational cross-check. Section~\ref{sec:degenerate} establishes
+Theorem~\ref{thm:degenerate-gt} and its sharpness controls, and
+Section~\ref{sec:open} lists open problems.
+
 \paragraph{Formal verification.}
-All core algebraic, prolongation, local classification, connected chart-overlap
-continuation, real-orbit descent, explicit real-form non-flatness,
-$d \ge 5$ formal Gibbons--Tsarev linearisability, and raw-$C^3$
-degenerate-symbol ($\rank G(p) \ge 5$) linearisability and local rank-constancy
-results of this paper (including Theorem~\ref{thm:degenerate-gt}) are verified
-in Lean~4 with Mathlib using only the standard foundational axioms
-(propositional extensionality, classical choice, and quotient soundness), with
-no unproved placeholders and no trusted external evaluation. Only the
-classical algebraic-geometry irreducibility of arbitrary Pl\"ucker hyperplane
-sections in Lemma~\ref{lem:linear-descent}\textup{(i)}, the general
-Cauchy--Kovalevskaya jet-realisation converse in
+All proved results of this paper (including Theorem~\ref{thm:degenerate-gt})
+are formally verified in Lean~4 with Mathlib using only the standard
+foundational axioms (propositional extensionality, classical choice, and
+quotient soundness), with no unproved placeholders and no trusted external
+evaluation. The only exceptions presented as self-contained classical arguments
+are marked \textup{(paper proof)}---namely the irreducibility of arbitrary
+Pl\"ucker hyperplane sections in Lemma~\ref{lem:linear-descent}\textup{(i)},
+the Cauchy--Kovalevskaya jet-realisation converse in
 Lemma~\ref{lem:null-plane-to-weyl}\textup{(iii)} and
-Theorem~\ref{thm:conformal-flatness}, and the hydrodynamic-reduction
-derivation of Proposition~\ref{prop:hr-to-gt} are presented as self-contained
-classical proofs marked \textup{(paper proof)}, alongside the exploratory
-finite-field check in Section~\ref{sec:4d-contrast} marked
-\textup{(computation)}.
+Theorem~\ref{thm:conformal-flatness}, and the hydrodynamic-reduction bridge of
+Proposition~\ref{prop:hr-to-gt}. The exploratory five-dimensional finite-field
+cross-check in Section~\ref{sec:4d-contrast} is marked \textup{(computation)}.
 
 % =====================================================================
 \section{Symplectic geometry of Lagrangian Grassmannians and real forms}
@@ -1163,10 +1086,9 @@ null triples with $\mathcal{E}_p \neq 0$.
 
 \subsection{From hydrodynamic reductions to the coordinate-free residual}
 
-We first record the bridge from hydrodynamic-reduction integrability to the
-formal three-phase Gibbons--Tsarev test of Definition~\ref{def:hr-and-gt},
-generalising the four-dimensional calculation in~\cite[proof of Theorem~3]{FKN21}
-to arbitrary dimension $d \ge 4$ (cf.~\cite{GT96,GT99,FK04b,Cal21}).
+We first record the bridge from hydrodynamic reductions to the formal
+three-phase Gibbons--Tsarev test, generalising~\cite[proof of Theorem~3]{FKN21}
+to all $d \ge 4$ (cf.~\cite{GT96,GT99,FK04b,Cal21}).
 
 \begin{proposition}[Hydrodynamic reductions imply the formal GT test (paper proof)]
 \label{prop:hr-to-gt}
@@ -1178,63 +1100,55 @@ on a Zariski-dense subset of $\mathcal{N}_{G(U)}^{3,\circ}$.
 \end{proposition}
 
 \begin{proof}
-Consider a generic three-component hydrodynamic reduction $U = U(R^1, R^2, R^3)$
-with commuting diagonal flows $\partial_\alpha R^I = k^I_\alpha(R)\,\partial_1 R^I$
-($\alpha = 2,\dots,d$, normalised to $k^I_1 \equiv 1$ on the open locus where
-the first covector components are nonzero) and pairwise distinct characteristic
-speeds. By Tsarev's commutativity theorem for diagonal systems~\cite{FK04,FK04b},
-there exist functions $B_{IJ}$ ($I \neq J$) such that
+Consider a generic three-component reduction $U = U(R^1, R^2, R^3)$ with
+commuting flows $\partial_\alpha R^I = k^I_\alpha(R)\,\partial_1 R^I$
+($\alpha = 2,\dots,d$, normalised to $k^I_1 \equiv 1$ where the first covector
+components are nonzero) and distinct speeds. By Tsarev's commutativity
+theorem~\cite{FK04,FK04b}, there exist functions $B_{IJ}$ ($I \neq J$) such that
 \begin{equation}
 \label{eq:tsarev-k}
  \partial_J k^I_\alpha = a_J B_{IJ}\,(k^J_\alpha - k^I_\alpha) \qquad (I \neq J,\ \alpha = 1,\dots,d),
 \end{equation}
-where $a_I := \partial_I U_{11} \neq 0$ (generically). Compatibility of
-second partials $\partial_\alpha U_{\beta\gamma} = \partial_\beta U_{\alpha\gamma}$
-forces $\partial_I U = a_I k_I k_I^\top$, and cross-differentiating
-$\partial_J(\partial_I U) = \partial_I(\partial_J U)$ with~\eqref{eq:tsarev-k}
-yields $B_{IJ} = B_{JI}$ and $\partial_J a_I = 2 a_I a_J B_{IJ}$.
+where $a_I := \partial_I U_{11} \neq 0$ generically. Symmetry of mixed partials
+of $u$ forces $\partial_I U = a_I k_I k_I^\top$, and cross-differentiating
+$\partial_J(\partial_I U) = \partial_I(\partial_J U)$ via~\eqref{eq:tsarev-k}
+gives $B_{IJ} = B_{JI}$ and $\partial_J a_I = 2 a_I a_J B_{IJ}$.
 
 Differentiating $F(U) = 0$ along $\partial_I$ gives the dispersion relation
-$\langle k_I, k_I\rangle_G = 0$, and differentiating a second time along
-$\partial_J$ ($J \neq I$) yields
-\[
- 0 = H(k_I k_I^\top, k_J k_J^\top) + 2 B_{IJ}\,\langle k_I, k_J\rangle_G,
-\]
-determining $B_{IJ} = B(k_I, k_J)$ uniquely on $\langle k_I, k_J\rangle_G \neq 0$ by
+$\langle k_I, k_I\rangle_G = 0$, and differentiating again along $\partial_J$
+($J \neq I$) yields
 \begin{equation}
 \label{eq:BIJ}
- B(x, y) = -\frac{h(x, y)}{2\,\langle x, y\rangle_G}, \qquad
- h(x, y) = H(x x^\top, y y^\top).
+ 0 = H(k_I k_I^\top, k_J k_J^\top) + 2 B_{IJ}\,\langle k_I, k_J\rangle_G
+ \quad\Longrightarrow\quad
+ B_{IJ} = B(k_I, k_J) = -\frac{h(k_I, k_J)}{2\,\langle k_I, k_J\rangle_G}
 \end{equation}
-Next, imposing $\partial_K(\partial_J k^I_\alpha) = \partial_J(\partial_K k^I_\alpha)$
-for pairwise distinct $I, J, K$ and comparing coefficients of $k^J_\alpha - k^I_\alpha$
-and $k^K_\alpha - k^I_\alpha$ (valid for generic non-collinear covectors) gives
-the Gibbons--Tsarev compatibility identity (the $d$-dimensional form of the
-consistency conditions in~\cite[proof of Theorem~3]{FKN21}):
+on $\langle k_I, k_J\rangle_G \neq 0$. Next, imposing
+$\partial_K(\partial_J k^I_\alpha) = \partial_J(\partial_K k^I_\alpha)$ for
+distinct $I, J, K$ and comparing coefficients of $k^J_\alpha - k^I_\alpha$ and
+$k^K_\alpha - k^I_\alpha$ (for generic non-collinear covectors) gives the
+Gibbons--Tsarev compatibility identity~\cite[proof of Theorem~3]{FKN21}:
 \begin{equation}
 \label{eq:gt-fc}
  \partial_K B_{IJ} = a_K \big(B_{IK} B_{JK} - B_{IK} B_{IJ} - B_{IJ} B_{JK}\big).
 \end{equation}
-On the other hand, $B(x, y)$ is homogeneous of degree $1$ in $x$ and degree $1$
-in $y$, so Euler's identity gives $\partial_x B(x,y)[x] = B(x,y)$ and
-$\partial_y B(x,y)[y] = B(x,y)$. Evaluating the chain rule on
-$B_{IJ} = B(k_I, k_J)$ using $\partial_K U = a_K k_K k_K^\top$ and
-$\partial_K k_I = a_K B_{IK}(k_K - k_I)$ therefore produces the Euler
-cancellation:
+Because $B(x, y)$ is homogeneous of degree $1$ in each argument, Euler's
+identity ($\partial_x B[x] = \partial_y B[y] = B$) combined with
+$\partial_K U = a_K k_K k_K^\top$ and $\partial_K k_I = a_K B_{IK}(k_K - k_I)$
+gives
 \begin{equation}
 \label{eq:euler-cancel}
  \partial_K B(k_I, k_J)
  = a_K\Big[D_z B(x, y) - B(x, z) B(x, y) - B(y, z) B(x, y)\Big]_{x=k_I,\,y=k_J,\,z=k_K},
 \end{equation}
 where $D_z$ is the derivation of Definition~\ref{def:hr-and-gt}\textup{(ii)}
-(which is tangent to the null-pair variety since
+(tangent to the null-pair variety since
 $D_z \langle x, x\rangle_G = h(x,z) + 2 B(x,z)\langle x,z\rangle_G = 0$, and
-similarly $D_z \langle y, y\rangle_G = 0$). Comparing~\eqref{eq:gt-fc}
-with~\eqref{eq:euler-cancel} and dividing by $a_K \neq 0$ yields
-$\mathcal{E}_U(k_I, k_J, k_K) = 0$. By the $(d-2)\cdot 3$-function freedom of
-three-component reductions (cf.~\cite[Theorem~1 and Corollary~5.3]{Cal21}),
-the point $U \in X$ and the three null covectors $(k_1, k_2, k_3)$ at a point
-vary over a Zariski-dense open locus in $X$ and $\mathcal{N}_{G(U)}^{3,\circ}$,
+similarly for $y$). Comparing~\eqref{eq:gt-fc} with~\eqref{eq:euler-cancel} and
+dividing by $a_K \neq 0$ yields $\mathcal{E}_U(k_I, k_J, k_K) = 0$. By the
+$3(d-2)$-function freedom of three-component
+reductions~\cite[Theorem~1 and Corollary~5.3]{Cal21}, $(U, k_1, k_2, k_3)$
+varies over a Zariski-dense subset of $X$ and $\mathcal{N}_{G(U)}^{3,\circ}$,
 so $\mathcal{E}_U \equiv 0$ on a Zariski-dense subset of
 $\mathcal{N}_{G(U)}^{3,\circ}$ at every $U \in X$.
 \end{proof}
@@ -1247,13 +1161,9 @@ $F$ at $U$.
 \begin{lemma}[Exact double-pole factorisation]
 \label{lem:double-pole}
 Write $t = \langle x, y\rangle_G$, $r = \langle x, z\rangle_G$,
-$s = \langle y, z\rangle_G$, and define
-\[
- w := s x - r y.
-\]
-Then $\langle w, z\rangle_G = 0$, $\langle w, w\rangle_G = -2 r s t$ whenever
-$x, y$ are $G$-null, and for \emph{all} triples $(x, y, z) \in (\C^d)^3$ with
-$r s t \neq 0$,
+$s = \langle y, z\rangle_G$, and $w := s x - r y$. Then
+$\langle w, z\rangle_G = 0$, $\langle w, w\rangle_G = -2 r s t$ whenever $x, y$
+are $G$-null, and for \emph{all} $(x, y, z) \in (\C^d)^3$ with $r s t \neq 0$,
 \begin{equation}
 \label{eq:five-term}
 \begin{aligned}
@@ -1265,37 +1175,32 @@ $r s t \neq 0$,
  &\quad - \tfrac{1}{2}\, t^2\, h(x, z)\, h(y, z).
 \end{aligned}
 \end{equation}
-Let $P(x, y, z)$ denote the right-hand side of~\eqref{eq:five-term}. Then
-$P|_{t = 0} = -\tfrac{1}{2}\, h(x, y)\, h(w, z)$; consequently, the leading
-double-pole coefficient of $\mathcal{E}_U$ along the divisor $\{t = 0\}$ on
-$r s \neq 0$ is $-h(x, y)\, h(w, z)/(4 r s)$.
+Denoting the right-hand side of~\eqref{eq:five-term} by $P(x, y, z)$, we have
+$P|_{t = 0} = -\tfrac{1}{2}\, h(x, y)\, h(w, z)$, so the leading double-pole
+coefficient of $\mathcal{E}_U$ along $\{t = 0\}$ on $r s \neq 0$ is
+$-h(x, y)\, h(w, z)/(4 r s)$.
 \end{lemma}
 
 \begin{proof}
-First, $\langle w, z\rangle_G = s r - r s = 0$, and for $G$-null $x, y$,
-$\langle w, w\rangle_G = s^2 \langle x,x\rangle_G - 2 r s \langle x,y\rangle_G + r^2 \langle y,y\rangle_G = -2 r s t$.
-Differentiating $t = \langle x, y\rangle_G$ along $D_z$ gives
+Directly, $\langle w, z\rangle_G = sr - rs = 0$, and for $G$-null $x, y$,
+$\langle w, w\rangle_G = -2 r s t$. Differentiating $t = \langle x, y\rangle_G$
+along $D_z$ and using $w w^\top = s^2 x x^\top - 2 r s (x \odot y) + r^2 y y^\top$
+gives
 \[
  D_z t = H(x \odot y, z z^\top) + B(x, z) s + B(y, z) r
-       = \frac{2 r s\, H(x \odot y, z z^\top) - s^2 h(x, z) - r^2 h(y, z)}{2 r s}.
+       = \frac{2 r s\, H(x \odot y, z z^\top) - s^2 h(x, z) - r^2 h(y, z)}{2 r s}
+       = -\frac{h(w, z)}{2 r s}.
 \]
-Because $w w^\top = s^2 x x^\top - 2 r s (x \odot y) + r^2 y y^\top$, the
-numerator equals $-H(w w^\top, z z^\top) = -h(w, z)$, so
-$D_z t = -h(w, z)/(2 r s)$. Differentiating $h(x, y) = H(x x^\top, y y^\top)$
-along $D_z$ gives
+Similarly,
 \[
  D_z h(x, y) = \mathcal{T}(x x^\top, y y^\top, z z^\top)
    + 2 B(x, z)\, H(x \odot z, y y^\top)
    + 2 B(y, z)\, H(x x^\top, y \odot z).
 \]
 Substituting both derivatives into
-\[
- \mathcal{E}_U(x, y, z) = -\frac{t\, D_z h(x, y) - h(x, y)\, D_z t}{2 t^2} - B(x, z) B(y, z)
-\]
-and multiplying through by $2 r s t^2$ yields~\eqref{eq:five-term} identically
-(note that nullity of $x, y, z$ is not needed for the algebraic
-identity~\eqref{eq:five-term}, only for the geometric meaning of
-$\mathcal{E}_U$). Setting $t = 0$ leaves $P|_{t=0} = -\tfrac{1}{2} h(x, y)\, h(w, z)$.
+$\mathcal{E}_U(x, y, z) = -(t\, D_z h(x, y) - h(x, y)\, D_z t)/(2 t^2) - B(x, z) B(y, z)$
+and multiplying by $2 r s t^2$ yields~\eqref{eq:five-term} identically; setting
+$t = 0$ leaves $P|_{t=0} = -\tfrac{1}{2} h(x, y)\, h(w, z)$.
 \end{proof}
 
 \begin{lemma}[Irreducibility of independent isotropic pairs for $d \ge 5$]
@@ -1309,73 +1214,56 @@ $\Weyl_G(R_H) = 0$.
 
 \begin{proof}
 Let $\mathcal{I} \subset \C^d \times \C^d$ be the variety of linearly
-independent $G$-orthogonal null pairs $(u, v)$ (a $\GL_2(\C)$-torsor over the
-orthogonal Grassmannian $\OG(2,d)$). By Witt's theorem, $\operatorname{O}(G)$
-acts transitively on $\mathcal{I}$. For $d \ge 5$, given any $(u, v) \in \mathcal{I}$,
-the orthogonal complement of a nondegenerate $4$-dimensional hyperbolic space
-containing $\operatorname{span}(u, v)$ has dimension $d - 4 \ge 1$, supplying
-a reflection that fixes $(u, v)$ and adjusts the determinant to $+1$. Hence
-the connected algebraic group $\SO(G)$ acts transitively on $\mathcal{I}$, so
-$\mathcal{I}$ is irreducible. Because the null quadric $\mathcal{N}_G$ is
-irreducible for $d \ge 3$, the incidence product
+independent $G$-orthogonal null pairs $(u, v)$ (a $\GL_2(\C)$-torsor over
+$\OG(2,d)$). By Witt's theorem, $\operatorname{O}(G)$ acts transitively on
+$\mathcal{I}$; since $d \ge 5$, the orthogonal complement of a nondegenerate
+$4$-dimensional hyperbolic space containing $\operatorname{span}(u, v)$ has
+dimension $d - 4 \ge 1$, supplying a reflection fixing $(u, v)$ and adjusting
+the determinant to $+1$. Thus the connected group $\SO(G)$ acts transitively on
+$\mathcal{I}$, so $\mathcal{I}$ is irreducible, and hence so is
 $\mathcal{Z} := \{(x, y, z) \in \mathcal{I} \times \mathcal{N}_G : r s \neq 0\}$
-is an irreducible quasi-affine variety.
+(as $\mathcal{N}_G$ is irreducible for $d \ge 3$).
 
-By Lemma~\ref{lem:double-pole}, the polynomial product $h(x, y)\, h(w, z)$
-vanishes identically on $\mathcal{Z}$, so by set-theoretic irreducibility of
-$\mathcal{Z}$ either $h(x, y) \equiv 0$ on $\mathcal{Z}$ or
-$h(w, z) \equiv 0$ on $\mathcal{Z}$. The projection $(x, y, z) \mapsto (x, y)$
-maps $\mathcal{Z}$ surjectively onto $\mathcal{I}$ (for any $(x,y) \in \mathcal{I}$,
-the condition $r s \neq 0$ is nonempty Zariski-open on $\mathcal{N}_G$). The
-map $(x, y, z) \mapsto (w, z)$ also maps $\mathcal{Z}$ surjectively onto
-$\mathcal{I}$: given any $(u, v) \in \mathcal{I}$, since
-$v \notin \operatorname{span}(u) = \operatorname{rad}(u^\perp)$, choose
-$x_0 \in u^\perp$ with $\langle x_0, v\rangle_G = 1$ and set
-\[
- x := x_0 - \tfrac{1}{2}\langle x_0, x_0\rangle_G\, v, \qquad
- y := x - u, \qquad z := v.
-\]
-Then $\langle x, x\rangle_G = 0$, $\langle x, u\rangle_G = 0$,
-$\langle x, v\rangle_G = 1$, hence $\langle y, y\rangle_G = \langle x, y\rangle_G = 0$,
-$r = s = 1$, and $w = s x - r y = u$; moreover $(x, y) \in \mathcal{I}$
-because $u = x - y \neq 0$ and $\langle x, v\rangle_G = 1 \neq 0 = \langle u, v\rangle_G$,
-so $x$ and $y$ are linearly independent. Therefore $(x, y, z) \in \mathcal{Z}$
-maps to $(u, v)$. In either branch, $h(u, v) = 0$ identically on $\mathcal{I}$,
-hence on all orthogonal null pairs by closure.
-Lemma~\ref{lem:null-plane-to-weyl}\textup{(ii)} completes the proof.
+By Lemma~\ref{lem:double-pole}, $h(x, y)\, h(w, z) = 0$ on $\mathcal{Z}$, so by
+irreducibility either $h(x, y) \equiv 0$ or $h(w, z) \equiv 0$ on $\mathcal{Z}$.
+Clearly $(x, y, z) \mapsto (x, y)$ maps $\mathcal{Z}$ onto $\mathcal{I}$
+($rs \neq 0$ is nonempty Zariski-open on $\mathcal{N}_G$). The map
+$(x, y, z) \mapsto (w, z)$ is also surjective onto $\mathcal{I}$: given
+$(u, v) \in \mathcal{I}$, since $v \notin \operatorname{span}(u) = \operatorname{rad}(u^\perp)$,
+choose $x_0 \in u^\perp$ with $\langle x_0, v\rangle_G = 1$ and set
+$x := x_0 - \tfrac{1}{2}\langle x_0, x_0\rangle_G\, v$, $y := x - u$, $z := v$.
+Then $\langle x, x\rangle_G = \langle x, u\rangle_G = \langle y, y\rangle_G = \langle x, y\rangle_G = 0$,
+$r = s = 1$, $w = s x - r y = u$, and $x, y$ are linearly independent (since
+$u = x - y \neq 0$ and $\langle x, v\rangle_G = 1 \neq 0 = \langle u, v\rangle_G$).
+Thus $(x, y, z) \in \mathcal{Z}$ maps to $(u, v)$. In either branch $h \equiv 0$
+on $\mathcal{I}$, hence on all orthogonal null pairs by closure, and
+Lemma~\ref{lem:null-plane-to-weyl}\textup{(ii)} concludes the proof.
 \end{proof}
 
 \begin{remark}[Contrast with $d = 4$]
 \label{rem:4d-contrast}
-In $d = 4$, the orthogonal Grassmannian
-$\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$ has \emph{two} connected
-components (corresponding to self-dual $\alpha$-planes and anti-self-dual
-$\beta$-planes; cf.~\cite{CK21}). For $(x, y)$ spanning an $\alpha$-plane and
-a generic null $z$ with $r s \neq 0$, the orthogonal null pair $(w, z)$ spans
-a $\beta$-plane. Thus the double-pole condition $h(x, y)\, h(w, z) = 0$
-reduces in four dimensions to $h|_{\alpha\text{-planes}} \cdot h|_{\beta\text{-planes}} = 0$,
-permitting half-flat equations (such as the heavenly equations) where only one
-chirality vanishes. For $d \ge 5$, $\OG(2, d)$ is connected and irreducible,
-closing this escape route completely.
+In $d = 4$, $\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$ splits into
+self-dual $\alpha$-planes and anti-self-dual $\beta$-planes (cf.~\cite{CK21}).
+For $(x, y)$ spanning an $\alpha$-plane and generic null $z$ with $rs \neq 0$,
+$(w, z)$ spans a $\beta$-plane, so $h(x, y)\, h(w, z) = 0$ becomes
+$h|_{\alpha\text{-planes}} \cdot h|_{\beta\text{-planes}} = 0$, allowing
+nonlinear half-flat equations; for $d \ge 5$, irreducibility of $\OG(2,d)$
+closes this escape route.
 \end{remark}
 
-\subsection{Symplectic covariance, exclusion of $c \neq 0$, and proof of Theorem~\ref{thm:unconditional}}
+\subsection{Symplectic covariance, exclusion of \texorpdfstring{$c \neq 0$}{c != 0}, and proof of Theorem~\ref{thm:unconditional}}
 
 \begin{lemma}[Symplectic covariance of $\mathcal{E}$ and exclusion of $c \neq 0$]
 \label{lem:gt-cov-and-model}
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item The residual $\mathcal{E}_U$ is invariant under multiplying the defining
-function $F$ by a nonvanishing unit $\varphi$, and under any symplectic graph
-transformation $\Phi(U) = (c + dU)(a + bU)^{-1}$ with $N = a + bU$ invertible
-and $M = N^{-\top}$:
-\[
- \mathcal{E}'_{\Phi(U)}(M x, M y, M z) = \mathcal{E}_U(x, y, z)
-\]
-for every regular null triple $(x, y, z) \in \mathcal{N}_{G(U)}^{3,\circ}$.
-\item At the origin $U = 0$ of the Cayley model
-$P_{c,J}(U) = \tr(JU) + c\, e_3(JU) + \cdots = 0$, we have $H = 0$,
+\item The residual $\mathcal{E}_U$ is invariant under multiplying $F$ by a
+nonvanishing unit $\varphi$, and under any symplectic graph map
+$\Phi(U) = (c + dU)(a + bU)^{-1}$ ($N = a + bU$ invertible, $M = N^{-\top}$)
+satisfies $\mathcal{E}'_{\Phi(U)}(Mx, My, Mz) = \mathcal{E}_U(x, y, z)$
+for every $(x, y, z) \in \mathcal{N}_{G(U)}^{3,\circ}$.
+\item At $U = 0$ on the Cayley model $P_{c,J}(U) = 0$, we have $H = 0$,
 $\mathcal{T}(x x^\top, y y^\top, z z^\top) = c\,\det\Gram_J(x, y, z)$ for all
-$x, y, z \in \C^d$ (which equals $2c\, r s t$ on $J$-null triples), and
+$x, y, z \in \C^d$ (equalling $2c\, r s t$ on $J$-null triples), and
 \begin{equation}
 \label{eq:model-residual}
  \mathcal{E}_0(x, y, z) = -c\, \langle x, z\rangle_J \langle y, z\rangle_J.
@@ -1384,100 +1272,74 @@ $x, y, z \in \C^d$ (which equals $2c\, r s t$ on $J$-null triples), and
 \end{lemma}
 
 \begin{proof}
-\textbf{(i) Unit invariance.} If $F' = \varphi F$ with $\varphi(U) \neq 0$,
-then on $F = 0$ we have $G' = \varphi G$ and
+\textbf{(i)} For $F' = \varphi F$ ($\varphi \neq 0$), on $F = 0$ we have
+$G' = \varphi G$ and
 $H'(M_1, M_2) = \varphi H(M_1, M_2) + d\varphi(M_1) L_G(M_2) + d\varphi(M_2) L_G(M_1)$.
-For $G$-null vectors $x, y$, $L_G(x x^\top) = L_G(y y^\top) = 0$, so
-$h'(x, y) = \varphi h(x, y)$ and $\langle x, y\rangle_{G'} = \varphi \langle x, y\rangle_G$,
-whence $B'(x, y) = B(x, y)$ on the null-pair variety. Because $D_z$ is tangent
-to the null-pair variety, $\mathcal{E}' = \mathcal{E}$.
+For $G$-null $x, y$, $L_G(x x^\top) = L_G(y y^\top) = 0$, so
+$h'(x, y) = \varphi h(x, y)$ and $\langle x, y\rangle_{G'} = \varphi\langle x, y\rangle_G$;
+hence $B' = B$ on the null-pair variety, and tangency of $D_z$ yields
+$\mathcal{E}' = \mathcal{E}$.
 
-\textbf{Symplectic covariance.} Set $S_* := N^{-1} b$ (which is symmetric
-because $g \in \Sp(2n,\K)$). Differentiating $\Phi(U) = (c + dU)(a + bU)^{-1}$
-gives
-\[
- d\Phi[Z] = M Z M^\top, \qquad dM[Z] = -M Z S_*, \qquad dS_*[Z] = -S_* Z S_*.
-\]
-Pulling back $F' \circ \Phi = F$ yields $\langle M x, M y\rangle_{G'} = \langle x, y\rangle_G$
-and
-\[
- h'(M x, M y) = H'(M x x^\top M^\top, M y y^\top M^\top)
-              = h(x, y) + 2 t\,(x^\top S_* y),
-\]
-so $B'(M x, M y) = B(x, y) - x^\top S_* y$. Under the pushforward flow
-$D'_{Mz}$ (with $D'_{Mz}\Phi = (Mz)(Mz)^\top = d\Phi[zz^\top]$), we have
+For symplectic covariance, set $S_* := N^{-1} b$ (symmetric since
+$g \in \Sp(2n,\K)$). Differentiating $\Phi(U) = (c + dU)(a + bU)^{-1}$ gives
+$d\Phi[Z] = M Z M^\top$, $dM[Z] = -M Z S_*$, and $dS_*[Z] = -S_* Z S_*$.
+Pulling back $F' \circ \Phi = F$ yields
+$\langle M x, M y\rangle_{G'} = \langle x, y\rangle_G$ and
+$h'(M x, M y) = h(x, y) + 2 t\,(x^\top S_* y)$, so
+$B'(M x, M y) = B(x, y) - x^\top S_* y$. Along the pushforward flow $D'_{Mz}$
+(with $D'_{Mz}\Phi = (Mz)(Mz)^\top = d\Phi[zz^\top]$),
 \[
  D_z(M x) = (dM[z z^\top]) x + M (D_z x)
-          = -M z (z^\top S_* x) + B(x, z) M z
-          = B'(M x, M z)\, M z,
+          = \big(B(x, z) - x^\top S_* z\big) M z = B'(M x, M z)\, M z,
 \]
-and similarly $D_z(M y) = B'(M y, M z)\, M z$. Hence $D_z$ intertwines with
-$D'_{Mz}$. Computing directly along $D_z$ yields
-\[
- D_z(x^\top S_* y)
- = B(x, z)(z^\top S_* y) + B(y, z)(x^\top S_* z) - (x^\top S_* z)(y^\top S_* z),
-\]
-so
+and similarly for $M y$, so $D_z$ intertwines with $D'_{Mz}$. Using
+$D_z(x^\top S_* y) = B(x, z)(z^\top S_* y) + B(y, z)(x^\top S_* z) - (x^\top S_* z)(y^\top S_* z)$,
 \begin{align*}
  \mathcal{E}'_{\Phi(U)}(Mx, My, Mz)
  &= D_z\big(B(x,y) - x^\top S_* y\big) - \big(B(x,z) - x^\top S_* z\big)\big(B(y,z) - y^\top S_* z\big) \\
  &= D_z B(x, y) - B(x, z) B(y, z) = \mathcal{E}_U(x, y, z).
 \end{align*}
 
-\textbf{(ii)} At $U = 0$, $H = 0$ implies $B = 0$. Let $W = (x\ y\ z) \in \C^{d \times 3}$;
-for scalars $\alpha, \beta, \gamma$, Cauchy--Binet gives
-\begin{align*}
+\textbf{(ii)} At $U = 0$, $H = 0$ implies $B = 0$. Setting
+$W = (x\ y\ z) \in \C^{d \times 3}$, Cauchy--Binet gives
+\[
  e_3\big(J(\alpha x x^\top + \beta y y^\top + \gamma z z^\top)\big)
- &= e_3\big(J W \diag(\alpha,\beta,\gamma) W^\top\big) \\
- &= \alpha\beta\gamma\,\det(W^\top J W)
+ = e_3\big(J W \diag(\alpha,\beta,\gamma) W^\top\big)
  = \alpha\beta\gamma\,\det\Gram_J(x, y, z).
-\end{align*}
-Polarising $c\, e_3(JU)$ therefore gives
-$\mathcal{T}(x x^\top, y y^\top, z z^\top) = c\,\det\Gram_J(x, y, z)$ for all
-$x, y, z \in \C^d$. On a $J$-null triple, $\Gram_J(x, y, z)$ has zero diagonal
-and off-diagonal entries $t, r, s$, so $\det\Gram_J(x, y, z) = 2 r s t$ and
-$\mathcal{T}(x x^\top, y y^\top, z z^\top) = 2 c r s t$. Substituting into~\eqref{eq:five-term}
-gives $2 r s t^2 \mathcal{E}_0 = -2 c r^2 s^2 t^2$, whence~\eqref{eq:model-residual}.
+\]
+Polarising $c\, e_3(JU)$ gives
+$\mathcal{T}(x x^\top, y y^\top, z z^\top) = c\,\det\Gram_J(x, y, z)$, which
+equals $2 c r s t$ on a $J$-null triple. Substituting into~\eqref{eq:five-term}
+yields $2 r s t^2 \mathcal{E}_0 = -2 c r^2 s^2 t^2$, proving~\eqref{eq:model-residual}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:unconditional}]
-If $\K = \R$ and $G(p)$ is indefinite, a nonempty open set of real regular
-null triples containing a smooth real point is Zariski dense in
-$\mathcal{N}_{G(U)}^{3,\circ}$; thus in all cases (including via
-Proposition~\ref{prop:hr-to-gt} when $X$ is integrable by hydrodynamic
-reductions), the cleared polynomial $2 r s t^2 \mathcal{E}_U$ vanishes
-identically on $\mathcal{N}_{G(U)}^3$ at every point $U$ of the germ. By
-Lemma~\ref{lem:og2-irred}, the two-flat condition~\eqref{eq:twoflat-cond}
-holds throughout the germ. Theorem~\ref{thm:twoflat}\textup{(i)} supplies a
-symplectic map $\Phi \in \Sp(2d,\K)$ (real when $\K = \R$) taking the pointed
-germ to $(P_{c,J} = 0, 0)$. By Lemma~\ref{lem:gt-cov-and-model}\textup{(i)},
-the vanishing of $\mathcal{E}$ transports to $P_{c,J} = 0$, and
-Lemma~\ref{lem:gt-cov-and-model}\textup{(ii)} gives
-$\mathcal{E}_0(x, y, z) = -c\,\langle x, z\rangle_J \langle y, z\rangle_J = 0$
-on $\mathcal{N}_J^{3,\circ}$, forcing $c = 0$. Continuation along any
-connected nondegenerate hypersurface by a single symplectic map follows
-identically to Step~2 of the proof of Theorem~\ref{thm:conformal-flatness}.
+When $\K = \R$ and $G(p)$ is indefinite, a nonempty open set of real regular
+null triples is Zariski dense in $\mathcal{N}_{G(U)}^{3,\circ}$; thus in all
+cases (via Proposition~\ref{prop:hr-to-gt} under hydrodynamic reductions),
+$2 r s t^2 \mathcal{E}_U \equiv 0$ on $\mathcal{N}_{G(U)}^3$ at every $U \in X$.
+Lemma~\ref{lem:og2-irred} yields two-flatness~\eqref{eq:twoflat-cond}
+throughout the germ, and Theorem~\ref{thm:twoflat}\textup{(i)} maps the germ by
+some $\Phi \in \Sp(2d,\K)$ to $(P_{c,J} = 0, 0)$. By
+Lemma~\ref{lem:gt-cov-and-model}, $\mathcal{E} \equiv 0$ transports to
+$P_{c,J} = 0$, where~\eqref{eq:model-residual} forces $c = 0$. Continuation
+along any connected nondegenerate hypersurface by a single symplectic map
+follows identically to Step~2 of the proof of
+Theorem~\ref{thm:conformal-flatness}.
 \end{proof}
 
 \begin{remark}[Pullback under travelling-wave reductions]
 \label{rem:pullback}
-At the level of the formal Gibbons--Tsarev residual $\mathcal{E}$, inheritance
-under linear travelling-wave reductions is an immediate algebraic identity:
-if $A \in \K^{m \times d}$ has rank $m$ and $\tilde F(V) := F(A^\top V A)$ on
-$\Sym_m(\K)$, then by the chain rule $\tilde G_V = A\, G_{A^\top VA}\, A^\top$,
-$\tilde h_V(\tilde x, \tilde y) = h_{A^\top VA}(A^\top \tilde x, A^\top \tilde y)$,
-$\tilde B_V = B_{A^\top VA} \circ (A^\top \times A^\top)$, and the flow
-$\tilde D_{\tilde z}$ pushes forward to $D_{A^\top \tilde z}$, yielding
-\[
- \tilde{\mathcal{E}}_V(\tilde x, \tilde y, \tilde z) = \mathcal{E}_{A^\top V A}(A^\top \tilde x, A^\top \tilde y, A^\top \tilde z).
-\]
-Consequently, whenever $\tilde G$ is nondegenerate, passing the formal
-three-phase GT test in dimension $d$ automatically pulls back to passing it in
-dimension $m < d$. The advantage of Theorem~\ref{thm:unconditional} over a
-travelling-wave reduction to $m = 4$ is therefore structural rather than an
-extra hypothesis: the double-pole / $\OG(2,d)$ argument proves linearisability
-directly in every dimension $d \ge 5$ without invoking the four-dimensional
-normal-form classification~\cite{DF10,FKN21}.
+For any rank-$m$ matrix $A \in \K^{m \times d}$ and $\tilde F(V) := F(A^\top V A)$
+on $\Sym_m(\K)$, the chain rule gives $\tilde G_V = A G_{A^\top V A} A^\top$,
+$\tilde h_V(\tilde x, \tilde y) = h_{A^\top V A}(A^\top \tilde x, A^\top \tilde y)$,
+$\tilde B_V = B_{A^\top V A} \circ (A^\top \times A^\top)$, and hence
+$\tilde{\mathcal{E}}_V(\tilde x, \tilde y, \tilde z) = \mathcal{E}_{A^\top V A}(A^\top \tilde x, A^\top \tilde y, A^\top \tilde z)$.
+Thus the formal three-phase GT test automatically pulls back to nondegenerate
+travelling-wave reductions. The advantage of Theorem~\ref{thm:unconditional}
+over reducing to $m = 4$ is structural: the double-pole / $\OG(2,d)$ argument
+establishes linearisability directly for all $d \ge 5$ without invoking the
+four-dimensional classification~\cite{DF10,FKN21}.
 \end{remark}
 
 % =====================================================================
@@ -1538,43 +1400,80 @@ normal-form classification~\cite{DF10,FKN21}.
 \label{fig:null-quadric-dichotomy}
 \end{figure}
 
-In dimension $d = 4$, the splitting $\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$
-of Remark~\ref{rem:4d-contrast} (Figure~\ref{fig:null-quadric-dichotomy}) mirrors the decomposition of the
-four-dimensional Weyl module into two five-dimensional irreducibles
-$S^2_0(\Lambda^2_+) \oplus S^2_0(\Lambda^2_-)$. Half-flat equations preserve
-one chirality while annihilating the other, and Kruglikov and
+In $d = 4$, the splitting $\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$ of
+Remark~\ref{rem:4d-contrast} (Figure~\ref{fig:null-quadric-dichotomy}) mirrors
+the chiral decomposition of the four-dimensional Weyl module into
+$S^2_0(\Lambda^2_+) \oplus S^2_0(\Lambda^2_-)$; Kruglikov and
 Morozov~\cite[\S 2 and \S 4.2, Remark~4]{KM14} related the six
-Doubrov--Ferapontov normal-form types~\cite{DF10} to Petrov--Segre types and
-pencils of conics (noting also that Petrov types may vary from solution to
-solution). In dimensions $d \ge 5$, no such chiral splitting of $\OG(2,d)$ or
-of the Weyl module exists, which is why the surviving nondegenerate
-two-flat family collapses to the single Cayley pencil $P_{c,J} = 0$ and then
-to linear equations alone.
+Doubrov--Ferapontov normal forms~\cite{DF10} to Petrov--Segre types and pencils
+of conics. No such chiral splitting exists for $d \ge 5$, so nondegenerate
+two-flat equations collapse to the Cayley pencil $P_{c,J} = 0$ and then to
+linear equations.
 
-As an independent computational cross-check of Theorem~\ref{thm:twoflat} in
-dimension $d = 5$ \textup{(computation)}, we ran a randomised finite-field
-screen across two families of sparse five-dimensional SMA polynomials
-($42{,}011$ and $45{,}870$ trials, totalling $87{,}881$ equations), testing
-two-flatness over a prime field; the screen found $98$ nondegenerate two-flat
-candidates, and every one of those $98$ equations was certified over $\Q$ by
-an explicit symplectic matrix in $\Sp(10,\Q)$ and an exact Pl\"ucker pullback
-identity in $\Lambda^5(\Q^{10})$ to lie in either the linear orbit
-$\{\tr U = 0\}$ ($42$ equations) or the determinant orbit $\{\det U = 1\}$
+\begin{remark}[Five-dimensional computational cross-check \textup{(computation)}]
+As an independent check of Theorem~\ref{thm:twoflat} at $d = 5$, we screened
+$87{,}881$ sparse five-dimensional SMA polynomials ($42{,}011$ and $45{,}870$
+randomised trials across two families) for two-flatness over a prime field.
+The screen returned $98$ nondegenerate two-flat candidates. Every candidate was
+certified over $\Q$ via an explicit matrix in $\Sp(10,\Q)$ and an exact
+Pl\"ucker pullback identity in $\Lambda^5(\Q^{10})$ to lie in either the linear
+orbit $\{\tr U = 0\}$ ($42$ equations) or the determinant orbit $\{\det U = 1\}$
 ($56$ equations).
+\end{remark}
 
 % =====================================================================
 \section{Degenerate symbols of rank at least five: raw-\texorpdfstring{$C^3$}{C3} linearisability and rank constancy}
 \label{sec:degenerate}
 
-The proof of Theorem~\ref{thm:unconditional} in Sections~\ref{sec:prolongation}
-and~\ref{sec:unconditional-gt} relies on invertibility of the symbol $G$ in
-two essential places: Ricci/Kulkarni--Nomizu inversion via $G^{-1}$ in
-Lemma~\ref{lem:intrinsic-2nd}, and the $C^4$ fourth-order prolongation ODE in
-Theorem~\ref{thm:twoflat}\textup{(i)}. When $\det G = 0$, neither tool is
-available. In this section we outline the inverse-free proof of
-Theorem~\ref{thm:degenerate-gt}---requiring only raw $C^3$ regularity and
-$\rank G(p) \ge 5$---together with its explicit sharpness controls
+Theorem~\ref{thm:unconditional} uses invertibility of $G$ both for
+Kulkarni--Nomizu inversion (Lemma~\ref{lem:intrinsic-2nd}) and for the $C^4$
+prolongation ODE (Theorem~\ref{thm:twoflat}\textup{(i)}). Here we outline the
+inverse-free, raw-$C^3$ proof of Theorem~\ref{thm:degenerate-gt} for every
+symbol rank $\rank G(p) \ge 5$, together with explicit sharpness controls
 (Figure~\ref{fig:degenerate-shear}).
+
+\subsection{Quadric vanishing with radicals and inverse-free \texorpdfstring{$(S,C)$}{(S,C)} reconstruction}
+
+For any possibly singular $G \in \Sym_d(\K)$ over a field $\K$ of
+characteristic $0$, the null cone $\mathcal{N}_G := \{x \in \K^d : \langle x, x\rangle_G = 0\}$
+automatically contains the radical $\ker G$.
+
+\begin{lemma}[Quadric vanishing with radicals and rank-$5$ orthogonal null vanishing]
+\label{lem:deg-quadric-null}
+Let $G \in \Sym_d(\K)$ be symmetric (possibly singular).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose $G$ admits a normalised hyperbolic pair $u, v \in \K^d$ with
+$\langle u,u\rangle_G = \langle v,v\rangle_G = 0$ and $\langle u,v\rangle_G = 1$
+(over $\C$ this holds whenever $\rank G \ge 2$, and extends to a hyperbolic
+frame $(u,v,w)$ whenever $\rank G \ge 3$). Then every $A \in \Sym_d(\K)$
+vanishing as a quadratic form on $\mathcal{N}_G$ is a scalar multiple of $G$.
+Moreover, $\mathcal{N}_G$ spans $\K^d$, and $\{x x^\top : x \in \mathcal{N}_G\}$
+spans $\ker L_G = \{Z \in \Sym_d(\K) : \tr(GZ) = 0\}$ (already on a single
+affine null chart).
+\item Over $\C$, if $\rank G \ge 5$ and $(H, \mathcal{T})$ satisfies the
+cleared five-term identity $P \equiv 0$ of~\eqref{eq:five-term} on
+$\mathcal{N}_G^3$, then $H(x x^\top, y y^\top) = 0$ for every $G$-orthogonal
+null pair $(x, y) \in \mathcal{N}_G^2$, including pairs meeting $\ker G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof outline]
+For~\textup{(i)}, write $\K^d = \operatorname{span}(u,v) \oplus \{u,v\}^\perp$.
+Testing $A$ on the null curves
+$u + t w - \tfrac{1}{2} t^2 \langle w, w\rangle_G v$ (and with $u, v$ swapped)
+forces $A(u,w) = A(v,w) = 0$ and $A(w,w) = A(u,v)\langle w,w\rangle_G$ for all
+$w \perp \{u,v\}$ (including $w \in \ker G$), so $A = A(u,v)\,G$. Spanning of
+$\ker L_G$ by $\{x x^\top : x \in \mathcal{N}_G\}$ follows by trace duality.
+
+For~\textup{(ii)}, factor $G = \pi^\top M \pi$ with $M \in \Sym_r(\C)$
+invertible ($r = \rank G \ge 5$) and $\pi : \C^d \to \C^r$. Whenever
+$(x, y) \in \mathcal{N}_G^2$ is $G$-orthogonal with $(\pi x, \pi y)$ linearly
+independent, a linear graph lift transports $(x, y)$ into the nondegenerate
+$r$-dimensional setting, where Lemma~\ref{lem:og2-irred} gives
+$H(x x^\top, y y^\top) = 0$. Polynomial specialisation extends this to the
+boundary where $\pi x, \pi y$ are linearly dependent, covering all radical
+directions.
+\end{proof}
 
 \begin{figure}[t]
 \centering
@@ -1592,65 +1491,12 @@ $\rank G(p) \ge 5$---together with its explicit sharpness controls
 \label{fig:degenerate-shear}
 \end{figure}
 
-\subsection{Quadric vanishing with radicals and inverse-free \texorpdfstring{$(S,C)$}{(S,C)} reconstruction}
-
-Let $\K$ be a field of characteristic $0$, let $G \in \Sym_d(\K)$ be possibly
-singular, and let $\mathcal{N}_G := \{x \in \K^d : \langle x, x\rangle_G = 0\}$
-be its full null cone (which automatically contains the radical $\ker G$).
-
-\begin{lemma}[Quadric vanishing with radicals and rank-$5$ orthogonal null vanishing]
-\label{lem:deg-quadric-null}
-\mbox{}
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item Suppose $G \in \Sym_d(\K)$ admits a normalised hyperbolic pair
-$u, v \in \K^d$ satisfying $\langle u,u\rangle_G = \langle v,v\rangle_G = 0$
-and $\langle u,v\rangle_G = 1$ (over $\C$ this holds whenever $\rank G \ge 2$,
-and a hyperbolic frame $(u,v,w)$ with $w \perp \{u,v\}$ and
-$\langle w,w\rangle_G = 1$ exists whenever $\rank G \ge 3$). Then every
-symmetric matrix $A \in \Sym_d(\K)$ with $\langle x, x\rangle_A = 0$ for all
-$x \in \mathcal{N}_G$ is a scalar multiple of $G$. Moreover, $\mathcal{N}_G$
-spans $\K^d$, and the rank-one matrices $\{x x^\top : x \in \mathcal{N}_G\}$
-span $\ker L_G = \{Z \in \Sym_d(\K) : \tr(GZ) = 0\}$; the same holds on a
-single affine null chart.
-\item Let $G \in \Sym_d(\C)$ be symmetric with $r := \rank G \ge 5$, and let
-$(H, \mathcal{T})$ satisfy the cleared five-term Gibbons--Tsarev
-identity~\eqref{eq:five-term} identically on $\mathcal{N}_G^3$. Then
-$H(x x^\top, y y^\top) = 0$ for every $G$-orthogonal null pair
-$(x, y) \in \mathcal{N}_G^2$, including all pairs with components in $\ker G$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}[Proof outline]
-For~\textup{(i)}, decomposing $\K^d = \operatorname{span}(u,v) \oplus \{u,v\}^\perp$
-and testing $A$ on null curves $u + t w - \tfrac{1}{2} t^2 \langle w, w\rangle_G v$
-(and with $u, v$ exchanged) forces $A(u,w) = A(v,w) = 0$ and
-$A(w,w) = A(u,v)\,\langle w,w\rangle_G$ for every $w \perp \{u,v\}$, including
-every $w \in \ker G$; hence $A = A(u,v)\,G$. Spanning of $\ker L_G$ by
-$\{x x^\top : x \in \mathcal{N}_G\}$ follows immediately by trace duality.
-
-For~\textup{(ii)}, choose a nondegenerate split $G = \pi^\top M \pi$ with
-$M \in \Sym_r(\C)$ invertible ($r \ge 5$), $\pi : \C^d \to \C^r$, and right
-inverse $\iota : \C^r \to \C^d$. Whenever $(x, y) \in \mathcal{N}_G^2$ is
-$G$-orthogonal and $(\pi x, \pi y)$ are linearly independent in $\C^r$, a
-linear graph lift transports $(x, y)$ into the nondegenerate $r$-dimensional
-orthogonal null-pair variety, where Lemma~\ref{lem:og2-irred} (since $r \ge 5$)
-forces $H(x x^\top, y y^\top) = 0$. Polynomial specialisation along curves in
-the orthogonal null-pair variety extends vanishing to the boundary locus where
-$\pi x, \pi y$ are linearly dependent, covering all pairs partially or wholly
-in $\ker G$.
-\end{proof}
-
-Without inverting $G$, orthogonal null vanishing for $\rank G \ge 5$ already
-reconstructs both the shear matrix $S$ and the gauge matrix $C$ uniquely,
-including all entries coupling to the radical $\ker G$:
-
 \begin{proposition}[Inverse-free bidegree-$(2,2)$ reconstruction]
 \label{prop:deg-recon}
 Let $G \in \Sym_d(\C)$ be symmetric with $\rank G \ge 5$, and let $H$ be a
-symmetric bilinear form on $\Sym_d(\C)$ such that $H(x x^\top, y y^\top) = 0$
-for all $G$-orthogonal null pairs $(x, y) \in \mathcal{N}_G^2$. Then there
-exists a \emph{unique} pair of symmetric matrices $(S, C) \in \Sym_d(\C)^2$
-such that for all $x, y \in \C^d$,
+symmetric bilinear form on $\Sym_d(\C)$ with $H(x x^\top, y y^\top) = 0$ on all
+$G$-orthogonal null pairs $(x, y) \in \mathcal{N}_G^2$. Then there exists a
+\emph{unique} pair $(S, C) \in \Sym_d(\C)^2$ such that for all $x, y \in \C^d$,
 \begin{equation}
 \label{eq:hSC}
  H(x x^\top, y y^\top) = h_{S,C}(x, y)
@@ -1658,49 +1504,44 @@ such that for all $x, y \in \C^d$,
     + \langle x, x\rangle_G \langle y, y\rangle_C
     + \langle y, y\rangle_G \langle x, x\rangle_C.
 \end{equation}
-Furthermore, $(S, C)$ is recovered by explicit finite linear combinations of
-evaluations of $H$ on rank-one probes determined by a fixed nondegenerate
-triple $(a, b, c)$, with no division by $\det G$. When $G$ and $H$ are real,
-uniqueness under complex conjugation implies $S, C \in \Sym_d(\R)$.
+Moreover, $(S, C)$ is given by explicit finite linear combinations of rank-one
+evaluations of $H$ determined by a fixed nondegenerate triple $(a, b, c)$, with
+no division by $\det G$. When $G$ and $H$ are real, conjugation uniqueness
+yields $S, C \in \Sym_d(\R)$.
 \end{proposition}
 
-Note that~\eqref{eq:hSC} coincides with the rank-one evaluation of the
-two-flat decomposition~\eqref{eq:H-decomp} upon setting $B = C$ and replacing
-$S$ by $-S$, so that $S$ directly parametrises the symplectic shear
+Equation~\eqref{eq:hSC} matches the rank-one evaluation of~\eqref{eq:H-decomp}
+with $B = C$ and $S \mapsto -S$, so $S$ directly parametrises the shear
 $u \mapsto (u-p)(I + S(u-p))^{-1}$.
 
 \subsection{The five-term symbol Riccati identity and closed-form shear integration}
 
-Polarising~\eqref{eq:hSC} along any symmetric variation $Z \in \Sym_d(\K)$
-produces the symbol differential
+Polarising~\eqref{eq:hSC} along $Z \in \Sym_d(\K)$ gives the symbol differential
 \begin{equation}
 \label{eq:symbol-diff}
  dG[Z] = -S Z G - G Z S + \tr(C Z)\,G + \tr(G Z)\,C,
 \end{equation}
-which on tangent variations $Z \in \ker L_G$ drops the final term $\tr(GZ)\,C$.
-Differentiating $h_{S,C}(x, y)$ at fixed $(x, y)$ along $Z = z z^\top$
-($z \in \mathcal{N}_G$) with arbitrary symmetric variations
-$(dG[z z^\top], \sigma, dC)$ and substituting into the cleared five-term
-polynomial $P(x, y, z)$ of~\eqref{eq:five-term} yields an exact inverse-free
-algebraic identity:
+whose final term vanishes on tangent variations $Z \in \ker L_G$. Varying
+$h_{S,C}(x, y)$ along $Z = z z^\top$ ($z \in \mathcal{N}_G$) and substituting
+into the cleared five-term polynomial $P$ of~\eqref{eq:five-term} produces an
+exact inverse-free identity:
 
-\begin{proposition}[Five-term symbol Riccati identity and tangent PDE system]
+\begin{proposition}[Symbol Riccati identity and tangent PDE]
 \label{prop:symbol-riccati}
-\mbox{}
+Fix $G, S, C, \sigma, dC \in \Sym_d(\K)$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item Let $G, S, C, \sigma, dC \in \Sym_d(\K)$. Suppose $H$
-satisfies~\eqref{eq:hSC}, and suppose $\mathcal{T}(x x^\top, y y^\top, z z^\top)$
-equals the variation of $h_{S,C}(x, y)$ under $(dG[z z^\top], \sigma, dC)$
-from~\eqref{eq:symbol-diff}. Then for every null triple
-$(x, y, z) \in \mathcal{N}_G^3$,
+\item Suppose $H$ satisfies~\eqref{eq:hSC} and the third jet
+$\mathcal{T}(x x^\top, y y^\top, z z^\top)$ equals the variation of
+$h_{S,C}(x, y)$ under $(dG[z z^\top], \sigma, dC)$ from~\eqref{eq:symbol-diff}.
+Then for every $(x, y, z) \in \mathcal{N}_G^3$,
 \begin{equation}
 \label{eq:five-term-riccati}
  P(x, y, z) = 2\,\langle x, z\rangle_G\,\langle y, z\rangle_G\,\langle x, y\rangle_G^2\,
    \big\langle x,\,(\sigma + S z z^\top S)\,y\big\rangle.
 \end{equation}
-In particular, the gauge matrix $C$ and its variation $dC$ cancel identically.
+In particular, $C$ and $dC$ cancel identically.
 \item Over $\C$, if $\rank G \ge 3$ and $P \equiv 0$ on $\mathcal{N}_G^3$, then
-for every symmetric tangent variation $Z \in \Sym_d(\C) \cap \ker L_G$,
+for every $Z \in \Sym_d(\C) \cap \ker L_G$,
 \begin{equation}
 \label{eq:riccati-pde}
  dS[Z] = -S Z S, \qquad dG[Z] = -S Z G - G Z S + \tr(C Z)\,G.
@@ -1709,19 +1550,18 @@ for every symmetric tangent variation $Z \in \Sym_d(\C) \cap \ker L_G$,
 \end{proposition}
 
 \begin{proof}[Proof outline]
-Identity~\eqref{eq:five-term-riccati} is a direct polynomial identity after
-expanding the mixed Hessians $H(x \odot z, y y^\top)$ and
-$H(x x^\top, y \odot z)$ from~\eqref{eq:hSC}. When $P \equiv 0$ on
-$\mathcal{N}_G^3$, polynomial transport clears the factor $2 r s t^2$, forcing
-$dS[z z^\top] + S z z^\top S$ to vanish as a bilinear form on $\mathcal{N}_G$.
-By Lemma~\ref{lem:deg-quadric-null}\textup{(i)}, for $\rank G \ge 3$ this forces
+Expanding the mixed Hessians in~\eqref{eq:five-term} via~\eqref{eq:hSC} yields
+the polynomial identity~\eqref{eq:five-term-riccati}. When $P \equiv 0$ on
+$\mathcal{N}_G^3$, cancelling $2 r s t^2$ shows that
+$dS[z z^\top] + S z z^\top S$ vanishes as a bilinear form on $\mathcal{N}_G$.
+For $\rank G \ge 3$, Lemma~\ref{lem:deg-quadric-null}\textup{(i)} gives
 $dS[z z^\top] = -S z z^\top S$ for all $z \in \mathcal{N}_G$, and spanning of
-$\ker L_G$ by $\{z z^\top : z \in \mathcal{N}_G\}$ extends both equations
-of~\eqref{eq:riccati-pde} to all $Z \in \Sym_d(\C) \cap \ker L_G$.
+$\ker L_G$ by $\{z z^\top : z \in \mathcal{N}_G\}$ extends~\eqref{eq:riccati-pde}
+to all $Z \in \Sym_d(\C) \cap \ker L_G$.
 \end{proof}
 
 Crucially,~\eqref{eq:riccati-pde} integrates in closed form along any $C^1$
-curve in the zero locus without ever inverting $G$:
+curve in the zero locus without inverting $G$:
 
 \begin{proposition}[Pathwise Riccati integration, rank constancy, and shear linearisation]
 \label{prop:riccati-int}
@@ -1762,82 +1602,57 @@ $\frac{d}{dt}\Phi_{S_0}(V(t)) = N(t)^{-\top} Z(t) N(t)^{-1}$, so by~\textup{(ii)
 and vanishing at $t = 0$ yields~\textup{(iii)}.
 \end{proof}
 
-\subsection{Raw-\texorpdfstring{$C^3$}{C3} germ globalisation, sharpness controls, and Lean~4 architecture}
+\subsection{Raw-\texorpdfstring{$C^3$}{C3} germ globalisation and sharpness controls}
 
 \begin{proof}[Proof outline of Theorem~\ref{thm:degenerate-gt}]
-Assume $F \in C^3(U, \R)$, $p \in U \cap \Sym_d(\R)$, $F(p) = 0$, and
-$\rank G(p) \ge 5$, with the cleared GT identity holding on $\mathcal{N}_{G(u)}^3$
-at every symmetric zero $u \in U \cap \Sym_d(\R)$.
+We proceed in three steps.
 \begin{enumerate}[label=\textbf{Step~\arabic*.}]
-\item \emph{Rank persistence and $C^1$ coefficient lift.} By continuity of
-$u \mapsto G(u)$ and lower semicontinuity of matrix rank (witnessed by a fixed
-invertible maximal minor), $\rank G(u) \ge \rank G(p) \ge 5$ holds on an open
-neighbourhood $U_1 \subseteq U$ of $p$. At every symmetric zero $u \in U_1$,
-Lemma~\ref{lem:deg-quadric-null}\textup{(ii)} and
-Proposition~\ref{prop:deg-recon} supply unique real symmetric matrices
-$(S(u), C(u))$. Because the linear map $(S, C) \mapsto h_{S,C}$ is injective on
-$\Sym_d(\R)^2$ for $\rank G \ge 5$, solving from a fixed finite set of rank-one
-evaluations of $H(u) \in C^1$ lifts $(S, C)$ to $C^1$ real symmetric matrix
-fields on an open neighbourhood $W \ni p$ agreeing with the unique GT
-reconstruction along $\{F = 0\} \cap W \cap \Sym_d(\R)$.
-\item \emph{Raw-$C^3$ tangent Riccati PDE.} Along any $C^1$ curve in
-$\{F = 0\} \cap W \cap \Sym_d(\R)$, differentiating~\eqref{eq:hSC} and extending
-real symmetric tangent directions by complex linearity shows that the raw third
-Fr\'echet jet of $F$ satisfies the hypotheses of
-Proposition~\ref{prop:symbol-riccati}, yielding the coupled tangent
-system~\eqref{eq:riccati-pde} with $a(t) = \tr(C(\gamma(t))\gamma'(t))$.
-\item \emph{Implicit-function paths and germ equality.} Since
-$\rank G(p) \ge 5 > 0$, there exists a real symmetric transverse normal
-$N \in \Sym_d(\R)$ with $dF_p(N) = 1$. Shrinking $W$ so that
-$I + S_0(u - p)$ is invertible (where $S_0 := S(p)$), the implicit function
-theorem connects $p$ to every nearby point $u \in \{F = 0\} \cap \Sym_d(\R)$ by
-a $C^1$ path inside $\{F = 0\} \cap W \cap \Sym_d(\R)$. Applying
-Proposition~\ref{prop:riccati-int} along each path gives both
-$\rank G(u) = \rank G(p)$ and the one-sided inclusion
-$\{F = 0\} \subseteq \{Q = 0\}$ near $p$, where
-$Q(u) := \tr(G(p)(u - p)(I + S_0(u - p))^{-1})$. Since both $F$ and $Q$ are
-$C^1$ on $\Sym_d(\R)$ with $F(p) = Q(p) = 0$ and the same unit transverse
-derivative $dF_p(N) = dQ_p(N) = 1$, a final application of the implicit
-function theorem upgrades the inclusion to equality of zero-set germs
-$F(u) = 0 \iff Q(u) = 0$ on $V \cap \Sym_d(\R)$ for an open neighbourhood
-$V \ni p$ in $M_d(\R)$.\qedhere
+\item \emph{Rank persistence and $C^1$ coefficient lift.} By continuity of $G$
+and lower semicontinuity of matrix rank (via a fixed maximal invertible minor),
+$\rank G(u) \ge \rank G(p) \ge 5$ on an open neighbourhood $U_1 \ni p$. At each
+symmetric zero $u \in U_1$, Lemma~\ref{lem:deg-quadric-null}\textup{(ii)} and
+Proposition~\ref{prop:deg-recon} supply unique real symmetric $(S(u), C(u))$.
+Inverting the injective rank-one probe formulas on $H(u) \in C^1$ lifts
+$(S, C)$ to $C^1$ real symmetric fields on an open neighbourhood $W \ni p$
+agreeing with the GT reconstruction on $\{F = 0\} \cap W \cap \Sym_d(\R)$.
+\item \emph{Raw-$C^3$ tangent Riccati PDE.} Differentiating~\eqref{eq:hSC}
+along any $C^1$ curve in $\{F = 0\} \cap W \cap \Sym_d(\R)$ and complexifying
+tangent directions shows that the raw third jet satisfies
+Proposition~\ref{prop:symbol-riccati}, giving~\eqref{eq:riccati-pde} with
+$a(t) = \tr(C(\gamma(t))\gamma'(t))$.
+\item \emph{Implicit-function paths and germ equality.} Pick
+$N \in \Sym_d(\R)$ with $dF_p(N) = 1$ (using $\rank G(p) \ge 5 > 0$) and shrink
+$W$ so $I + S_0(u - p)$ is invertible ($S_0 := S(p)$). By the implicit function
+theorem, every nearby symmetric zero $u$ joins to $p$ by a $C^1$ path in
+$\{F = 0\} \cap W \cap \Sym_d(\R)$; Proposition~\ref{prop:riccati-int} then
+yields $\rank G(u) = \rank G(p)$ and $\{F = 0\} \subseteq \{Q = 0\}$ near $p$,
+where $Q(u) := \tr(G(p)(u - p)(I + S_0(u - p))^{-1})$. Since $F$ and $Q$ are
+$C^1$ with $F(p) = Q(p) = 0$ and $dF_p(N) = dQ_p(N) = 1$, a second application
+of the implicit function theorem upgrades this to $F(u) = 0 \iff Q(u) = 0$ on
+$V \cap \Sym_d(\R)$ for an open neighbourhood $V \ni p$ in $M_d(\R)$.\qedhere
 \end{enumerate}
 \end{proof}
 
-Two explicit polynomial controls demonstrate that neither the Gibbons--Tsarev
-hypothesis nor the rank threshold $\rank G(p) \ge 5$ in
-Theorem~\ref{thm:degenerate-gt} can be relaxed:
-
 \begin{proposition}[Sharpness controls at rank~$5$ and rank~$4$]
 \label{prop:sharpness}
-\mbox{}
+Neither the Gibbons--Tsarev hypothesis nor the threshold $\rank G(p) \ge 5$ in
+Theorem~\ref{thm:degenerate-gt} can be relaxed:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item \emph{Rank-$5$ failure without GT.} On $\Sym_6(\R)$, the quadratic
-equation
-\[
- F(U) = 2 u_{13} + 2 u_{24} + u_{55} + u_{16}^2 = 0
-\]
-has characteristic symbol rank identically equal to $5$ at every point $U$
-(with radical $\langle e_6\rangle$ at $U = 0$), yet fails the cleared five-term
-Gibbons--Tsarev test at $U = 0$ on the explicit rational null triple
-$x = (1,0,0,0,0,1)^\top$, $y = (1,1,0,0,0,1)^\top$,
-$z = (1,-1,1,1,0,1)^\top$ (which satisfies $\langle x,y\rangle_G = 0$,
-$\langle x,z\rangle_G = 1$, $\langle y,z\rangle_G = 2$, and
-$P_0(x,y,z) = -2 \neq 0$, crucially engaging the radical coordinate).
+\item \emph{Rank-$5$ failure without GT.} On $\Sym_6(\R)$,
+$F(U) = 2 u_{13} + 2 u_{24} + u_{55} + u_{16}^2 = 0$
+has $\rank G(U) \equiv 5$ (radical $\langle e_6\rangle$ at $0$), yet fails
+$P_0 = 0$ on the rational null triple $x = (1,0,0,0,0,1)^\top$,
+$y = (1,1,0,0,0,1)^\top$, $z = (1,-1,1,1,0,1)^\top$, where
+$P_0(x,y,z) = -2 \neq 0$ (engaging the radical).
 \item \emph{Rank-$4$ heavenly non-linearisability.} For every $k \ge 1$
-($d = k + 4$, including $d = 5, 6$), the second heavenly cylinder
-\[
- F(U) = 2 u_{13} + 2 u_{24} + u_{11} u_{22} - u_{12}^2 = 0
-\]
-on $\Sym_{k+4}(\R)$ has characteristic symbol rank identically equal to $4$ at
-every point (with $k$ radical coordinates) and passes the cleared five-term
-Gibbons--Tsarev identity $P_U(x, y, z) = 0$ identically on all null triples
-(including radical directions), because $P_U$ factors as
-$-\tfrac{1}{2}\,\Psi(x,y,z)^2$ with
+($d = k + 4$), the second heavenly cylinder
+$F(U) = 2 u_{13} + 2 u_{24} + u_{11} u_{22} - u_{12}^2 = 0$
+on $\Sym_{k+4}(\R)$ has $\rank G(U) \equiv 4$ and passes $P_U \equiv 0$ on all
+null triples (including radicals), since $P_U = -\tfrac{1}{2}\Psi^2$ with
 $2\Psi(x,y,z) = \langle z,z\rangle_G(x\wedge y)^2 + \langle x,x\rangle_G(y\wedge z)^2 + \langle y,y\rangle_G(x\wedge z)^2$
-(where $x \wedge y := x_1 y_2 - x_2 y_1$). Yet at $U = 0$ its Hessian evaluates
-to $H(e_1 e_1^\top, e_2 e_2^\top) = 1 \neq 0$ on the $G(0)$-orthogonal null
-pair $(e_1, e_2)$, obstructing two-flatness and symplectic linearisation.
+($x \wedge y := x_1 y_2 - x_2 y_1$). Yet at $U = 0$,
+$H(e_1 e_1^\top, e_2 e_2^\top) = 1 \neq 0$ on the $G(0)$-orthogonal null pair
+$(e_1, e_2)$, obstructing two-flatness and linearisation.
 \end{enumerate}
 \end{proposition}
 
