@@ -14,10 +14,6 @@ name = "FKNLinearizability"
 name = "IntegrableSystems"
 
 [[lean_lib]]
-name = "FKNStatement"
-roots = ["FKNStatement"]
-
-[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 
