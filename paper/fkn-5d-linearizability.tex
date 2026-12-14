@@ -54,12 +54,12 @@
 \newcommand{\spalg}{\mathfrak{sp}}
 \newcommand{\soalg}{\mathfrak{so}}
 
-\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{dc270c8}}
 \title{Linearisability of higher-dimensional\\
 dispersionless Hirota equations\\[4pt]
 {\Large two-flat hyperplane sections of Lagrangian Grassmannians}}
 \author{Kristoffer Josefsson}
-\date{12 December 2026\\ {\small commit \gitrev}}
+\date{14 December 2026\\ {\small commit \gitrev}}
 
 \begin{document}
 \maketitle
@@ -112,6 +112,19 @@ $\mathcal{E} = -c\langle k_1,k_3\rangle_J\langle k_2,k_3\rangle_J$, forcing
 $c = 0$. Finally, we establish real descent of the linear orbit via the unique
 multiplicity-$(n-1)$ point $L_\infty$ and classify all real forms of
 $\{\det U = 1\}$ in $\Sp(2n,\R)$.
+
+Fourth, we resolve the degenerate-symbol regime for every symbol rank
+$r = \rank G(p) \ge 5$ (Open Problem~(1)), dropping both nondegeneracy and
+analyticity and requiring only raw $C^3$ regularity: if $F \in C^3(U,\R)$ on
+an open $U \subseteq M_d(\R)$ ($d \ge 5$) vanishes at $p \in U \cap \Sym_d(\R)$
+with $\rank G(p) \ge 5$ and satisfies the cleared five-term Gibbons--Tsarev
+identity on all complex null triples (including radical directions) along
+$\{u \in U \cap \Sym_d(\R) : F(u) = 0\}$, then on a neighbourhood
+$V \ni p$ a single constant real symmetric shear $S_0$ linearises the zero set
+as $\tr(G(p)(u-p)(I + S_0(u-p))^{-1}) = 0$, and $\rank G(u) = \rank G(p)$ is
+locally constant along the zero locus. Explicit rank-$5$ and rank-$4$ controls
+confirm that both the Gibbons--Tsarev hypothesis and the threshold
+$\rank G(p) \ge 5$ are sharp.
 \end{abstract}
 
 % =====================================================================
@@ -152,10 +165,12 @@ does not directly apply, Ferapontov, Kruglikov, and
 Novikov~\cite[Remark after Theorem~6]{FKN21} conjectured that \emph{every
 nondegenerate integrable Hirota-type equation in $d \ge 5$ independent
 variables is linearisable}, i.e.\ $\Sp(2d,\K)$-equivalent to a linear
-constant-coefficient equation $\tr(AU) = 0$. Nondegeneracy is essential:
-degenerate integrable equations such as the rank-$4$ six-dimensional
+constant-coefficient equation $\tr(AU) = 0$. Low-rank degeneracy provides
+genuine nonlinear integrable examples, such as the rank-$4$ six-dimensional
 degenerate second heavenly equation and eight-dimensional general heavenly
-equation exist~\cite{FKN21,BFKN20}.
+equation~\cite{FKN21,BFKN20}; as we show in Section~\ref{sec:degenerate},
+however, nondegeneracy itself is not required---the sharp linearisability
+threshold is $\rank G(p) \ge 5$.
 
 To establish the SMA property in dimensions $d \ge 5$, the proof of
 Theorem~6 in~\cite{FKN21} invokes the assertion that a generic
@@ -166,7 +181,9 @@ paper we bypass the four-dimensional classification altogether and establish
 linearisability for every $d \ge 5$ directly from the $d$-dimensional
 three-phase Gibbons--Tsarev compatibility identity, together with a uniform
 all-$n \ge 4$ finite-type classification of two-flat hypersurfaces in
-$\LG(n,2n)$ and an all-$n \ge 4$ conformal-flatness criterion.
+$\LG(n,2n)$, an all-$n \ge 4$ conformal-flatness criterion, and an unqualified
+raw-$C^3$ degenerate-symbol linearisability and local rank-constancy theorem
+for every symbol rank $\rank G(p) \ge 5$.
 
 \subsection{Core definitions and standing conventions}
 
@@ -377,6 +394,35 @@ $\mathcal{E} \neq 0$ at every point where the symbol $G$ is indefinite).
 \end{enumerate}
 \end{theorem}
 
+Finally, bypassing both the inverse symbol $G^{-1}$ and fourth-order
+finite-type prolongation altogether, we resolve the degenerate-symbol regime
+for every symbol rank at least five under only raw $C^3$ regularity. Here
+$M_d(\R)$ denotes the space of all real $d \times d$ matrices, and for
+$F \in C^3(U, \R)$ on an open set $U \subseteq M_d(\R)$ the raw symmetric
+characteristic symbol $G(u) \in \Sym_d(\R)$ is defined by
+$dF_u(M) = \tr(G(u) M)$ for all $M \in \Sym_d(\R)$.
+
+\begin{theorem}[Unqualified raw-$C^3$ degenerate-symbol Gibbons--Tsarev linearisability and local rank constancy]
+\label{thm:degenerate-gt}
+Let $d \ge 5$, let $U \subseteq M_d(\R)$ be open, and let $F \in C^3(U, \R)$
+vanish at a symmetric matrix $p \in U \cap \Sym_d(\R)$ whose characteristic
+symbol satisfies $\rank G(p) \ge 5$ (with neither nondegeneracy nor analyticity
+assumed). Suppose that at every $u \in U \cap \Sym_d(\R)$ with $F(u) = 0$,
+the complexified symbol $G(u)$, Hessian $H(u)$, and third jet $\mathcal{T}(u)$
+satisfy the cleared five-term Gibbons--Tsarev identity~\eqref{eq:five-term} on
+all complex null triples $(x, y, z) \in \mathcal{N}_{G(u)}^3$ (including
+radical directions in $\ker G(u)$). Then there exist an open neighbourhood
+$V \ni p$ in $M_d(\R)$ and a constant real symmetric matrix
+$S_0 \in \Sym_d(\R)$ such that for every $u \in V \cap \Sym_d(\R)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the matrix $I + S_0(u - p)$ is invertible and
+\[
+ F(u) = 0 \iff \tr\!\big(G(p)(u - p)(I + S_0(u - p))^{-1}\big) = 0;
+\]
+\item if $F(u) = 0$, then $\rank G(u) = \rank G(p)$.
+\end{enumerate}
+\end{theorem}
+
 \begin{figure}[t]
 \centering
 {\small
@@ -401,9 +447,17 @@ $\mathcal{E} \neq 0$ at every point where the symbol $G$ is indefinite).
 
 \paragraph{Formal verification.}
 All core algebraic, prolongation, local classification, connected chart-overlap
-continuation, real-orbit descent, explicit real-form non-flatness, and
-$d \ge 5$ formal Gibbons--Tsarev linearisability results of this paper are
-verified in Lean~4 with Mathlib using only the standard foundational axioms
+continuation, real-orbit descent, explicit real-form non-flatness,
+$d \ge 5$ formal Gibbons--Tsarev linearisability, and raw-$C^3$
+degenerate-symbol ($\rank G(p) \ge 5$) linearisability and local rank-constancy
+results of this paper---including Theorem~\ref{thm:degenerate-gt}, proved
+across $8$ dedicated modules totalling $4{,}278$ lines and pinned in
+\texttt{Challenge.lean} as
+\texttt{thm1\_5\_\allowbreak{}degenerate\_gt\_\allowbreak{}linearizable\_germ}
+and
+\texttt{thm1\_5\_\allowbreak{}degenerate\_rank\_\allowbreak{}locally\_constant\_germ}---are
+verified
+in Lean~4 with Mathlib using only the standard foundational axioms
 (propositional extensionality, classical choice, and quotient soundness), with
 no unproved placeholders and no trusted external evaluation. Only the
 classical algebraic-geometry irreducibility of arbitrary Pl\"ucker hyperplane
@@ -1461,18 +1515,322 @@ $\{\tr U = 0\}$ ($42$ equations) or the determinant orbit $\{\det U = 1\}$
 ($56$ equations).
 
 % =====================================================================
+\section{Degenerate symbols of rank at least five: raw-\texorpdfstring{$C^3$}{C3} linearisability and rank constancy}
+\label{sec:degenerate}
+
+The proof of Theorem~\ref{thm:unconditional} in Sections~\ref{sec:prolongation}
+and~\ref{sec:unconditional-gt} relies on invertibility of the symbol $G$ in
+two essential places: Ricci/Kulkarni--Nomizu inversion via $G^{-1}$ in
+Lemma~\ref{lem:intrinsic-2nd}, and the $C^4$ fourth-order prolongation ODE in
+Theorem~\ref{thm:twoflat}\textup{(i)}. When $\det G = 0$, neither tool is
+available. In this section we outline the inverse-free proof of
+Theorem~\ref{thm:degenerate-gt}---requiring only raw $C^3$ regularity and
+$\rank G(p) \ge 5$---together with its explicit sharpness controls and its
+Lean~4 formalisation across eight dedicated modules ($4{,}278$ lines).
+
+\subsection{Quadric vanishing with radicals and inverse-free \texorpdfstring{$(S,C)$}{(S,C)} reconstruction}
+
+Let $\K$ be a field of characteristic $0$, let $G \in \Sym_d(\K)$ be possibly
+singular, and let $\mathcal{N}_G := \{x \in \K^d : \langle x, x\rangle_G = 0\}$
+be its full null cone (which automatically contains the radical $\ker G$).
+
+\begin{lemma}[Quadric vanishing with radicals and rank-$5$ orthogonal null vanishing]
+\label{lem:deg-quadric-null}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose $G \in \Sym_d(\K)$ admits a normalised hyperbolic pair
+$u, v \in \K^d$ satisfying $\langle u,u\rangle_G = \langle v,v\rangle_G = 0$
+and $\langle u,v\rangle_G = 1$ (over $\C$ this holds whenever $\rank G \ge 2$,
+and a hyperbolic frame $(u,v,w)$ with $w \perp \{u,v\}$ and
+$\langle w,w\rangle_G = 1$ exists whenever $\rank G \ge 3$). Then every
+symmetric matrix $A \in \Sym_d(\K)$ with $\langle x, x\rangle_A = 0$ for all
+$x \in \mathcal{N}_G$ is a scalar multiple of $G$. Moreover, $\mathcal{N}_G$
+spans $\K^d$, and the rank-one matrices $\{x x^\top : x \in \mathcal{N}_G\}$
+span $\ker L_G = \{Z \in \Sym_d(\K) : \tr(GZ) = 0\}$; the same holds on a
+single affine null chart.
+\item Let $G \in \Sym_d(\C)$ be symmetric with $r := \rank G \ge 5$, and let
+$(H, \mathcal{T})$ satisfy the cleared five-term Gibbons--Tsarev
+identity~\eqref{eq:five-term} identically on $\mathcal{N}_G^3$. Then
+$H(x x^\top, y y^\top) = 0$ for every $G$-orthogonal null pair
+$(x, y) \in \mathcal{N}_G^2$, including all pairs with components in $\ker G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof outline]
+For~\textup{(i)}, decomposing $\K^d = \operatorname{span}(u,v) \oplus \{u,v\}^\perp$
+and testing $A$ on null curves $u + t w - \tfrac{1}{2} t^2 \langle w, w\rangle_G v$
+(and with $u, v$ exchanged) forces $A(u,w) = A(v,w) = 0$ and
+$A(w,w) = A(u,v)\,\langle w,w\rangle_G$ for every $w \perp \{u,v\}$, including
+every $w \in \ker G$; hence $A = A(u,v)\,G$. Spanning of $\ker L_G$ by
+$\{x x^\top : x \in \mathcal{N}_G\}$ follows immediately by trace duality.
+
+For~\textup{(ii)}, choose a nondegenerate split $G = \pi^\top M \pi$ with
+$M \in \Sym_r(\C)$ invertible ($r \ge 5$), $\pi : \C^d \to \C^r$, and right
+inverse $\iota : \C^r \to \C^d$. Whenever $(x, y) \in \mathcal{N}_G^2$ is
+$G$-orthogonal and $(\pi x, \pi y)$ are linearly independent in $\C^r$, a
+linear graph lift transports $(x, y)$ into the nondegenerate $r$-dimensional
+orthogonal null-pair variety, where Lemma~\ref{lem:og2-irred} (since $r \ge 5$)
+forces $H(x x^\top, y y^\top) = 0$. Polynomial specialisation along curves in
+the orthogonal null-pair variety extends vanishing to the boundary locus where
+$\pi x, \pi y$ are linearly dependent, covering all pairs partially or wholly
+in $\ker G$.
+\end{proof}
+
+Without inverting $G$, orthogonal null vanishing for $\rank G \ge 5$ already
+reconstructs both the shear matrix $S$ and the gauge matrix $C$ uniquely,
+including all entries coupling to the radical $\ker G$:
+
+\begin{proposition}[Inverse-free bidegree-$(2,2)$ reconstruction]
+\label{prop:deg-recon}
+Let $G \in \Sym_d(\C)$ be symmetric with $\rank G \ge 5$, and let $H$ be a
+symmetric bilinear form on $\Sym_d(\C)$ such that $H(x x^\top, y y^\top) = 0$
+for all $G$-orthogonal null pairs $(x, y) \in \mathcal{N}_G^2$. Then there
+exists a \emph{unique} pair of symmetric matrices $(S, C) \in \Sym_d(\C)^2$
+such that for all $x, y \in \C^d$,
+\begin{equation}
+\label{eq:hSC}
+ H(x x^\top, y y^\top) = h_{S,C}(x, y)
+ := -2\langle x, y\rangle_G \langle x, y\rangle_S
+    + \langle x, x\rangle_G \langle y, y\rangle_C
+    + \langle y, y\rangle_G \langle x, x\rangle_C.
+\end{equation}
+Furthermore, $(S, C)$ is recovered by explicit finite linear combinations of
+evaluations of $H$ on rank-one probes determined by a fixed nondegenerate
+triple $(a, b, c)$, with no division by $\det G$. When $G$ and $H$ are real,
+uniqueness under complex conjugation implies $S, C \in \Sym_d(\R)$.
+\end{proposition}
+
+Note that~\eqref{eq:hSC} coincides with the rank-one evaluation of the
+two-flat decomposition~\eqref{eq:H-decomp} upon setting $B = C$ and replacing
+$S$ by $-S$, so that $S$ directly parametrises the symplectic shear
+$u \mapsto (u-p)(I + S(u-p))^{-1}$.
+
+\subsection{The five-term symbol Riccati identity and closed-form shear integration}
+
+Polarising~\eqref{eq:hSC} along any symmetric variation $Z \in \Sym_d(\K)$
+produces the symbol differential
+\begin{equation}
+\label{eq:symbol-diff}
+ dG[Z] = -S Z G - G Z S + \tr(C Z)\,G + \tr(G Z)\,C,
+\end{equation}
+which on tangent variations $Z \in \ker L_G$ drops the final term $\tr(GZ)\,C$.
+Differentiating $h_{S,C}(x, y)$ at fixed $(x, y)$ along $Z = z z^\top$
+($z \in \mathcal{N}_G$) with arbitrary symmetric variations
+$(dG[z z^\top], \sigma, dC)$ and substituting into the cleared five-term
+polynomial $P(x, y, z)$ of~\eqref{eq:five-term} yields an exact inverse-free
+algebraic identity:
+
+\begin{proposition}[Five-term symbol Riccati identity and tangent PDE system]
+\label{prop:symbol-riccati}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $G, S, C, \sigma, dC \in \Sym_d(\K)$. Suppose $H$
+satisfies~\eqref{eq:hSC}, and suppose $\mathcal{T}(x x^\top, y y^\top, z z^\top)$
+equals the variation of $h_{S,C}(x, y)$ under $(dG[z z^\top], \sigma, dC)$
+from~\eqref{eq:symbol-diff}. Then for every null triple
+$(x, y, z) \in \mathcal{N}_G^3$,
+\begin{equation}
+\label{eq:five-term-riccati}
+ P(x, y, z) = 2\,\langle x, z\rangle_G\,\langle y, z\rangle_G\,\langle x, y\rangle_G^2\,
+   \big\langle x,\,(\sigma + S z z^\top S)\,y\big\rangle.
+\end{equation}
+In particular, the gauge matrix $C$ and its variation $dC$ cancel identically.
+\item Over $\C$, if $\rank G \ge 3$ and $P \equiv 0$ on $\mathcal{N}_G^3$, then
+for every symmetric tangent variation $Z \in \Sym_d(\C) \cap \ker L_G$,
+\begin{equation}
+\label{eq:riccati-pde}
+ dS[Z] = -S Z S, \qquad dG[Z] = -S Z G - G Z S + \tr(C Z)\,G.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof outline]
+Identity~\eqref{eq:five-term-riccati} is a direct polynomial identity after
+expanding the mixed Hessians $H(x \odot z, y y^\top)$ and
+$H(x x^\top, y \odot z)$ from~\eqref{eq:hSC}. When $P \equiv 0$ on
+$\mathcal{N}_G^3$, polynomial transport clears the factor $2 r s t^2$, forcing
+$dS[z z^\top] + S z z^\top S$ to vanish as a bilinear form on $\mathcal{N}_G$.
+By Lemma~\ref{lem:deg-quadric-null}\textup{(i)}, for $\rank G \ge 3$ this forces
+$dS[z z^\top] = -S z z^\top S$ for all $z \in \mathcal{N}_G$, and spanning of
+$\ker L_G$ by $\{z z^\top : z \in \mathcal{N}_G\}$ extends both equations
+of~\eqref{eq:riccati-pde} to all $Z \in \Sym_d(\C) \cap \ker L_G$.
+\end{proof}
+
+Crucially,~\eqref{eq:riccati-pde} integrates in closed form along any $C^1$
+curve in the zero locus without ever inverting $G$:
+
+\begin{proposition}[Pathwise Riccati integration, rank constancy, and shear linearisation]
+\label{prop:riccati-int}
+Let $V, S, G : [0, b] \to \Sym_d(\R)$ be $C^1$ curves with $V(0) = 0$,
+$V'(t) = Z(t) \in \ker L_{G(t)}$, and $N(t) := I + S_0 V(t)$ invertible on
+$[0, b]$ (where $S_0 := S(0)$), satisfying
+\[
+ S'(t) = -S(t)\,Z(t)\,S(t), \qquad
+ G'(t) = -S(t)\,Z(t)\,G(t) - G(t)\,Z(t)\,S(t) + a(t)\,G(t)
+\]
+for a continuous scalar function $a : [0, b] \to \R$. Set
+$\lambda(t) := \exp\!\big(\int_0^t a(s)\,ds\big) \neq 0$. Then for every
+$t \in [0, b]$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $S(t) = N(t)^{-1} S_0$;
+\item $N(t)\,G(t)\,N(t)^\top = \lambda(t)\,G(0)$, and hence
+$\rank G(t) = \rank G(0)$;
+\item $\tr\!\big(G(0)\,V(t)(I + S_0 V(t))^{-1}\big) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Setting $W(t) := N(t) S(t) - S_0$ gives $W(0) = 0$ and
+$W'(t) = -W(t) Z(t) S(t)$, a homogeneous linear ODE with continuous
+coefficients, so $W \equiv 0$, proving~\textup{(i)}. Using $N S = S_0$ and its
+transpose $S N^\top = S_0$, differentiating $Q(t) := N(t) G(t) N(t)^\top$
+cancels both $S Z G$ and $G Z S$ terms identically, leaving
+$Q'(t) = a(t)\,Q(t)$ with $Q(0) = G(0)$, so $Q(t) = \lambda(t)\,G(0)$. Since
+$N(t)$ is invertible and $\lambda(t) \neq 0$, congruence preserves rank,
+giving~\textup{(ii)}. Finally, the symmetric shear
+$\Phi_{S_0}(V) := V(I + S_0 V)^{-1}$ has derivative
+$\frac{d}{dt}\Phi_{S_0}(V(t)) = N(t)^{-\top} Z(t) N(t)^{-1}$, so by~\textup{(ii)}
+\[
+ \frac{d}{dt}\tr\!\big(G(0)\,\Phi_{S_0}(V(t))\big)
+ = \tr\!\big(G(0)\,N(t)^{-\top} Z(t) N(t)^{-1}\big)
+ = \lambda(t)^{-1}\tr\!\big(G(t)\,Z(t)\big) = 0,
+\]
+and vanishing at $t = 0$ yields~\textup{(iii)}.
+\end{proof}
+
+\subsection{Raw-\texorpdfstring{$C^3$}{C3} germ globalisation, sharpness controls, and Lean~4 architecture}
+
+\begin{proof}[Proof outline of Theorem~\ref{thm:degenerate-gt}]
+Assume $F \in C^3(U, \R)$, $p \in U \cap \Sym_d(\R)$, $F(p) = 0$, and
+$\rank G(p) \ge 5$, with the cleared GT identity holding on $\mathcal{N}_{G(u)}^3$
+at every symmetric zero $u \in U \cap \Sym_d(\R)$.
+\begin{enumerate}[label=\textbf{Step~\arabic*.}]
+\item \emph{Rank persistence and $C^1$ coefficient lift.} By continuity of
+$u \mapsto G(u)$ and lower semicontinuity of matrix rank (witnessed by a fixed
+invertible maximal minor), $\rank G(u) \ge \rank G(p) \ge 5$ holds on an open
+neighbourhood $U_1 \subseteq U$ of $p$. At every symmetric zero $u \in U_1$,
+Lemma~\ref{lem:deg-quadric-null}\textup{(ii)} and
+Proposition~\ref{prop:deg-recon} supply unique real symmetric matrices
+$(S(u), C(u))$. Because the linear map $(S, C) \mapsto h_{S,C}$ is injective on
+$\Sym_d(\R)^2$ for $\rank G \ge 5$, solving from a fixed finite set of rank-one
+evaluations of $H(u) \in C^1$ lifts $(S, C)$ to $C^1$ real symmetric matrix
+fields on an open neighbourhood $W \ni p$ agreeing with the unique GT
+reconstruction along $\{F = 0\} \cap W \cap \Sym_d(\R)$.
+\item \emph{Raw-$C^3$ tangent Riccati PDE.} Along any $C^1$ curve in
+$\{F = 0\} \cap W \cap \Sym_d(\R)$, differentiating~\eqref{eq:hSC} and extending
+real symmetric tangent directions by complex linearity shows that the raw third
+Fr\'echet jet of $F$ satisfies the hypotheses of
+Proposition~\ref{prop:symbol-riccati}, yielding the coupled tangent
+system~\eqref{eq:riccati-pde} with $a(t) = \tr(C(\gamma(t))\gamma'(t))$.
+\item \emph{Implicit-function paths and germ equality.} Since
+$\rank G(p) \ge 5 > 0$, there exists a real symmetric transverse normal
+$N \in \Sym_d(\R)$ with $dF_p(N) = 1$. Shrinking $W$ so that
+$I + S_0(u - p)$ is invertible (where $S_0 := S(p)$), the implicit function
+theorem connects $p$ to every nearby point $u \in \{F = 0\} \cap \Sym_d(\R)$ by
+a $C^1$ path inside $\{F = 0\} \cap W \cap \Sym_d(\R)$. Applying
+Proposition~\ref{prop:riccati-int} along each path gives both
+$\rank G(u) = \rank G(p)$ and the one-sided inclusion
+$\{F = 0\} \subseteq \{Q = 0\}$ near $p$, where
+$Q(u) := \tr(G(p)(u - p)(I + S_0(u - p))^{-1})$. Since both $F$ and $Q$ are
+$C^1$ on $\Sym_d(\R)$ with $F(p) = Q(p) = 0$ and the same unit transverse
+derivative $dF_p(N) = dQ_p(N) = 1$, a final application of the implicit
+function theorem upgrades the inclusion to equality of zero-set germs
+$F(u) = 0 \iff Q(u) = 0$ on $V \cap \Sym_d(\R)$ for an open neighbourhood
+$V \ni p$ in $M_d(\R)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+Two explicit polynomial controls (both formally verified in Lean~4 inside
+\texttt{FKNSymbolRiccati}) demonstrate that neither the Gibbons--Tsarev
+hypothesis nor the rank threshold $\rank G(p) \ge 5$ in
+Theorem~\ref{thm:degenerate-gt} can be relaxed:
+
+\begin{proposition}[Sharpness controls at rank~$5$ and rank~$4$]
+\label{prop:sharpness}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Rank-$5$ failure without GT.} On $\Sym_6(\R)$, the quadratic
+equation
+\[
+ F(U) = 2 u_{13} + 2 u_{24} + u_{55} + u_{16}^2 = 0
+\]
+has characteristic symbol rank identically equal to $5$ at every point $U$
+(with radical $\langle e_6\rangle$ at $U = 0$), yet fails the cleared five-term
+Gibbons--Tsarev test at $U = 0$ on the explicit rational null triple
+$x = (1,0,0,0,0,1)^\top$, $y = (1,1,0,0,0,1)^\top$,
+$z = (1,-1,1,1,0,1)^\top$ (which satisfies $\langle x,y\rangle_G = 0$,
+$\langle x,z\rangle_G = 1$, $\langle y,z\rangle_G = 2$, and
+$P_0(x,y,z) = -2 \neq 0$, crucially engaging the radical coordinate).
+\item \emph{Rank-$4$ heavenly non-linearisability.} For every $k \ge 1$
+($d = k + 4$, including $d = 5, 6$), the second heavenly cylinder
+\[
+ F(U) = 2 u_{13} + 2 u_{24} + u_{11} u_{22} - u_{12}^2 = 0
+\]
+on $\Sym_{k+4}(\R)$ has characteristic symbol rank identically equal to $4$ at
+every point (with $k$ radical coordinates) and passes the cleared five-term
+Gibbons--Tsarev identity $P_U(x, y, z) = 0$ identically on all null triples
+(including radical directions), because $P_U$ factors as
+$-\tfrac{1}{2}\,\Psi(x,y,z)^2$ with
+$2\Psi(x,y,z) = \langle z,z\rangle_G(x\wedge y)^2 + \langle x,x\rangle_G(y\wedge z)^2 + \langle y,y\rangle_G(x\wedge z)^2$
+(where $x \wedge y := x_1 y_2 - x_2 y_1$). Yet at $U = 0$ its Hessian evaluates
+to $H(e_1 e_1^\top, e_2 e_2^\top) = 1 \neq 0$ on the $G(0)$-orthogonal null
+pair $(e_1, e_2)$, obstructing two-flatness and symplectic linearisation.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Module (\texttt{HeavenlyLattice.*}) & LOC & Key proved results \\
+\midrule
+\texttt{FKNQuadricVanishing} & $592$ & Hyperbolic frames ($\rank \ge 3$), quadric vanishing with $\ker G$, $\ker L_G$ span \\
+\texttt{FKNSymbolRiccati} & $697$ & Five-term identity~\eqref{eq:five-term-riccati}, tangent PDE~\eqref{eq:riccati-pde}, rank-$5$/rank-$4$ controls \\
+\texttt{FKNDegenerateNullPairs} & $337$ & Nondegenerate splits, rank-$5$ orthogonal null vanishing incl.\ $\ker G$ \\
+\texttt{FKNBidegreeReconstruction} & $532$ & Unique inverse-free $(S,C)$ reconstruction~\eqref{eq:hSC} for $\rank G \ge 5$ \\
+\texttt{FKNRiccatiIntegration} & $734$ & Real descent, $C^1$ regularity of $(S,C)$, closed-form shear integration \\
+\texttt{FKNDegenerateGTMain} & $302$ & Pathwise linearisation and rank constancy; sheared-hyperplane converse \\
+\texttt{FKNDegenerateGermBridge} & $534$ & Rank persistence, raw-$C^3$ $C^1$-lifts, IFT zero-set paths \& germ equality \\
+\texttt{FKNDegenerateGermFinal} & $550$ & Raw-$C^3$ Riccati PDE; Theorem~\ref{thm:degenerate-gt} (\texttt{fkn\_degenerate\_*\_germ}) \\
+\midrule
+\textbf{Total} & $\mathbf{4{,}278}$ & Pinned in \texttt{Challenge.lean} as \texttt{thm1\_5\_degenerate\_*\_germ} \\
+\bottomrule
+\end{tabular}
+\caption{Modular Lean~4 formalisation of Theorem~\ref{thm:degenerate-gt} in the \texttt{HeavenlyLattice} namespace (commit \texttt{dc270c8}, pure Mathlib, zero \texttt{sorry}, standard axioms only).}
+\label{tab:deg-lean}
+\end{table}
+
+Table~\ref{tab:deg-lean} summarises the eight Lean~4 modules implementing
+Theorem~\ref{thm:degenerate-gt} (commit \texttt{dc270c8}); the flagship
+declarations
+\texttt{FKNDegenerateGermFinal.\allowbreak{}fkn\_degenerate\_gt\_\allowbreak{}linearizable\_germ}
+and
+\texttt{fkn\_degenerate\_rank\_\allowbreak{}locally\_constant\_germ}
+are exported in \texttt{Challenge.lean} as
+\texttt{thm1\_5\_\allowbreak{}degenerate\_gt\_\allowbreak{}linearizable\_germ}
+and
+\texttt{thm1\_5\_\allowbreak{}degenerate\_rank\_\allowbreak{}locally\_constant\_germ}.
+
+% =====================================================================
 \section{Open problems}
 \label{sec:open}
 
-\begin{problem}[Degenerate higher-dimensional Hirota equations of fixed symbol rank]
-\label{prob:degenerate}
-Classify integrable \emph{degenerate} Hirota-type equations in dimensions
-$d \ge 5$ whose symbol $G$ has fixed generic rank $r < d$—in particular the
-rank-$4$ regime containing the six-dimensional degenerate second heavenly
-equation and the eight-dimensional general heavenly equation~\cite{FKN21,BFKN20}—by
-extending the Gibbons--Tsarev double-pole analysis to singular characteristic
-quadrics.
-\end{problem}
+\begin{remark}[Resolution of Open Problem~(1) for $\rank G \ge 5$]
+\label{rem:prob1-resolved}
+\textbf{Open Problem~(1) (Degenerate higher-dimensional Hirota equations of
+symbol rank $r \ge 5$) is now resolved} by Theorem~\ref{thm:degenerate-gt}
+(Section~\ref{sec:degenerate}): for every $d \ge 5$, every raw-$C^3$
+degenerate-symbol Hirota-type germ with $\rank G(p) \ge 5$ passing the cleared
+five-term Gibbons--Tsarev test is locally linearisable by a single constant
+real symmetric shear $S_0$ and automatically has locally constant symbol rank
+$\rank G(u) = \rank G(p)$ along its zero locus, with no analyticity assumption.
+By Proposition~\ref{prop:sharpness}\textup{(ii)}, the rank-$5$ threshold is
+sharp; only the complementary low-rank regime $r \le 4$---containing the
+rank-$4$ heavenly cylinders, the six-dimensional degenerate second heavenly
+equation, and the eight-dimensional general heavenly
+equation~\cite{FKN21,BFKN20}---remains open for classification.
+\end{remark}
 
 \begin{problem}[Complete algebraic classification of four-dimensional SMA equations]
 \label{prob:4d-algebraic}

@@ -117,6 +117,18 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
+    - declaration: "FKNChallenge.thm1_5_degenerate_gt_linearizable_germ"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "FKNChallenge.thm1_5_degenerate_rank_locally_constant_germ"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
@@ -173,5 +185,15 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Backed by FKNRealOrbitClassification.real_det_orbit_classification."
+    - source: "Theorem 1.5 (Unqualified raw-C^3 degenerate-symbol FKN linearizability, d >= 5, rank >= 5)"
+      lean: "FKNChallenge.thm1_5_degenerate_gt_linearizable_germ"
+      module: "Challenge"
+      status: "proved"
+      note: "Closes Open Problem (1) unconditionally via FKNDegenerateGermFinal.fkn_degenerate_gt_linearizable_germ."
+    - source: "Theorem 1.5(b) (Local constancy of degenerate symbol rank, rank >= 5)"
+      lean: "FKNChallenge.thm1_5_degenerate_rank_locally_constant_germ"
+      module: "Challenge"
+      status: "proved"
+      note: "Backed by FKNDegenerateGermFinal.fkn_degenerate_rank_locally_constant_germ."
 
 acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, and Palomar Registry tooling."

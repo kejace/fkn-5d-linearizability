@@ -6,6 +6,9 @@ import IntegrableSystems.HeavenlyLattice.FKNCayleyClassification
 import IntegrableSystems.HeavenlyLattice.FKNSingleMapContinuation
 import IntegrableSystems.HeavenlyLattice.FKNRealOrbitClassification
 import IntegrableSystems.HeavenlyLattice.FKNExplicitRealFormSolutions
+import IntegrableSystems.HeavenlyLattice.FKNDegenerateGermFinal
+import all IntegrableSystems.HeavenlyLattice.FKNDegenerateGTMain
+import all IntegrableSystems.HeavenlyLattice.FKNRiccatiIntegration
 import all IntegrableSystems.HeavenlyLattice.FKNRealDescent
 
 /-!
@@ -197,5 +200,24 @@ theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
     rw [canonicalZeroSet_eq] at hp
     have heq := huniq (toLibOrbit p) hp
     rw [← ofLib_toLib p, heq]
+
+theorem thm1_5_degenerate_gt_linearizable_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
+    (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
+    (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)
+    (hGT : ∀ u ∈ U, u.IsSymm → F u = 0 → ClearedGT
+      ((rawSymbol F u).map Complex.ofReal) (complexifyHessian (rawHessian F u)) (rawThirdJet F u)) :
+    ∃ V : Set (Mat ℝ d), IsOpen V ∧ p ∈ V ∧ ∃ S₀ : Mat ℝ d, S₀.IsSymm ∧ ∀ u ∈ V, u.IsSymm →
+      IsUnit (1 + S₀ * (u - p)) ∧ (F u = 0 ↔
+        (rawSymbol F p * ((u - p) * (1 + S₀ * (u - p))⁻¹)).trace = 0) :=
+  FKNDegenerateGermFinal.fkn_degenerate_gt_linearizable_germ F U p hs hU hp hz hF hr hGT
+
+theorem thm1_5_degenerate_rank_locally_constant_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
+    (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
+    (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)
+    (hGT : ∀ u ∈ U, u.IsSymm → F u = 0 → ClearedGT
+      ((rawSymbol F u).map Complex.ofReal) (complexifyHessian (rawHessian F u)) (rawThirdJet F u)) :
+    ∃ V : Set (Mat ℝ d), IsOpen V ∧ p ∈ V ∧ ∀ u ∈ V, u.IsSymm → F u = 0 →
+      (rawSymbol F u).rank = (rawSymbol F p).rank :=
+  FKNDegenerateGermFinal.fkn_degenerate_rank_locally_constant_germ F U p hs hU hp hz hF hr hGT
 
 end FKNChallenge

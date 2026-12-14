@@ -82,4 +82,31 @@ theorem thm1_4_real_orbit_classification {n : ℕ} (hn : 3 ≤ n)
       RealEquivalent {F | sectionValue (g.val * F) = 0} (canonicalZeroSet o) := by
   sorry
 
+/-- **Theorem 1.5 (Unqualified raw-`C³` degenerate-symbol FKN linearizability, `d ≥ 5`, `rank ≥ 5`).**
+Resolves Open Problem (1) without nondegeneracy or analyticity: every `C³` defining function `F`
+on an open set `U ⊆ Mat ℝ d` whose characteristic symbol at a symmetric zero `p` has rank at least `5`
+and which satisfies the cleared Gibbons–Tsarev identity along the symmetric zero locus is locally
+linearized on `Sym_d` by a single constant real symmetric shear `S₀`. -/
+theorem thm1_5_degenerate_gt_linearizable_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
+    (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
+    (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)
+    (hGT : ∀ u ∈ U, u.IsSymm → F u = 0 → ClearedGT
+      ((rawSymbol F u).map Complex.ofReal) (complexifyHessian (rawHessian F u)) (rawThirdJet F u)) :
+    ∃ V : Set (Mat ℝ d), IsOpen V ∧ p ∈ V ∧ ∃ S₀ : Mat ℝ d, S₀.IsSymm ∧ ∀ u ∈ V, u.IsSymm →
+      IsUnit (1 + S₀ * (u - p)) ∧ (F u = 0 ↔
+        (rawSymbol F p * ((u - p) * (1 + S₀ * (u - p))⁻¹)).trace = 0) := by
+  sorry
+
+/-- **Theorem 1.5(b) (Local constancy of degenerate symbol rank, `rank ≥ 5`).**
+Under the hypotheses of Theorem 1.5, the characteristic symbol rank is locally constant along
+the symmetric zero set near `p`. -/
+theorem thm1_5_degenerate_rank_locally_constant_germ {d : ℕ} (F : Mat ℝ d → ℝ) (U : Set (Mat ℝ d))
+    (p : Mat ℝ d) (hs : p.IsSymm) (hU : IsOpen U) (hp : p ∈ U) (hz : F p = 0)
+    (hF : ContDiffOn ℝ 3 F U) (hr : 5 ≤ (rawSymbol F p).rank)
+    (hGT : ∀ u ∈ U, u.IsSymm → F u = 0 → ClearedGT
+      ((rawSymbol F u).map Complex.ofReal) (complexifyHessian (rawHessian F u)) (rawThirdJet F u)) :
+    ∃ V : Set (Mat ℝ d), IsOpen V ∧ p ∈ V ∧ ∀ u ∈ V, u.IsSymm → F u = 0 →
+      (rawSymbol F u).rank = (rawSymbol F p).rank := by
+  sorry
+
 end FKNChallenge

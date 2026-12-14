@@ -10,6 +10,7 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.SymplecticGroup
@@ -191,6 +192,45 @@ def RealEquivalent {n : ℕ} (Z W : Set (Frame ℂ n)) : Prop :=
   ∃ r : symplecticGroup (Fin n) ℝ,
     ∀ F : Frame ℂ n, IsLagrangian F →
       ((r.val.map Complex.ofReal) * F ∈ Z ↔ F ∈ W)
+
+/-- Symmetric basis element `(E_{ab} + E_{ba}) / 2`. -/
+def symPair {n : ℕ} (a b : Fin n) : Mat ℝ n :=
+  (1 / 2 : ℝ) • (Matrix.single a b 1 + Matrix.single b a 1)
+
+/-- Canonical symmetric symbol matrix extracted from the raw Fréchet derivative of `F`. -/
+def rawSymbol {n : ℕ} (F : Mat ℝ n → ℝ) (u : Mat ℝ n) : Mat ℝ n :=
+  fun i j ↦ fderiv ℝ F u (symPair i j)
+
+/-- Raw bilinear Hessian of `F` at `u`. -/
+def rawHessian {n : ℕ} (F : Mat ℝ n → ℝ) (u : Mat ℝ n) :
+    Mat ℝ n →ₗ[ℝ] Mat ℝ n →ₗ[ℝ] ℝ :=
+  LinearMap.mk₂ ℝ (fun A B ↦ fderiv ℝ (fderiv ℝ F) u A B)
+    (by intros; simp) (by intros; simp) (by intros; simp) (by intros; simp)
+
+/-- Matrix coordinate projection linear map `(i, j) ↦ A i j`. -/
+def entryLM {n : ℕ} (i : Fin n × Fin n) : Mat ℂ n →ₗ[ℂ] ℂ :=
+  (LinearMap.proj i.2 : (Fin n → ℂ) →ₗ[ℂ] ℂ).comp
+    ((LinearMap.proj i.1 : (Fin n → Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ)).comp
+      (Matrix.ofLinearEquiv ℂ).symm.toLinearMap)
+
+/-- Complex bilinear extension of a real bilinear form on `n × n` matrices. -/
+def complexifyHessian {n : ℕ} (H : Mat ℝ n →ₗ[ℝ] Mat ℝ n →ₗ[ℝ] ℝ) :
+    Mat ℂ n →ₗ[ℂ] Mat ℂ n →ₗ[ℂ] ℂ :=
+  ∑ i : Fin n × Fin n, ∑ j : Fin n × Fin n,
+    (H (Matrix.single i.1 i.2 1) (Matrix.single j.1 j.2 1) : ℂ) •
+      (entryLM i).smulRight (entryLM j)
+
+/-- Complex trilinear third jet extracted from the raw third Fréchet derivative of `F`. -/
+def rawThirdJet {n : ℕ} (F : Mat ℝ n → ℝ) (u : Mat ℝ n) (A B Z : Mat ℂ n) : ℂ :=
+  ∑ i, ∑ j, Z i j * complexifyHessian ((ContinuousLinearMap.coeLM ℝ).comp
+      (fderiv ℝ (fderiv ℝ (fderiv ℝ F)) u (Matrix.single i j 1)).toLinearMap) A B
+
+/-- Cleared Gibbons–Tsarev compatibility on all complex null triples of `G` (including radical directions). -/
+def ClearedGT {n : ℕ} (G : Mat ℂ n)
+    (H : Mat ℂ n →ₗ[ℂ] Mat ℂ n →ₗ[ℂ] ℂ)
+    (T : Mat ℂ n → Mat ℂ n → Mat ℂ n → ℂ) : Prop :=
+  ∀ x y z, gDot G x x = 0 → gDot G y y = 0 → gDot G z z = 0 →
+    gtClearedPoly G H T x y z = 0
 
 end
 
