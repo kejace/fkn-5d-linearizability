@@ -114,7 +114,7 @@ multiplicity-$(n-1)$ point $L_\infty$ and classify all real forms of
 $\{\det U = 1\}$ in $\Sp(2n,\R)$.
 
 Fourth, we resolve the degenerate-symbol regime for every symbol rank
-$r = \rank G(p) \ge 5$ (Open Problem~(1)), dropping both nondegeneracy and
+$r = \rank G(p) \ge 5$, dropping both nondegeneracy and
 analyticity and requiring only raw $C^3$ regularity: if $F \in C^3(U,\R)$ on
 an open $U \subseteq M_d(\R)$ ($d \ge 5$) vanishes at $p \in U \cap \Sym_d(\R)$
 with $\rank G(p) \ge 5$ and satisfies the cleared five-term Gibbons--Tsarev
@@ -450,13 +450,7 @@ All core algebraic, prolongation, local classification, connected chart-overlap
 continuation, real-orbit descent, explicit real-form non-flatness,
 $d \ge 5$ formal Gibbons--Tsarev linearisability, and raw-$C^3$
 degenerate-symbol ($\rank G(p) \ge 5$) linearisability and local rank-constancy
-results of this paper---including Theorem~\ref{thm:degenerate-gt}, proved
-across $8$ dedicated modules totalling $4{,}278$ lines and pinned in
-\texttt{Challenge.lean} as
-\texttt{thm1\_5\_\allowbreak{}degenerate\_gt\_\allowbreak{}linearizable\_germ}
-and
-\texttt{thm1\_5\_\allowbreak{}degenerate\_rank\_\allowbreak{}locally\_constant\_germ}---are
-verified
+results of this paper (including Theorem~\ref{thm:degenerate-gt}) are verified
 in Lean~4 with Mathlib using only the standard foundational axioms
 (propositional extensionality, classical choice, and quotient soundness), with
 no unproved placeholders and no trusted external evaluation. Only the
@@ -1740,8 +1734,7 @@ $V \ni p$ in $M_d(\R)$.\qedhere
 \end{enumerate}
 \end{proof}
 
-Two explicit polynomial controls (both formally verified in Lean~4 inside
-\texttt{FKNSymbolRiccati}) demonstrate that neither the Gibbons--Tsarev
+Two explicit polynomial controls demonstrate that neither the Gibbons--Tsarev
 hypothesis nor the rank threshold $\rank G(p) \ge 5$ in
 Theorem~\ref{thm:degenerate-gt} can be relaxed:
 
@@ -1778,59 +1771,20 @@ pair $(e_1, e_2)$, obstructing two-flatness and symplectic linearisation.
 \end{enumerate}
 \end{proposition}
 
-\begin{table}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
-\toprule
-Module (\texttt{HeavenlyLattice.*}) & LOC & Key proved results \\
-\midrule
-\texttt{FKNQuadricVanishing} & $592$ & Hyperbolic frames ($\rank \ge 3$), quadric vanishing with $\ker G$, $\ker L_G$ span \\
-\texttt{FKNSymbolRiccati} & $697$ & Five-term identity~\eqref{eq:five-term-riccati}, tangent PDE~\eqref{eq:riccati-pde}, rank-$5$/rank-$4$ controls \\
-\texttt{FKNDegenerateNullPairs} & $337$ & Nondegenerate splits, rank-$5$ orthogonal null vanishing incl.\ $\ker G$ \\
-\texttt{FKNBidegreeReconstruction} & $532$ & Unique inverse-free $(S,C)$ reconstruction~\eqref{eq:hSC} for $\rank G \ge 5$ \\
-\texttt{FKNRiccatiIntegration} & $734$ & Real descent, $C^1$ regularity of $(S,C)$, closed-form shear integration \\
-\texttt{FKNDegenerateGTMain} & $302$ & Pathwise linearisation and rank constancy; sheared-hyperplane converse \\
-\texttt{FKNDegenerateGermBridge} & $534$ & Rank persistence, raw-$C^3$ $C^1$-lifts, IFT zero-set paths \& germ equality \\
-\texttt{FKNDegenerateGermFinal} & $550$ & Raw-$C^3$ Riccati PDE; Theorem~\ref{thm:degenerate-gt} (\texttt{fkn\_degenerate\_*\_germ}) \\
-\midrule
-\textbf{Total} & $\mathbf{4{,}278}$ & Pinned in \texttt{Challenge.lean} as \texttt{thm1\_5\_degenerate\_*\_germ} \\
-\bottomrule
-\end{tabular}
-\caption{Modular Lean~4 formalisation of Theorem~\ref{thm:degenerate-gt} in the \texttt{HeavenlyLattice} namespace (commit \texttt{dc270c8}, pure Mathlib, zero \texttt{sorry}, standard axioms only).}
-\label{tab:deg-lean}
-\end{table}
-
-Table~\ref{tab:deg-lean} summarises the eight Lean~4 modules implementing
-Theorem~\ref{thm:degenerate-gt} (commit \texttt{dc270c8}); the flagship
-declarations
-\texttt{FKNDegenerateGermFinal.\allowbreak{}fkn\_degenerate\_gt\_\allowbreak{}linearizable\_germ}
-and
-\texttt{fkn\_degenerate\_rank\_\allowbreak{}locally\_constant\_germ}
-are exported in \texttt{Challenge.lean} as
-\texttt{thm1\_5\_\allowbreak{}degenerate\_gt\_\allowbreak{}linearizable\_germ}
-and
-\texttt{thm1\_5\_\allowbreak{}degenerate\_rank\_\allowbreak{}locally\_constant\_germ}.
-
 % =====================================================================
 \section{Open problems}
 \label{sec:open}
 
-\begin{remark}[Resolution of Open Problem~(1) for $\rank G \ge 5$]
-\label{rem:prob1-resolved}
-\textbf{Open Problem~(1) (Degenerate higher-dimensional Hirota equations of
-symbol rank $r \ge 5$) is now resolved} by Theorem~\ref{thm:degenerate-gt}
-(Section~\ref{sec:degenerate}): for every $d \ge 5$, every raw-$C^3$
-degenerate-symbol Hirota-type germ with $\rank G(p) \ge 5$ passing the cleared
-five-term Gibbons--Tsarev test is locally linearisable by a single constant
-real symmetric shear $S_0$ and automatically has locally constant symbol rank
-$\rank G(u) = \rank G(p)$ along its zero locus, with no analyticity assumption.
-By Proposition~\ref{prop:sharpness}\textup{(ii)}, the rank-$5$ threshold is
-sharp; only the complementary low-rank regime $r \le 4$---containing the
+\begin{problem}[Degenerate higher-dimensional Hirota equations of low symbol rank $r \le 4$]
+\label{prob:low-rank}
+Theorem~\ref{thm:degenerate-gt} resolves the degenerate-symbol classification
+at and above the sharp threshold $\rank G(p) \ge 5$ (Proposition~\ref{prop:sharpness}\textup{(ii)}).
+Classify integrable dispersionless Hirota equations in dimensions $d \ge 5$ in
+the complementary low-rank regime $\rank G \le 4$, which contains the
 rank-$4$ heavenly cylinders, the six-dimensional degenerate second heavenly
 equation, and the eight-dimensional general heavenly
-equation~\cite{FKN21,BFKN20}---remains open for classification.
-\end{remark}
+equation~\cite{FKN21,BFKN20}.
+\end{problem}
 
 \begin{problem}[Complete algebraic classification of four-dimensional SMA equations]
 \label{prob:4d-algebraic}
